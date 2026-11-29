@@ -1218,6 +1218,263 @@
     border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
     background: var(--ok-soft);
   }
+
+  /* === BUILT-IN CHEESEFORK TIMETABLE APP === */
+  .cf-next-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 13%, var(--surface)), var(--surface));
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+    box-shadow: var(--shadow);
+  }
+  .cf-live-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 25%, transparent);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .cf-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) { .cf-layout { grid-template-columns: 1fr; } }
+
+  .cf-stats-strip {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .cf-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--text-soft);
+  }
+  .cf-stat-pill strong { color: var(--text); }
+  .cf-stat-pill.conflict {
+    background: var(--bad-soft);
+    border-color: color-mix(in srgb, var(--bad) 50%, var(--border));
+    color: var(--bad-text);
+  }
+
+  .cf-grid-scroll {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .cf-grid-wrap {
+    min-width: 660px;
+  }
+  .cf-grid-head {
+    display: grid;
+    grid-template-columns: 58px repeat(5, minmax(0, 1fr));
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .cf-day-hdr {
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    border-right: 1px solid var(--border);
+  }
+  .cf-day-hdr.is-today {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .cf-grid-body {
+    display: grid;
+    grid-template-columns: 58px repeat(5, minmax(0, 1fr));
+    position: relative;
+  }
+  .cf-time-col {
+    position: relative;
+    background: var(--surface-2);
+    border-left: 1px solid var(--border);
+  }
+  .cf-time-tick {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .cf-day-col {
+    position: relative;
+    border-right: 1px solid var(--border);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 55px,
+      color-mix(in srgb, var(--border) 70%, transparent) 55px,
+      color-mix(in srgb, var(--border) 70%, transparent) 56px
+    );
+  }
+  .cf-day-col.is-today {
+    background-color: color-mix(in srgb, var(--primary) 4%, transparent);
+  }
+  .cf-now-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--bad);
+    z-index: 15;
+    pointer-events: none;
+  }
+  .cf-now-line::before {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bad);
+  }
+  .cf-event {
+    position: absolute;
+    border-radius: 9px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+    line-height: 1.32;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 5;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-right-width: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    transition: transform 0.12s, box-shadow 0.12s, z-index 0.12s;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cf-event:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.28);
+    z-index: 20;
+  }
+  .cf-event.type-tut {
+    border-right-style: dashed;
+  }
+  .cf-event.is-conflict {
+    box-shadow: 0 0 0 2px var(--bad);
+  }
+  .cf-event-title {
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cf-event-meta {
+    font-size: 11px;
+    color: var(--text-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cf-event-loc {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cf-course-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cf-course-item.hidden-course { opacity: 0.55; }
+  .cf-course-item select { font-size: 12.5px; padding: 6px 9px; }
+
+  .cf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .cf-modal {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+
+  /* Quiz Automatic Lecture Scope Bar */
+  .lec-scope-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 15px;
+    margin-bottom: 16px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .lec-scope-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .lec-range-inputs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-soft);
+  }
+  .lec-range-inputs input[type="number"] {
+    width: 62px;
+    padding: 4px 7px;
+    font-size: 12.5px;
+    text-align: center;
+  }
 </style>
 </head>
 <body>
@@ -1241,6 +1498,7 @@
 <div class="nav-wrap">
   <nav role="tablist">
     <button class="tab-btn active" role="tab" data-tab="ready" onclick="openTab('ready', this)">📊 מוכנות ומפת סמסטר</button>
+    <button class="tab-btn" role="tab" data-tab="schedule" onclick="openTab('schedule', this)">📅 מערכת שעות (CheeseFork)</button>
     <button class="tab-btn" role="tab" data-tab="exam" onclick="openTab('exam', this)">🎓 סימולציות והכנה למבחן</button>
     <button class="tab-btn" role="tab" data-tab="bank" onclick="openTab('bank', this)">📚 בנק משפטים</button>
     <button class="tab-btn" role="tab" data-tab="alg" onclick="openTab('alg', this)">🎯 תרגול ושאלות</button>
@@ -1265,16 +1523,39 @@
     <div class="section-header">
       <div>
         <h2>הערכת רמה, מוכנות לבחנים ומפת סמסטר</h2>
-        <p>סמן באיזו הרצאה אתה בכל קורס — הציון משוקלל בזמן אמת מהרצאות, בנק המשפטים, דיוק בתרגולים וכרטיסיות</p>
+        <p>מספר ההרצאה בכל קורס מחושב אוטומטית לפי התאריך ומערכת השעות שלך (CheeseFork) — וניתן גם לעדכון ידני בכל רגע</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="openTab('schedule', document.querySelector('.tab-btn[data-tab=&quot;schedule&quot;]'))">📅 מערכת שעות (CheeseFork)</button>
         <button class="btn btn-sm" onclick="resetQuizStats()">↺ אפס סטטיסטיקת תרגול</button>
       </div>
     </div>
 
+    <div id="readyScheduleStrip" style="margin-bottom:16px;"></div>
     <div class="ready-hero" id="readyHero"></div>
     <div id="weakSpotsBox" style="margin-bottom:18px;"></div>
     <div class="grid grid-2" id="readyCoursesGrid"></div>
+  </section>
+
+  <!-- TAB 0A: BUILT-IN CHEESEFORK TIMETABLE APP -->
+  <section id="tab-schedule" class="tab">
+    <div class="section-header">
+      <div>
+        <h2>🧀 מערכת שעות טכניונית — CheeseFork מובנה (חורף תשפ"ז 2026–2027)</h2>
+        <p>כל הקורסים, הקבוצות, הבניינים, החדרים, המרצים, מועדי הבחינות וזיהוי התנגשויות — עם חישוב אוטומטי של מספר ההרצאה הנוכחי בכל קורס</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" id="cfCatalogBtn" onclick="cfLoadFullCatalog()">🔄 טען קטלוג טכניון מלא (1,277 קורסים)</button>
+        <button class="btn btn-sm" onclick="document.getElementById('cfIcsInput').click()">📥 ייבוא .ics מ־CheeseFork</button>
+        <input id="cfIcsInput" type="file" accept=".ics,text/calendar" style="display:none;" onchange="cfImportIcs(this)" />
+        <button class="btn btn-sm" onclick="cfExportIcs()">📤 ייצוא .ics ליומן</button>
+        <button class="btn btn-sm" onclick="cfResetDefaults()">↺ איפוס ברירת מחדל</button>
+      </div>
+    </div>
+
+    <div id="cfNextBanner" style="margin-bottom:14px;"></div>
+    <div id="cfBody"></div>
+    <div id="cfModalWrap"></div>
   </section>
 
   <!-- TAB 0B: EXAM PREP CENTER (MIDTERM & FINAL FOR ALL 5 COURSES) -->
@@ -1359,6 +1640,8 @@
         <button class="btn btn-sm" onclick="resetQuiz()">↺ איפוס</button>
       </div>
     </div>
+
+    <div id="quizLecScopeBar" class="lec-scope-bar"></div>
 
     <div class="grid grid-2">
       <div class="card">
@@ -1975,7 +2258,9 @@ function openTab(id, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + id).classList.add('active');
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'schedule' && typeof renderCheeseFork === 'function') renderCheeseFork();
+  if ((id === 'alg' || id === 'exam') && typeof mountAllPads === 'function') setTimeout(mountAllPads, 20);
 }
 
 // === THEOREM & DEFINITION BANK ===
@@ -3155,40 +3440,147 @@ function smartShuffleQuiz(list) {
   return res;
 }
 
+let quizLecScope = storeGet('tech_quiz_lec_scope', 'auto'); // 'auto' (default: up to timetable lecture) | 'custom' | 'all'
+let quizCustomMinLec = Number(storeGet('tech_quiz_lec_min', '1')) || 1;
+let quizCustomMaxLec = Number(storeGet('tech_quiz_lec_max', '12')) || 12;
+
+function getEffectiveCourseLecSafe(code) {
+  if (typeof COURSES_SYLLABUS === 'undefined' || typeof getCourseLecture !== 'function') return 99;
+  const cObj = COURSES_SYLLABUS.find(c => c.code === code);
+  return cObj ? getCourseLecture(cObj) : 99;
+}
+
+function questionMatchesLecScope(q) {
+  if (quizLecScope === 'all') return true;
+  const qLec = Number(q.lec) || 1;
+  if (quizLecScope === 'custom') {
+    const lo = Math.max(1, Number(quizCustomMinLec) || 1);
+    const hi = Math.max(lo, Number(quizCustomMaxLec) || 26);
+    return qLec >= lo && qLec <= hi;
+  }
+  // Default 'auto': only questions up to the course's current lecture (auto-calculated from CheeseFork timetable + date!)
+  const maxLec = getEffectiveCourseLecSafe(q.c || 'alg');
+  return qLec <= maxLec;
+}
+
+function setQuizLecScope(mode) {
+  quizLecScope = mode;
+  storeSet('tech_quiz_lec_scope', mode);
+  if (mode === 'custom') {
+    const course = (document.getElementById('quizCourseSelect') || {}).value || 'all';
+    if (course !== 'all') {
+      const cur = getEffectiveCourseLecSafe(course);
+      if (cur < 99) quizCustomMaxLec = cur;
+    }
+  }
+  updateQuizSetFilter();
+}
+
+function setQuizCustomRange(minVal, maxVal) {
+  const lo = Math.max(1, Math.min(26, Number(minVal) || 1));
+  const hi = Math.max(lo, Math.min(26, Number(maxVal) || lo));
+  quizCustomMinLec = lo;
+  quizCustomMaxLec = hi;
+  storeSet('tech_quiz_lec_min', String(lo));
+  storeSet('tech_quiz_lec_max', String(hi));
+  quizLecScope = 'custom';
+  storeSet('tech_quiz_lec_scope', 'custom');
+  updateQuizSetFilter();
+}
+
+function renderQuizLecScopeBar(totalInCourse, shownCount) {
+  const bar = document.getElementById('quizLecScopeBar');
+  if (!bar) return;
+  const course = (document.getElementById('quizCourseSelect') || {}).value || 'all';
+  let autoLabel = '🤖 לפי המערכת שלי (ברירת מחדל)';
+  let statusNote = '';
+  if (course !== 'all' && typeof COURSES_SYLLABUS !== 'undefined') {
+    const cObj = COURSES_SYLLABUS.find(c => c.code === course);
+    if (cObj) {
+      const curL = getCourseLecture(cObj);
+      const isMan = typeof isCourseLectureManual === 'function' && isCourseLectureManual(course);
+      autoLabel = `🤖 עד הרצאה ${curL} (${isMan ? 'ידני' : 'לפי מערכת השעות'})`;
+      statusNote = quizLecScope === 'auto'
+        ? `שואל אוטומטית עד הרצאה <strong>${curL}</strong> מתוך ${cObj.lectures.length} · ${shownCount}/${totalInCourse} שאלות`
+        : quizLecScope === 'custom'
+          ? `טווח מותאם: הרצאות <strong>${quizCustomMinLec}–${quizCustomMaxLec}</strong> · ${shownCount}/${totalInCourse} שאלות`
+          : `כל חומר הסמסטר (כולל הרצאות עתידיות) · ${shownCount} שאלות`;
+    }
+  } else {
+    if (typeof COURSES_SYLLABUS !== 'undefined' && typeof getCourseLecture === 'function') {
+      const summary = COURSES_SYLLABUS.map(c => `${c.code === 'calc' ? 'חדו"א' : c.code === 'alg' ? 'אלג׳' : c.code === 'cs' ? 'מדמ"ח' : c.code === 'ie' ? 'תעו"נ' : 'אנג׳'}:${getCourseLecture(c)}`).join(' · ');
+      statusNote = quizLecScope === 'auto'
+        ? `מסונן אוטומטית לפי מערכת השעות (${summary}) · ${shownCount}/${totalInCourse} שאלות`
+        : quizLecScope === 'custom'
+          ? `טווח מותאם: הרצאות <strong>${quizCustomMinLec}–${quizCustomMaxLec}</strong> · ${shownCount}/${totalInCourse} שאלות`
+          : `כל חומר הסמסטר (כולל מתקדם) · ${shownCount} שאלות`;
+    }
+  }
+
+  bar.innerHTML = `
+    <div class="lec-scope-pills">
+      <button class="chip ${quizLecScope === 'auto' ? 'active' : ''}" onclick="setQuizLecScope('auto')">${autoLabel}</button>
+      <button class="chip ${quizLecScope === 'custom' ? 'active' : ''}" onclick="setQuizLecScope('custom')">🎯 בחר טווח הרצאות (מוקדם / מתקדם)</button>
+      <button class="chip ${quizLecScope === 'all' ? 'active' : ''}" onclick="setQuizLecScope('all')">⏩ כל הסמסטר (כולל מתקדם)</button>
+      ${quizLecScope === 'custom' ? `
+        <span class="lec-range-inputs">
+          מהרצאה <input type="number" min="1" max="26" value="${quizCustomMinLec}" onchange="setQuizCustomRange(this.value, ${quizCustomMaxLec})" />
+          עד <input type="number" min="1" max="26" value="${quizCustomMaxLec}" onchange="setQuizCustomRange(${quizCustomMinLec}, this.value)" />
+        </span>` : ''}
+    </div>
+    <div style="font-size:12.5px; color:var(--text-soft); display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span>${statusNote}</span>
+      <button class="btn btn-sm" onclick="openTab('schedule', document.querySelector('.tab-btn[data-tab=&quot;schedule&quot;]'))" title="פתח מערכת שעות CheeseFork">📅 למערכת השעות</button>
+    </div>`;
+}
+
 function updateQuizSetFilter() {
-  const course = document.getElementById('quizCourseSelect').value;
+  const courseEl = document.getElementById('quizCourseSelect');
+  if (!courseEl) return;
+  const course = courseEl.value;
   const qTypeEl = document.getElementById('quizTypeSelect');
   const qType = qTypeEl ? qTypeEl.value : 'all';
   const sel = document.getElementById('quizSetSelect');
-  const pool = baseQuizData.filter(x =>
+  const coursePool = baseQuizData.filter(x =>
     (course === 'all' || (x.c || 'alg') === course) &&
     (qType === 'all' || (qType === 'mcq' ? isMcq(x) : !isMcq(x)))
   );
+  const scopedPool = coursePool.filter(questionMatchesLecScope);
+  const pool = scopedPool.length ? scopedPool : coursePool;
   const sets = [...new Set(pool.map(x => x.set || 'אלגברה HW05 — מרחבים ותתי-מרחבים'))];
   const prev = sel.value;
-  sel.innerHTML = (sets.length > 1 ? '<option value="all">כל הסטים בקורס (' + pool.length + ' שאלות — מעורבב)</option>' : '') +
+  sel.innerHTML = (sets.length > 1 ? '<option value="all">כל הסטים הזמינים (' + pool.length + ' שאלות — מעורבב)</option>' : '') +
     sets.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
   if (prev && (prev === 'all' || sets.includes(prev))) sel.value = prev;
   const sub = document.getElementById('quizSubtitle');
-  if (sub) sub.textContent = `${baseQuizData.length} שאלות טכניוניות בסדר רנדומלי מעורבב — אמריקאיות + נכון/לא נכון על כל 39 המשפטים בעשרות ניסוחים שונים`;
+  if (sub) sub.textContent = `${baseQuizData.length} שאלות טכניוניות — מסונן כברירת מחדל לפי מספר ההרצאה ממערכת השעות (CheeseFork) עם שליטה מלאה בחומר מוקדם/מתקדם`;
+  renderQuizLecScopeBar(coursePool.length, scopedPool.length);
   selectQuizSet();
 }
 function selectQuizSet() {
-  const course = document.getElementById('quizCourseSelect').value;
+  const courseEl = document.getElementById('quizCourseSelect');
+  if (!courseEl) return;
+  const course = courseEl.value;
   const qTypeEl = document.getElementById('quizTypeSelect');
   const qType = qTypeEl ? qTypeEl.value : 'all';
   const s = document.getElementById('quizSetSelect').value;
-  let filtered = baseQuizData.filter(x =>
+  const courseTypePool = baseQuizData.filter(x =>
     (course === 'all' || (x.c || 'alg') === course) &&
-    (qType === 'all' || (qType === 'mcq' ? isMcq(x) : !isMcq(x))) &&
+    (qType === 'all' || (qType === 'mcq' ? isMcq(x) : !isMcq(x)))
+  );
+  const scopedPool = courseTypePool.filter(questionMatchesLecScope);
+  let filtered = scopedPool.filter(x =>
     (!s || s === 'all' || (x.set || 'אלגברה HW05 — מרחבים ותתי-מרחבים') === s)
   );
-  if (!filtered.length) {
-    filtered = baseQuizData.filter(x => course === 'all' || (x.c || 'alg') === course);
+  if (!filtered.length && scopedPool.length) {
+    filtered = [...scopedPool];
   }
-  if (!filtered.length) filtered = [...baseQuizData];
+  if (!filtered.length) {
+    filtered = courseTypePool.length ? [...courseTypePool] : [...baseQuizData];
+  }
   quizData = smartShuffleQuiz(filtered);
   qIdx = 0; qScore = 0; qTotal = 0;
+  renderQuizLecScopeBar(courseTypePool.length, scopedPool.length);
   renderQuiz();
 }
 // === GOODNOTES-STYLE iPAD / APPLE PENCIL SCRATCHPAD ENGINE ===
@@ -3604,7 +3996,7 @@ function shuffleQuiz() {
   showToast('השאלות והאפשרויות עורבבו מחדש 🔀');
 }
 function resetQuiz() { selectQuizSet(); }
-updateQuizSetFilter();
+// updateQuizSetFilter() is invoked after CheeseFork + COURSES_SYLLABUS init at bottom of script
 
 // === WEBWORK VALIDATOR ===
 function insertWW(s) {
@@ -4077,19 +4469,12 @@ const COURSES_SYLLABUS = [
 ];
 
 let lectureProgress = JSON.parse(storeGet('tech_lecture_progress', '{}'));
-// One-time smooth migration from old 13-lecture scale to true 26/24-lecture Technion scale
-if (lectureProgress && lectureProgress._v !== 2) {
-  const migrated = { _v: 2 };
-  COURSES_SYLLABUS.forEach(c => {
-    const oldVal = lectureProgress[c.code];
-    if (typeof oldVal === 'number' && !isNaN(oldVal)) {
-      const lpw = c.lecturesPerWeek || 1;
-      migrated[c.code] = Math.min(c.lectures.length, Math.round(oldVal * lpw));
-    }
-  });
-  lectureProgress = migrated;
+// Smooth migration to v3: automatic CheeseFork timetable tracking by default unless explicitly overridden manually
+if (!lectureProgress || lectureProgress._v !== 3) {
+  lectureProgress = { _v: 3, _manual: {} };
   storeSet('tech_lecture_progress', JSON.stringify(lectureProgress));
 }
+if (!lectureProgress._manual) lectureProgress._manual = {};
 let quizStats = JSON.parse(storeGet('tech_quiz_stats', '{}'));
 let openSyllabi = {};
 
@@ -4318,34 +4703,1019 @@ let baseOpenExamBank = [
   {"id":"oeng6","c":"eng","mode":"final","lec":10,"pts":25,"tag":"Identifying Research Limitations","q":"Read the conclusion:\n\"Our prototype reduced industrial energy consumption by 18% during a 30-day pilot in a single electronics plant. Nevertheless, because equipment ages and seasonal cooling loads vary significantly across industries, broader multi-year trials are required before generalizing these savings.\"\nList TWO limitations acknowledged by the authors.","answerHint":"Short duration (30 days) + single plant/industry","accepted":[],"rubric":[{"text":"Limitation 1: Short testing period (only 30 days — misses seasonal variations / long-term equipment aging)","pts":10},{"text":"Limitation 2: Narrow scope (tested in only a single electronics plant — may not generalize to other industries)","pts":10},{"text":"Clear, direct answer without irrelevant copying","pts":5}],"solution":"The authors acknowledge two main limitations: (1) the pilot lasted only 30 days, so it could not capture seasonal changes or long-term wear; (2) it was conducted in just one electronics factory, limiting generalization to other industrial sectors."}
 ];
 
-function getSemesterWeek() {
-  const start = new Date(SEMESTER_START + 'T00:00:00');
-  const now = new Date();
+// === BUILT-IN CHEESEFORK TIMETABLE APP & AUTOMATIC LECTURE COUNTER ===
+let baseCheeseForkCourses = [
+  {"general":{"מספר מקצוע":"01040042","שם מקצוע":"חשבון דיפרנציאלי ואינטגרלי 1מ2","סילבוס":"קדם: בגרות במתמטיקה 5 יח\"ל עם ציון 70 ומעלה או ציון עובר בבחינת סיווג במתמטיקה. הקדם לא יופעל עבור סטודנטים הלומדים במסגרת אפיק המעבר המקוצר מלימודי חוץ בשנת הלימודים הנוכחית. המספרים הממשיים. סדרות אינסופיות של מספרים ממשיים. פונקציה ממשית של משתנה יחיד: גבולות ורציפות, רציפות על קטע סגור פונקציות מונוטוניות ופונקציות הפוכות. גזירות והמשפטים היסודיים של החשבון הדיפרנציאלי. כלל לופיטל, משפטטיילור, חקירת פונקציה. פונקציה קדומה ושיטות אינטגרציה - אינטגרל מסויים ותכונותיו,פונקציות אינטגרביליות, משפטים יסודיים של החשבון האינטגרלי, אינטגרל מוכלל. הגדרתפונקציה בצורת אינטגרל. טורים מספריים. סדרות פונקציות, טורי פונקציות וטורי חזקות. הערה: הקורס נבדל מהקורס 10 40003 בהעמקה נוספת תיאורטית ויישומית כאחד.","פקולטה":"הפקולטה למתמטיקה","מסגרת לימודים":"לימודי הסמכה","מקצועות ללא זיכוי נוסף":"01040010 01040012 01040017 01040018 01040031 01040036 01040041 01040047 01040087 01040090 01040093 01040195","מקצועות ללא זיכוי נוסף (מכילים)":"01040003","מקצועות ללא זיכוי נוסף (מוכלים)":"01040003","נקודות":"5","אחראים":"ד\"ר דניאל רבייב","הערות":"הר' 10+30 מוצעות לסט' מהנ' אזרחית וסביבתית והנד' מיפוי וגיאו - אינפורמציה.\nהר' 20  מוצעת לסט' מהנ' מזון ומדעי נתונים והחלטות,הנ' סביבה.\nתר' 21 עבור מדעי נתונים\nתר'22 עבור הנ' מזון\n","מועד א":"08-02-2027","מועד ב":"07-03-2027","בוחן מועד א":"14-12-2026 17:30 - 19:30"},"schedule":[{"קבוצה":11,"סוג":"תרגול","יום":"שני","שעה":"08:30 - 10:30","בניין":"אולמן","חדר":309,"מרצה/מתרגל":"גב' איריס שפירא","מס.":11},{"קבוצה":11,"סוג":"הרצאה","יום":"שני","שעה":"16:30 - 18:30","בניין":"פישבך-חשמל","חדר":506,"מרצה/מתרגל":"ד\"ר רועי בר און","מס.":10},{"קבוצה":11,"סוג":"הרצאה","יום":"ראשון","שעה":"13:30 - 15:30","בניין":"אולמן","חדר":311,"מרצה/מתרגל":"ד\"ר רועי בר און","מס.":10},{"קבוצה":13,"סוג":"תרגול","יום":"רביעי","שעה":"10:30 - 12:30","בניין":"אולמן","חדר":506,"מרצה/מתרגל":"גב' אילה-נטלי אביגדור","מס.":13},{"קבוצה":13,"סוג":"הרצאה","יום":"שני","שעה":"16:30 - 18:30","בניין":"פישבך-חשמל","חדר":506,"מרצה/מתרגל":"ד\"ר רועי בר און","מס.":10},{"קבוצה":13,"סוג":"הרצאה","יום":"ראשון","שעה":"13:30 - 15:30","בניין":"אולמן","חדר":311,"מרצה/מתרגל":"ד\"ר רועי בר און","מס.":10},{"קבוצה":21,"סוג":"תרגול","יום":"שני","שעה":"10:30 - 12:30","בניין":"אולמן","חדר":803,"מרצה/מתרגל":"מר אחסאן עבד אלפתאח","מס.":21},{"קבוצה":21,"סוג":"הרצאה","יום":"שני","שעה":"08:30 - 10:30","בניין":"טאוב- מדמ\"ח","חדר":2,"מרצה/מתרגל":"גב' רבקה אביטל","מס.":20},{"קבוצה":21,"סוג":"הרצאה","יום":"רביעי","שעה":"10:30 - 12:30","בניין":"טאוב- מדמ\"ח","חדר":2,"מרצה/מתרגל":"גב' רבקה אביטל","מס.":20},{"קבוצה":22,"סוג":"תרגול","יום":"שלישי","שעה":"08:30 - 10:30","בניין":"אולמן","חדר":803,"מרצה/מתרגל":"מר גרשון אברהם","מס.":22},{"קבוצה":22,"סוג":"הרצאה","יום":"שני","שעה":"08:30 - 10:30","בניין":"טאוב- מדמ\"ח","חדר":2,"מרצה/מתרגל":"גב' רבקה אביטל","מס.":20},{"קבוצה":22,"סוג":"הרצאה","יום":"רביעי","שעה":"10:30 - 12:30","בניין":"טאוב- מדמ\"ח","חדר":2,"מרצה/מתרגל":"גב' רבקה אביטל","מס.":20},{"קבוצה":31,"סוג":"תרגול","יום":"רביעי","שעה":"10:30 - 12:30","בניין":"אולמן","חדר":503,"מרצה/מתרגל":"גב' איריס שפירא","מס.":31},{"קבוצה":31,"סוג":"הרצאה","יום":"רביעי","שעה":"16:30 - 18:30","בניין":"סגו","חדר":1,"מרצה/מתרגל":"ד\"ר דניאל רבייב","מס.":30},{"קבוצה":31,"סוג":"הרצאה","יום":"ראשון","שעה":"16:30 - 18:30","בניין":"סגו","חדר":1,"מרצה/מתרגל":"ד\"ר דניאל רבייב","מס.":30},{"קבוצה":32,"סוג":"תרגול","יום":"שני","שעה":"16:30 - 18:30","בניין":"אולמן","חדר":803,"מרצה/מתרגל":"מר גרשון אברהם","מס.":32},{"קבוצה":32,"סוג":"הרצאה","יום":"רביעי","שעה":"16:30 - 18:30","בניין":"סגו","חדר":1,"מרצה/מתרגל":"ד\"ר דניאל רבייב","מס.":30},{"קבוצה":32,"סוג":"הרצאה","יום":"ראשון","שעה":"16:30 - 18:30","בניין":"סגו","חדר":1,"מרצה/מתרגל":"ד\"ר דניאל רבייב","מס.":30}]},
+  {"general":{"מספר מקצוע":"01040067","שם מקצוע":"אלגברה 1מ3","סילבוס":"שדות, מספרים מרוכבים. וקטורים ב-R3 מערכות משוואות לינאריות ומטריצות, שיטת החילוץ, מטריצה הפיכה, דטרמיננטים. מרחבים לינאריים, בסיס וממד. טרנספורמציות לינאריות, ייצוג ע\"י מטריצות, דמיון. ערכים עצמיים, לכסון, משפט קיילי-המילטון.","פקולטה":"הפקולטה למתמטיקה","מסגרת לימודים":"לימודי הסמכה","מקצועות ללא זיכוי נוסף":"01040016 01040064 01040065","מקצועות ללא זיכוי נוסף (מכילים)":"01040005 01040006 01040009 01040019 01040063 01040066","מקצועות ללא זיכוי נוסף (מוכלים)":"01040066 01040166 01040167","נקודות":"5","אחראים":"ד\"ר אירנה גורליק","הערות":"הר-20 עבור מדעי הנתונים והחלטות והנדסה כימית , ביוכימית.\nתרגיל 23 עבור הנ' כימית וביוכימית\nהר-30 עבור אווירונאוטיקה ,אווירו - פיזיקה , פיזיקה - אווירו וחומרים-פיזיקה\nהר'  69 עבור סטודנטים לימודי חוץ","מועד א":"15-02-2027","מועד ב":"12-03-2027","בוחן מועד א":"29-12-2026 17:30 - 19:30"},"schedule":[{"קבוצה":21,"סוג":"הרצאה","יום":"שלישי","שעה":"14:30 - 16:30","בניין":"פיזיקה","חדר":1,"מרצה/מתרגל":"ד\"ר פתחי סאלח","מס.":20},{"קבוצה":21,"סוג":"הרצאה","יום":"ראשון","שעה":"11:30 - 13:30","בניין":"אולמן","חדר":311,"מרצה/מתרגל":"ד\"ר פתחי סאלח","מס.":20},{"קבוצה":21,"סוג":"תרגול","יום":"חמישי","שעה":"08:30 - 10:30","בניין":"אולמן","חדר":803,"מרצה/מתרגל":"גב' אפרת אבירם","מס.":21},{"קבוצה":23,"סוג":"הרצאה","יום":"שלישי","שעה":"14:30 - 16:30","בניין":"פיזיקה","חדר":1,"מרצה/מתרגל":"ד\"ר פתחי סאלח","מס.":20},{"קבוצה":23,"סוג":"הרצאה","יום":"ראשון","שעה":"11:30 - 13:30","בניין":"אולמן","חדר":311,"מרצה/מתרגל":"ד\"ר פתחי סאלח","מס.":20},{"קבוצה":23,"סוג":"תרגול","יום":"רביעי","שעה":"08:30 - 10:30","בניין":"אולמן","חדר":507,"מרצה/מתרגל":"ד\"ר רועי בר און","מס.":23},{"קבוצה":31,"סוג":"הרצאה","יום":"שני","שעה":"14:30 - 16:30","בניין":"טאוב- מדמ\"ח","חדר":1,"מרצה/מתרגל":"ד\"ר אירנה גורליק","מס.":30},{"קבוצה":31,"סוג":"הרצאה","יום":"רביעי","שעה":"08:30 - 10:30","בניין":"טאוב- מדמ\"ח","חדר":1,"מרצה/מתרגל":"ד\"ר אירנה גורליק","מס.":30},{"קבוצה":31,"סוג":"תרגול","יום":"שני","שעה":"10:30 - 12:30","בניין":"אולמן","חדר":804,"מרצה/מתרגל":"גב' אפרת אבירם","מס.":31},{"קבוצה":32,"סוג":"הרצאה","יום":"שני","שעה":"14:30 - 16:30","בניין":"טאוב- מדמ\"ח","חדר":1,"מרצה/מתרגל":"ד\"ר אירנה גורליק","מס.":30},{"קבוצה":32,"סוג":"הרצאה","יום":"רביעי","שעה":"08:30 - 10:30","בניין":"טאוב- מדמ\"ח","חדר":1,"מרצה/מתרגל":"ד\"ר אירנה גורליק","מס.":30},{"קבוצה":32,"סוג":"תרגול","יום":"ראשון","שעה":"14:30 - 16:30","בניין":"אולמן","חדר":803,"מרצה/מתרגל":"מר עומר מויאל","מס.":32},{"קבוצה":33,"סוג":"הרצאה","יום":"שני","שעה":"14:30 - 16:30","בניין":"טאוב- מדמ\"ח","חדר":1,"מרצה/מתרגל":"ד\"ר אירנה גורליק","מס.":30},{"קבוצה":33,"סוג":"הרצאה","יום":"רביעי","שעה":"08:30 - 10:30","בניין":"טאוב- מדמ\"ח","חדר":1,"מרצה/מתרגל":"ד\"ר אירנה גורליק","מס.":30},{"קבוצה":33,"סוג":"תרגול","יום":"שלישי","שעה":"15:30 - 17:30","בניין":"אולמן","חדר":804,"מרצה/מתרגל":"מר גרשון אברהם","מס.":33}]},
+  {"general":{"מספר מקצוע":"02340221","שם מקצוע":"מבוא למדעי המחשב נ'","סילבוס":"הקורס מיועד לסטודנטים בפקולטה להנדסת תעשיה וניהול. מבנה המחשב. חומרה ותוכנה. ייצוג נתונים. מושגי יסוד ותכנות בשפת פיתון: ערכים, משתנים, ביטויים, טיפוסי נתונים בפייתון, התניות, חוגים (לולאות), פונקציות, רקורסיה, קלט.פלט (טקסטואלי וגרפי). סביבת הפיתוח של פייתון: שטח העבודה, הרצת תוכניות, ניפוי שגיאות. פיתוח מובנה של תוכניות, ארגון מידע במחשב. אלגוריתמים: פיתוח מונחה נכונות ואנליזת סיבוכיות בסיסית. פתרונות אלגוריתמים למיון, חיפוש, בעיות במספרים שלמים.","פקולטה":"הפקולטה למדעי המחשב","מסגרת לימודים":"לימודי הסמכה","מקצועות ללא זיכוי נוסף":"02340106 02340111 02340112 02340114 02340117 02340121 02340126 02340127 02340128","נקודות":"4","אחראים":"ד\"ר רמי כהן","הערות":"","מועד א":"19-02-2027","מועד ב":"17-03-2027"},"schedule":[{"קבוצה":11,"סוג":"הרצאה","יום":"שני","שעה":"12:30 - 14:30","בניין":"טאוב- מדמ\"ח","חדר":2,"מרצה/מתרגל":"ד\"ר רמי כהן","מס.":10},{"קבוצה":11,"סוג":"תרגול","יום":"רביעי","שעה":"14:30 - 16:30","בניין":"אולמן","חדר":202,"מרצה/מתרגל":"","מס.":11},{"קבוצה":12,"סוג":"הרצאה","יום":"שני","שעה":"12:30 - 14:30","בניין":"טאוב- מדמ\"ח","חדר":2,"מרצה/מתרגל":"ד\"ר רמי כהן","מס.":10},{"קבוצה":12,"סוג":"תרגול","יום":"חמישי","שעה":"08:30 - 10:30","בניין":"טאוב- מדמ\"ח","חדר":5,"מרצה/מתרגל":"","מס.":12}]},
+  {"general":{"מספר מקצוע":"00940101","שם מקצוע":"מבוא להנדסת תעשיה וניהול","סילבוס":"הקורס מציג את מכלול הנושאים בהם מטפל מהנדס תעשיה וניהול תוך הדגשת הנושא של שילוב מערכות בתחומי תכון מוצרים ושירותים, תכון מערכי ייצור ושירות, תכון מערכות מידע, ניהול של שרשרות אספקה, מערכי שירות ועוד. יסקרו שיטות ומודלים בסיסיים כלים לקבלת החלטות וכלי תוכנה התומכים ביישום. לקורס יהיה פרויקט מלווה.","פקולטה":"הפקולטה למדעי הנתונים וההחלטות","מסגרת לימודים":"לימודי הסמכה","מקצועות ללא זיכוי נוסף":"00940100","נקודות":"2.5","אחראים":"","הערות":"","מועד א":"23-02-2027","מועד ב":"21-03-2027"},"schedule":[{"קבוצה":11,"סוג":"תרגול","יום":"ראשון","שעה":"13:30 - 14:30","בניין":"קופר- מדעי הנתונים","חדר":216,"מרצה/מתרגל":"יושי שבתאי","מס.":11},{"קבוצה":11,"סוג":"הרצאה","יום":"חמישי","שעה":"14:30 - 16:30","בניין":"קופר- מדעי הנתונים","חדר":215,"מרצה/מתרגל":"ד\"ר אסף אברהמי","מס.":11}]},
+  {"general":{"מספר מקצוע":"03240033","שם מקצוע":"אנגלית טכנית-מתקדמים ב'","סילבוס":"הקורס מיועד לסטודנטים שסווגו לאנגלית מתקדמים ב' על פי הבחינה הפסיכומטרית או בחינת אמי\"ר/ אמיר\"ם ולבוגרי אנגלית מתקדמים א'. הקורס מתרכז באנגלית מקצועית ואקדמית. נלמדים טקסטים מקצועיים אקדמיים ומושם דגש על מיומנויות תקשורת מקצועית בדיבור, שמיעה, קריאה וכתיבה. דקדוקואוצר מילים יילמדו כתמיכה בארבע מיומנויות אלו. מעבר לכך, הקורס מסייע לשימוש במקום העבודה, כהכנה לקורסי תוכן הנילמדים באנגלית ולהמשךתמיכה במחקר בתארים מתקדמים.","פקולטה":"המחלקה ללימודים הומניסטיים ואמנות","מסגרת לימודים":"לימודי הסמכה","מקצועות קדם":"03240032","מקצועות ללא זיכוי נוסף":"03240012","נקודות":"3","אחראים":"","הערות":"קבוצה 77 סגורה לסיניים בלבד.","בוחן מועד א":"03-01-2027 16:00 - 18:00\n03-01-2027 17:30 - 19:30"},"schedule":[{"קבוצה":10,"סוג":"הרצאה","יום":"שלישי","שעה":"08:30 - 10:30","בניין":"אולמן","חדר":102,"מרצה/מתרגל":"ד\"ר דמיטרי אונורין","מס.":10},{"קבוצה":10,"סוג":"הרצאה","יום":"ראשון","שעה":"08:30 - 10:30","בניין":"אולמן","חדר":102,"מרצה/מתרגל":"ד\"ר דמיטרי אונורין","מס.":10},{"קבוצה":11,"סוג":"הרצאה","יום":"שלישי","שעה":"14:30 - 16:30","בניין":"אולמן","חדר":101,"מרצה/מתרגל":"ד\"ר דמיטרי אונורין","מס.":11},{"קבוצה":11,"סוג":"הרצאה","יום":"ראשון","שעה":"14:30 - 16:30","בניין":"אולמן","חדר":704,"מרצה/מתרגל":"ד\"ר דמיטרי אונורין","מס.":11},{"קבוצה":12,"סוג":"הרצאה","יום":"שלישי","שעה":"14:30 - 16:30","בניין":"אולמן","חדר":102,"מרצה/מתרגל":"גב' לוסי שולמן","מס.":12},{"קבוצה":12,"סוג":"הרצאה","יום":"ראשון","שעה":"14:30 - 16:30","בניין":"אולמן","חדר":102,"מרצה/מתרגל":"גב' לוסי שולמן","מס.":12},{"קבוצה":13,"סוג":"הרצאה","יום":"שלישי","שעה":"16:30 - 18:30","בניין":"אולמן","חדר":101,"מרצה/מתרגל":"גב' לוסי שולמן","מס.":13},{"קבוצה":13,"סוג":"הרצאה","יום":"ראשון","שעה":"16:30 - 18:30","בניין":"אולמן","חדר":101,"מרצה/מתרגל":"גב' לוסי שולמן","מס.":13},{"קבוצה":14,"סוג":"הרצאה","יום":"חמישי","שעה":"10:30 - 12:30","בניין":"אולמן","חדר":103,"מרצה/מתרגל":"גב' נינה חיימץ","מס.":14},{"קבוצה":14,"סוג":"הרצאה","יום":"ראשון","שעה":"10:30 - 12:30","בניין":"אולמן","חדר":103,"מרצה/מתרגל":"גב' נינה חיימץ","מס.":14},{"קבוצה":15,"סוג":"הרצאה","יום":"שני","שעה":"16:30 - 18:30","בניין":"אולמן","חדר":101,"מרצה/מתרגל":"גב' ארלית סאבא","מס.":15},{"קבוצה":15,"סוג":"הרצאה","יום":"רביעי","שעה":"16:30 - 18:30","בניין":"אולמן","חדר":702,"מרצה/מתרגל":"גב' ארלית סאבא","מס.":15},{"קבוצה":16,"סוג":"הרצאה","יום":"שני","שעה":"14:30 - 16:30","בניין":"אולמן","חדר":101,"מרצה/מתרגל":"ד\"ר ורה קיטייב","מס.":16},{"קבוצה":16,"סוג":"הרצאה","יום":"רביעי","שעה":"14:30 - 16:30","בניין":"אולמן","חדר":101,"מרצה/מתרגל":"ד\"ר ורה קיטייב","מס.":16},{"קבוצה":17,"סוג":"הרצאה","יום":"חמישי","שעה":"08:30 - 10:30","בניין":"אולמן","חדר":103,"מרצה/מתרגל":"ד\"ר ילנה מזרחי","מס.":17},{"קבוצה":17,"סוג":"הרצאה","יום":"ראשון","שעה":"08:30 - 10:30","בניין":"אולמן","חדר":301,"מרצה/מתרגל":"ד\"ר ילנה מזרחי","מס.":17},{"קבוצה":18,"סוג":"הרצאה","יום":"שני","שעה":"08:30 - 10:30","בניין":"אולמן","חדר":501,"מרצה/מתרגל":"ד\"ר אורית רבקין","מס.":18},{"קבוצה":18,"סוג":"הרצאה","יום":"רביעי","שעה":"08:30 - 10:30","בניין":"אולמן","חדר":101,"מרצה/מתרגל":"ד\"ר אורית רבקין","מס.":18},{"קבוצה":20,"סוג":"הרצאה","יום":"שני","שעה":"14:30 - 16:30","בניין":"אולמן","חדר":306,"מרצה/מתרגל":"ד\"ר לילה חדאד נגאר","מס.":20},{"קבוצה":20,"סוג":"הרצאה","יום":"רביעי","שעה":"14:30 - 16:30","בניין":"אולמן","חדר":703,"מרצה/מתרגל":"ד\"ר לילה חדאד נגאר","מס.":20}]}
+];
+
+const COURSE_CODE_TO_TECH_ID = {
+  calc: '01040042',
+  alg: '01040067',
+  cs: '02340221',
+  ie: '00940101',
+  eng: '03240033'
+};
+const TECH_ID_TO_COURSE_CODE = Object.fromEntries(Object.entries(COURSE_CODE_TO_TECH_ID).map(([k, v]) => [v, k]));
+
+const CF_DEFAULT_GROUPS = {
+  '01040042': 21, // חדו"א 1מ2 — גב' רבקה אביטל (הרצאות ב' 08:30, ד' 10:30 טאוב 2)
+  '01040067': 32, // אלגברה 1מ3 — ד"ר אירנה גורליק (הרצאות ב' 14:30, ד' 08:30 טאוב 1; תרגול א' 14:30)
+  '02340221': 11, // מבוא למדמ"ח — ד"ר רמי כהן (הרצאה ב' 12:30 טאוב 2)
+  '00940101': 11, // מבוא לתעו"נ — ד"ר אסף אברהמי (הרצאה ה' 14:30 קופר 215; תרגול א' 13:30)
+  '03240033': 14  // אנגלית מתקדמים ב' — גב' נינה חיימץ (א' + ה' 10:30 אולמן 103)
+};
+
+const CF_COURSE_COLORS = {
+  '01040042': { bg: 'rgba(59, 130, 246, 0.17)', border: '#3b82f6' },
+  '01040067': { bg: 'rgba(139, 92, 246, 0.17)', border: '#8b5cf6' },
+  '02340221': { bg: 'rgba(16, 185, 129, 0.17)', border: '#10b981' },
+  '00940101': { bg: 'rgba(245, 158, 11, 0.17)', border: '#f59e0b' },
+  '03240033': { bg: 'rgba(236, 72, 153, 0.17)', border: '#ec4899' }
+};
+const CF_EXTRA_PALETTE = [
+  { bg: 'rgba(6, 182, 212, 0.17)', border: '#06b6d4' },
+  { bg: 'rgba(249, 115, 22, 0.17)', border: '#f97316' },
+  { bg: 'rgba(132, 204, 22, 0.17)', border: '#84cc16' },
+  { bg: 'rgba(99, 102, 241, 0.17)', border: '#6366f1' }
+];
+
+const CF_DAY_MAP = { 'ראשון': 0, 'שני': 1, 'שלישי': 2, 'רביעי': 3, 'חמישי': 4, 'שישי': 5 };
+const CF_DAY_NAMES = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'];
+const CF_DAY_SHORT = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳'];
+const CF_GRID_START_MIN = 8 * 60 + 30; // 08:30
+const CF_GRID_END_MIN = 19 * 60 + 30;  // 19:30
+const CF_PX_PER_HOUR = 56;
+
+let cfState = (() => {
+  try {
+    const raw = JSON.parse(storeGet('tech_cf_state', 'null'));
+    if (raw && typeof raw === 'object') {
+      return {
+        semesterStart: raw.semesterStart || SEMESTER_START,
+        selectedGroups: { ...CF_DEFAULT_GROUPS, ...(raw.selectedGroups || {}) },
+        hiddenCourses: raw.hiddenCourses || {},
+        extraCourses: Array.isArray(raw.extraCourses) ? raw.extraCourses : [],
+        customEvents: Array.isArray(raw.customEvents) ? raw.customEvents : [],
+        noClassDates: Array.isArray(raw.noClassDates) ? raw.noClassDates : []
+      };
+    }
+  } catch (e) {}
+  return {
+    semesterStart: SEMESTER_START,
+    selectedGroups: { ...CF_DEFAULT_GROUPS },
+    hiddenCourses: {},
+    extraCourses: [],
+    customEvents: [],
+    noClassDates: []
+  };
+})();
+
+let cfFullCatalog = null; // Lazy-loaded full 1,277-course Technion CheeseFork catalog
+let cfSearchQuery = '';
+let cfActiveModalCourseId = null;
+
+function saveCfState() {
+  storeSet('tech_cf_state', JSON.stringify(cfState));
+}
+
+function getAllCfCourses() {
+  const map = new Map();
+  baseCheeseForkCourses.forEach(c => {
+    const id = c && c.general && c.general['מספר מקצוע'];
+    if (id) map.set(id, c);
+  });
+  (cfState.extraCourses || []).forEach(c => {
+    const id = c && c.general && c.general['מספר מקצוע'];
+    if (id && !map.has(id)) map.set(id, c);
+  });
+  return Array.from(map.values());
+}
+
+function getCfCourseColor(techId, idx) {
+  if (CF_COURSE_COLORS[techId]) return CF_COURSE_COLORS[techId];
+  let h = idx || 0;
+  for (let i = 0; i < String(techId).length; i++) h = (h * 31 + String(techId).charCodeAt(i)) % 997;
+  return CF_EXTRA_PALETTE[Math.abs(h) % CF_EXTRA_PALETTE.length];
+}
+
+function parseTimeToMins(str) {
+  const m = String(str || '').trim().match(/(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  return Number(m[1]) * 60 + Number(m[2]);
+}
+
+function parseCfTimeRange(rangeStr) {
+  const parts = String(rangeStr || '').split('-').map(s => s.trim());
+  if (parts.length < 2) return null;
+  const s = parseTimeToMins(parts[0]);
+  const e = parseTimeToMins(parts[1]);
+  if (s === null || e === null || e <= s) return null;
+  return { startMin: s, endMin: e, startStr: parts[0], endStr: parts[1] };
+}
+
+function formatMinsHHMM(mins) {
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+}
+
+function getCfGroupsMap(cfCourse) {
+  const byGrp = {};
+  (cfCourse.schedule || []).forEach(slot => {
+    const g = slot['קבוצה'];
+    if (g === undefined || g === null) return;
+    if (!byGrp[g]) byGrp[g] = [];
+    byGrp[g].push(slot);
+  });
+  return byGrp;
+}
+
+function getSelectedCfGroupSlots(cfCourse) {
+  const id = cfCourse.general['מספר מקצוע'];
+  const byGrp = getCfGroupsMap(cfCourse);
+  const keys = Object.keys(byGrp).map(Number).sort((a, b) => a - b);
+  if (!keys.length) return { groupNum: null, slots: [] };
+  const chosen = cfState.selectedGroups[id];
+  const groupNum = (chosen !== undefined && byGrp[chosen]) ? chosen : keys[0];
+  return { groupNum, slots: byGrp[groupNum] || [] };
+}
+
+function formatCfLocation(slot) {
+  const b = (slot['בניין'] || '').trim();
+  const r = slot['חדר'];
+  const roomStr = (r !== undefined && r !== null && String(r) !== '0' && String(r).trim() !== '') ? String(r).trim() : '';
+  if (b && roomStr) return `${b} ${roomStr}`;
+  return b || roomStr || 'חדר יפורסם';
+}
+
+function formatDateYMD(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getActiveTimetableEvents() {
+  const events = [];
+  const allCourses = getAllCfCourses();
+  allCourses.forEach((c, cIdx) => {
+    const g = c.general || {};
+    const techId = g['מספר מקצוע'];
+    if (!techId || cfState.hiddenCourses[techId]) return;
+    const col = getCfCourseColor(techId, cIdx);
+    const { groupNum, slots } = getSelectedCfGroupSlots(c);
+    slots.forEach((slot, sIdx) => {
+      const dayIdx = CF_DAY_MAP[(slot['יום'] || '').trim()];
+      const tr = parseCfTimeRange(slot['שעה']);
+      if (dayIdx === undefined || dayIdx > 4 || !tr) return;
+      const type = (slot['סוג'] || 'הרצאה').trim();
+      events.push({
+        uid: `${techId}_${groupNum}_${sIdx}`,
+        techId,
+        courseCode: TECH_ID_TO_COURSE_CODE[techId] || null,
+        title: g['שם מקצוע'] || techId,
+        groupNum,
+        type,
+        isLecture: type === 'הרצאה',
+        dayIdx,
+        startMin: tr.startMin,
+        endMin: tr.endMin,
+        startStr: tr.startStr,
+        endStr: tr.endStr,
+        location: formatCfLocation(slot),
+        staff: (slot['מרצה/מתרגל'] || '').trim(),
+        color: col,
+        isCustom: false
+      });
+    });
+  });
+  (cfState.customEvents || []).forEach(ce => {
+    const s = parseTimeToMins(ce.start);
+    const e = parseTimeToMins(ce.end);
+    if (s === null || e === null || e <= s || ce.day < 0 || ce.day > 4) return;
+    events.push({
+      uid: ce.id,
+      techId: null,
+      courseCode: null,
+      title: ce.title || 'אירוע אישי',
+      groupNum: null,
+      type: ce.type || 'אישי',
+      isLecture: false,
+      dayIdx: Number(ce.day),
+      startMin: s,
+      endMin: e,
+      startStr: ce.start,
+      endStr: ce.end,
+      location: ce.location || '',
+      staff: '',
+      color: { bg: 'rgba(148, 163, 184, 0.2)', border: '#64748b' },
+      isCustom: true
+    });
+  });
+  return events;
+}
+
+function getSemesterStartStr() {
+  return cfState.semesterStart || SEMESTER_START;
+}
+
+function getSemesterWeek(nowDate) {
+  const start = new Date(getSemesterStartStr() + 'T00:00:00');
+  const now = nowDate || new Date();
   const wk = Math.floor((now - start) / (7 * 86400000)) + 1;
   return Math.max(1, Math.min(SEMESTER_WEEKS, wk));
 }
 
-function getElapsedWeeks() {
-  const start = new Date(SEMESTER_START + 'T00:00:00');
-  const now = new Date();
+function getElapsedWeeks(nowDate) {
+  const start = new Date(getSemesterStartStr() + 'T00:00:00');
+  const now = nowDate || new Date();
   const el = (now - start) / (7 * 86400000);
   return Math.max(0.5, Math.min(SEMESTER_WEEKS, el));
 }
 
-function getCourseLecture(course) {
-  const saved = lectureProgress[course.code];
-  if (typeof saved === 'number' && !isNaN(saved)) return Math.max(0, Math.min(course.lectures.length, saved));
-  return Math.min(course.lectures.length, course.defaultLecture || Math.round(getElapsedWeeks() * (course.lecturesPerWeek || 1)));
+// Compute exact automatic lecture number from CheeseFork timetable + current date/time
+function computeAutoLecture(course, nowDate) {
+  const now = nowDate || new Date();
+  const techId = COURSE_CODE_TO_TECH_ID[course.code];
+  const cfCourse = getAllCfCourses().find(c => c.general && c.general['מספר מקצוע'] === techId);
+  const noClassSet = new Set(cfState.noClassDates || []);
+  const start = new Date(getSemesterStartStr() + 'T00:00:00');
+  const maxEnd = new Date(start.getTime() + (SEMESTER_WEEKS * 7 - 1) * 86400000);
+  const effNow = now > maxEnd ? maxEnd : now;
+  const todayYMD = formatDateYMD(now);
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+
+  if (!cfCourse) {
+    const fallback = Math.max(1, Math.min(course.lectures.length, Math.round(getElapsedWeeks(now) * (course.lecturesPerWeek || 1))));
+    return { autoLec: fallback, completedSlots: fallback, weeklySummary: '', groupNum: null, nextSession: null };
+  }
+
+  const { groupNum, slots } = getSelectedCfGroupSlots(cfCourse);
+  const parsedSlots = slots.map(sl => {
+    const dayIdx = CF_DAY_MAP[(sl['יום'] || '').trim()];
+    const tr = parseCfTimeRange(sl['שעה']);
+    if (dayIdx === undefined || !tr) return null;
+    return {
+      type: (sl['סוג'] || 'הרצאה').trim(),
+      dayIdx,
+      startMin: tr.startMin,
+      endMin: tr.endMin,
+      startStr: tr.startStr,
+      endStr: tr.endStr,
+      location: formatCfLocation(sl),
+      staff: (sl['מרצה/מתרגל'] || '').trim()
+    };
+  }).filter(Boolean);
+
+  // Determine which weekly slots drive syllabus lecture numbering
+  const lecOnly = parsedSlots.filter(s => s.type === 'הרצאה');
+  const trackedSlots = course.code === 'cs'
+    ? parsedSlots // CS has 1 lecture + 1 tutorial = 2 weekly sessions matching its 24 syllabus units
+    : (lecOnly.length ? lecOnly : parsedSlots);
+
+  let completedSlots = 0;
+  if (effNow >= start && trackedSlots.length) {
+    const cursor = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    const endDay = new Date(effNow.getFullYear(), effNow.getMonth(), effNow.getDate());
+    while (cursor <= endDay) {
+      const ymd = formatDateYMD(cursor);
+      if (!noClassSet.has(ymd)) {
+        const dow = cursor.getDay();
+        for (let i = 0; i < trackedSlots.length; i++) {
+          const sl = trackedSlots[i];
+          if (sl.dayIdx === dow) {
+            if (ymd < todayYMD || (ymd === todayYMD && nowMins >= sl.startMin)) {
+              completedSlots++;
+            }
+          }
+        }
+      }
+      cursor.setDate(cursor.getDate() + 1);
+    }
+  }
+
+  let autoLec = completedSlots;
+  if (course.code === 'eng' && lecOnly.length >= 2) {
+    // English has 2 weekly meetings mapped onto 13 weekly syllabus units
+    autoLec = Math.ceil(completedSlots / 2);
+  }
+  autoLec = Math.max(1, Math.min(course.lectures.length, autoLec || 1));
+
+  // Build concise weekly lecture location summary for cards
+  const summarySlots = (lecOnly.length ? lecOnly : parsedSlots).slice().sort((a, b) => a.dayIdx - b.dayIdx || a.startMin - b.startMin);
+  const daysStr = summarySlots.map(s => `${CF_DAY_SHORT[s.dayIdx]} ${s.startStr}`).join(', ');
+  const locs = [...new Set(summarySlots.map(s => s.location).filter(Boolean))];
+  const weeklySummary = daysStr ? `${daysStr}${locs.length ? ' • ' + locs.join(' / ') : ''}` : '';
+
+  // Find next upcoming session (lecture or tutorial) for this course
+  let nextSession = null;
+  let bestDelta = Infinity;
+  const curDow = now.getDay();
+  parsedSlots.forEach(sl => {
+    let dayDiff = (sl.dayIdx - curDow + 7) % 7;
+    if (dayDiff === 0 && nowMins >= sl.endMin) dayDiff = 7;
+    const deltaMins = dayDiff * 1440 + (sl.startMin - nowMins);
+    if (deltaMins < bestDelta) {
+      bestDelta = deltaMins;
+      nextSession = { ...sl, dayDiff, deltaMins, isLive: dayDiff === 0 && nowMins >= sl.startMin && nowMins < sl.endMin };
+    }
+  });
+
+  return { autoLec, completedSlots, weeklySummary, groupNum, nextSession };
+}
+
+function isCourseLectureManual(code) {
+  return Boolean(lectureProgress && lectureProgress._manual && lectureProgress._manual[code]);
+}
+
+function getCourseLecture(course, nowDate) {
+  if (isCourseLectureManual(course.code)) {
+    const saved = lectureProgress[course.code];
+    if (typeof saved === 'number' && !isNaN(saved)) return Math.max(0, Math.min(course.lectures.length, saved));
+  }
+  return computeAutoLecture(course, nowDate).autoLec;
 }
 
 function setCourseLecture(code, val) {
   const course = COURSES_SYLLABUS.find(c => c.code === code);
   const maxL = course ? course.lectures.length : 26;
   const num = Math.max(0, Math.min(maxL, Number(val) || 0));
+  lectureProgress._v = 3;
+  if (!lectureProgress._manual) lectureProgress._manual = {};
   lectureProgress[code] = num;
-  lectureProgress._v = 2;
+  lectureProgress._manual[code] = true;
   storeSet('tech_lecture_progress', JSON.stringify(lectureProgress));
   renderReadiness();
+  renderCheeseFork();
+  if (typeof updateQuizSetFilter === 'function') updateQuizSetFilter();
+}
+
+function resetCourseLectureAuto(code) {
+  if (lectureProgress._manual) delete lectureProgress._manual[code];
+  delete lectureProgress[code];
+  storeSet('tech_lecture_progress', JSON.stringify(lectureProgress));
+  renderReadiness();
+  renderCheeseFork();
+  if (typeof updateQuizSetFilter === 'function') updateQuizSetFilter();
+  showToast('🤖 מספר ההרצאה חזר לחישוב אוטומטי לפי מערכת השעות והתאריך');
+}
+
+function getGlobalNextClass(nowDate) {
+  const now = nowDate || new Date();
+  const curDow = now.getDay();
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+  const events = getActiveTimetableEvents();
+  let best = null;
+  let bestScore = Infinity;
+  const todayList = events.filter(e => e.dayIdx === curDow).sort((a, b) => a.startMin - b.startMin);
+
+  events.forEach(ev => {
+    const isLive = ev.dayIdx === curDow && nowMins >= ev.startMin && nowMins < ev.endMin;
+    let dayDiff = (ev.dayIdx - curDow + 7) % 7;
+    if (dayDiff === 0 && nowMins >= ev.endMin) dayDiff = 7;
+    const score = isLive ? -10000 : (dayDiff * 1440 + (ev.startMin - nowMins));
+    if (score < bestScore) {
+      bestScore = score;
+      best = { ev, isLive, dayDiff, minsUntil: Math.max(0, dayDiff * 1440 + (ev.startMin - nowMins)) };
+    }
+  });
+  return { best, todayList };
+}
+
+function formatCountdownHe(dayDiff, minsUntil, dayIdx, startStr) {
+  if (dayDiff === 0) {
+    if (minsUntil < 60) return `בעוד ${minsUntil} דק׳ (היום ${startStr})`;
+    const h = Math.floor(minsUntil / 60);
+    const m = minsUntil % 60;
+    return `בעוד ${h} שע׳${m ? ' ו־' + m + ' דק׳' : ''} (היום ${startStr})`;
+  }
+  if (dayDiff === 1) return `מחר (יום ${CF_DAY_NAMES[dayIdx]}) בשעה ${startStr}`;
+  return `יום ${CF_DAY_NAMES[dayIdx]} בשעה ${startStr}`;
+}
+
+function buildNextClassBannerHtml(compact) {
+  const { best, todayList } = getGlobalNextClass();
+  if (!best) {
+    return `<div class="cf-next-banner"><div><strong>📅 אין שיעורים פעילים במערכת</strong></div></div>`;
+  }
+  const { ev, isLive, dayDiff, minsUntil } = best;
+  const badge = isLive
+    ? `<span class="badge" style="background:var(--ok-soft); color:var(--ok-text);"><span class="cf-live-dot"></span>מתקיים עכשיו!</span>`
+    : `<span class="badge badge-alg">⏰ ${formatCountdownHe(dayDiff, minsUntil, ev.dayIdx, ev.startStr)}</span>`;
+  const todaySummary = todayList.length
+    ? `<div class="muted" style="font-size:12px; margin-top:4px;">היום (${CF_DAY_NAMES[new Date().getDay()] || 'סופ״ש'}): ${todayList.map(x => `${x.startStr} ${x.title.split(' ')[0]} (${x.location})`).join(' · ')}</div>`
+    : `<div class="muted" style="font-size:12px; margin-top:4px;">אין שיעורים נוספים היום — זמן מעולה לתרגול וסימולציות!</div>`;
+
+  return `
+    <div class="cf-next-banner">
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+          ${badge}
+          <strong style="font-size:15px;">${esc(ev.type)} — ${esc(ev.title)}</strong>
+          ${ev.techId ? `<span class="badge" style="font-family:monospace;">${esc(ev.techId)}</span>` : ''}
+        </div>
+        <div style="font-size:13px; color:var(--text-soft);">
+          📍 <strong>${esc(ev.location)}</strong> · 🕒 ${esc(ev.startStr)}–${esc(ev.endStr)}${ev.staff ? ` · 👨‍🏫 ${esc(ev.staff)}` : ''}${ev.groupNum ? ` · קבוצה ${ev.groupNum}` : ''}
+        </div>
+        ${todaySummary}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${ev.courseCode ? `<button class="btn btn-sm btn-primary" onclick="jumpToPractice('${ev.courseCode}')">🎯 תרגל ${esc(ev.title.split(' ')[0])}</button>` : ''}
+        ${compact ? `<button class="btn btn-sm" onclick="openTab('schedule', document.querySelector('.tab-btn[data-tab=&quot;schedule&quot;]'))">🧀 פתח CheeseFork</button>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderReadyScheduleStrip() {
+  const el = document.getElementById('readyScheduleStrip');
+  if (!el) return;
+  el.innerHTML = buildNextClassBannerHtml(true);
+}
+
+// Compute side-by-side lane layout & detect overlapping conflicts per day
+function layoutDayEvents(dayEvents) {
+  const sorted = dayEvents.slice().sort((a, b) => a.startMin - b.startMin || (b.endMin - b.startMin) - (a.endMin - a.startMin));
+  const placed = [];
+  let conflicts = 0;
+
+  // Group into overlapping clusters
+  let cluster = [];
+  let clusterEnd = -1;
+  const flushCluster = () => {
+    if (!cluster.length) return;
+    const cols = [];
+    cluster.forEach(ev => {
+      let lane = 0;
+      while (cols[lane] !== undefined && cols[lane] > ev.startMin) lane++;
+      cols[lane] = ev.endMin;
+      ev._lane = lane;
+    });
+    const totalLanes = cols.length;
+    if (totalLanes > 1) conflicts += cluster.length - 1;
+    cluster.forEach(ev => {
+      ev._lanes = totalLanes;
+      ev._conflict = totalLanes > 1;
+      placed.push(ev);
+    });
+    cluster = [];
+    clusterEnd = -1;
+  };
+
+  sorted.forEach(ev => {
+    if (!cluster.length || ev.startMin < clusterEnd) {
+      cluster.push(ev);
+      clusterEnd = Math.max(clusterEnd, ev.endMin);
+    } else {
+      flushCluster();
+      cluster.push(ev);
+      clusterEnd = ev.endMin;
+    }
+  });
+  flushCluster();
+  return { placed, conflicts };
+}
+
+function renderCheeseFork() {
+  const banner = document.getElementById('cfNextBanner');
+  if (banner) banner.innerHTML = buildNextClassBannerHtml(false);
+  const body = document.getElementById('cfBody');
+  if (!body) return;
+
+  const allCourses = getAllCfCourses();
+  const activeEvents = getActiveTimetableEvents();
+  const totalHeightPx = ((CF_GRID_END_MIN - CF_GRID_START_MIN) / 60) * CF_PX_PER_HOUR;
+  const now = new Date();
+  const todayDow = now.getDay();
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+
+  // Compute day layouts & stats
+  let totalConflicts = 0;
+  const dayLayouts = [];
+  for (let d = 0; d < 5; d++) {
+    const res = layoutDayEvents(activeEvents.filter(e => e.dayIdx === d));
+    totalConflicts += res.conflicts;
+    dayLayouts.push(res.placed);
+  }
+  const weeklyHours = activeEvents.reduce((sum, e) => sum + (e.endMin - e.startMin) / 60, 0);
+  const totalCredits = allCourses.reduce((sum, c) => {
+    const id = c.general['מספר מקצוע'];
+    if (cfState.hiddenCourses[id]) return sum;
+    return sum + (parseFloat(c.general['נקודות']) || 0);
+  }, 0);
+
+  // Build time column ticks (08:30 to 19:30)
+  const ticksHtml = [];
+  for (let m = CF_GRID_START_MIN; m <= CF_GRID_END_MIN; m += 60) {
+    const top = ((m - CF_GRID_START_MIN) / 60) * CF_PX_PER_HOUR;
+    ticksHtml.push(`<div class="cf-time-tick" style="top:${top}px;">${formatMinsHHMM(m)}</div>`);
+  }
+
+  // Build 5 day columns
+  const colsHtml = [];
+  for (let d = 0; d < 5; d++) {
+    const isToday = d === todayDow;
+    const nowLineHtml = (isToday && nowMins >= CF_GRID_START_MIN && nowMins <= CF_GRID_END_MIN)
+      ? `<div class="cf-now-line" style="top:${((nowMins - CF_GRID_START_MIN) / 60) * CF_PX_PER_HOUR}px;"></div>`
+      : '';
+    const evsHtml = dayLayouts[d].map(ev => {
+      const top = Math.max(0, ((ev.startMin - CF_GRID_START_MIN) / 60) * CF_PX_PER_HOUR);
+      const height = Math.max(32, ((ev.endMin - ev.startMin) / 60) * CF_PX_PER_HOUR - 3);
+      const widthPct = 100 / ev._lanes;
+      const rightPct = ev._lane * widthPct;
+      const onclick = ev.techId
+        ? `openCfCourseModal('${esc(ev.techId)}')`
+        : `showToast('${esc(ev.title)} (${esc(ev.startStr)}–${esc(ev.endStr)})')`;
+      return `
+        <div class="cf-event ${ev.isLecture ? '' : 'type-tut'} ${ev._conflict ? 'is-conflict' : ''}"
+             style="top:${top}px; height:${height}px; right:calc(${rightPct}% + 2px); width:calc(${widthPct}% - 4px); background:${ev.color.bg}; border-right-color:${ev.color.border};"
+             onclick="${onclick}"
+             title="${esc(ev.title)} — ${esc(ev.type)} (${esc(ev.startStr)}–${esc(ev.endStr)}) • ${esc(ev.location)}">
+          <div class="cf-event-title">${ev._conflict ? '⚠️ ' : ''}${esc(ev.title)}</div>
+          <div class="cf-event-meta">${esc(ev.type)}${ev.groupNum ? ' ' + ev.groupNum : ''} · ${esc(ev.startStr)}–${esc(ev.endStr)}</div>
+          <div class="cf-event-loc">📍 ${esc(ev.location)}</div>
+          ${ev.staff && height >= 76 ? `<div class="cf-event-meta">👨‍🏫 ${esc(ev.staff)}</div>` : ''}
+        </div>`;
+    }).join('');
+    colsHtml.push(`<div class="cf-day-col ${isToday ? 'is-today' : ''}" style="height:${totalHeightPx}px;">${nowLineHtml}${evsHtml}</div>`);
+  }
+
+  // Course side panel cards
+  const coursesSideHtml = allCourses.map((c, idx) => {
+    const g = c.general || {};
+    const id = g['מספר מקצוע'];
+    const col = getCfCourseColor(id, idx);
+    const hidden = !!cfState.hiddenCourses[id];
+    const byGrp = getCfGroupsMap(c);
+    const grpKeys = Object.keys(byGrp).map(Number).sort((a, b) => a - b);
+    const { groupNum } = getSelectedCfGroupSlots(c);
+    const code = TECH_ID_TO_COURSE_CODE[id];
+    const sylObj = code ? COURSES_SYLLABUS.find(x => x.code === code) : null;
+    const isCore = !!code;
+    let lecBadgeHtml = '';
+    if (sylObj) {
+      const autoInfo = computeAutoLecture(sylObj);
+      const effLec = getCourseLecture(sylObj);
+      const isMan = isCourseLectureManual(code);
+      lecBadgeHtml = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px;">
+          <span class="badge ${isMan ? 'badge-kind' : 'badge-alg'}">
+            ${isMan ? `✏️ ידני: הרצאה ${effLec}/${sylObj.lectures.length}` : `🤖 אוטומטי: הרצאה ${autoInfo.autoLec}/${sylObj.lectures.length}`}
+          </span>
+          <div style="display:flex; gap:4px;">
+            ${isMan ? `<button class="btn btn-sm" style="padding:3px 7px; font-size:11px;" onclick="resetCourseLectureAuto('${code}')">🤖 אוטומטי</button>` : ''}
+            <button class="btn btn-sm" style="padding:3px 7px; font-size:11px;" onclick="jumpToPractice('${code}')">🎯 תרגל</button>
+          </div>
+        </div>`;
+    }
+    const optsHtml = grpKeys.map(gk => {
+      const label = byGrp[gk].map(sl => `${sl['סוג']} ${CF_DAY_SHORT[CF_DAY_MAP[sl['יום']]] || sl['יום']} ${(sl['שעה'] || '').split('-')[0].trim()} (${formatCfLocation(sl)})`).join(' | ');
+      return `<option value="${gk}" ${gk === groupNum ? 'selected' : ''}>קבוצה ${gk}: ${esc(label)}</option>`;
+    }).join('');
+
+    return `
+      <div class="cf-course-item ${hidden ? 'hidden-course' : ''}" style="border-right-color:${col.border};">
+        <div class="row-between" style="gap:6px;">
+          <div style="min-width:0;">
+            <div style="font-weight:700; font-size:13.5px; cursor:pointer;" onclick="openCfCourseModal('${esc(id)}')">${esc(g['שם מקצוע'])}</div>
+            <div class="muted" style="font-size:11.5px; font-family:monospace;">${esc(id)} · ${esc(g['נקודות'] || '?')} נק״ז${g['מועד א'] ? ' · מועד א׳ ' + esc(g['מועד א']) : ''}</div>
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button class="btn btn-sm" style="padding:4px 7px;" onclick="cfToggleCourseVisibility('${esc(id)}')" title="${hidden ? 'הצג במערכת' : 'הסתר מהמערכת'}">${hidden ? '👁️‍🗨️' : '👁️'}</button>
+            ${!isCore ? `<button class="btn btn-sm btn-bad" style="padding:4px 7px;" onclick="cfRemoveExtraCourse('${esc(id)}')" title="הסר קורס">✕</button>` : ''}
+          </div>
+        </div>
+        ${grpKeys.length ? `<select onchange="cfSelectGroup('${esc(id)}', this.value)" aria-label="בחירת קבוצה עבור ${esc(g['שם מקצוע'])}">${optsHtml}</select>` : ''}
+        ${lecBadgeHtml}
+      </div>`;
+  }).join('');
+
+  // Catalog search results if loaded
+  let catalogSearchHtml = '';
+  if (cfFullCatalog) {
+    const q = cfSearchQuery.trim().toLowerCase();
+    const matches = q.length >= 2
+      ? cfFullCatalog.filter(c => {
+          const g = c.general || {};
+          return (g['מספר מקצוע'] || '').includes(q) || (g['שם מקצוע'] || '').toLowerCase().includes(q);
+        }).slice(0, 8)
+      : [];
+    catalogSearchHtml = `
+      <div style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
+        <input id="cfCatalogSearchInput" value="${esc(cfSearchQuery)}" oninput="cfSearchCatalog(this.value)" placeholder="חפש מכל 1,277 קורסי הטכניון (מספר או שם, למשל 01140051 / ספורט)..." />
+        ${matches.map(c => {
+          const g = c.general;
+          return `
+            <div class="link-row" style="font-size:12.5px;">
+              <span><strong>${esc(g['מספר מקצוע'])}</strong> — ${esc(g['שם מקצוע'])} (${esc(g['נקודות'] || '?')} נק׳)</span>
+              <button class="btn btn-sm btn-primary" onclick="cfAddCatalogCourse('${esc(g['מספר מקצוע'])}')">➕ הוסף</button>
+            </div>`;
+        }).join('')}
+        ${q.length >= 2 && !matches.length ? '<div class="muted" style="font-size:12px;">לא נמצאו קורסים תואמים.</div>' : ''}
+      </div>`;
+  }
+
+  // Exam schedule table
+  const examRowsHtml = allCourses.filter(c => !cfState.hiddenCourses[c.general['מספר מקצוע']]).map(c => {
+    const g = c.general;
+    const toISO = s => {
+      const m = String(s || '').match(/^(\d{2})-(\d{2})-(\d{4})$/);
+      return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
+    };
+    const isoA = toISO(g['מועד א']);
+    const dA = isoA ? daysUntil(isoA) : null;
+    return `
+      <tr>
+        <td style="padding:8px; font-family:monospace;">${esc(g['מספר מקצוע'])}</td>
+        <td style="padding:8px; font-weight:600;">${esc(g['שם מקצוע'])}</td>
+        <td style="padding:8px;">${esc(g['נקודות'] || '-')}</td>
+        <td style="padding:8px;">${g['מועד א'] ? `<strong>${esc(g['מועד א'])}</strong>${dA !== null && dA >= 0 ? ` <span class="muted">(${dA} ימים)</span>` : ''}` : '<span class="muted">לא פורסם</span>'}</td>
+        <td style="padding:8px;">${esc(g['מועד ב'] || '—')}</td>
+      </tr>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="cf-stats-strip">
+      <span class="cf-stat-pill">🎓 סה״כ נק״ז: <strong>${totalCredits.toFixed(1).replace(/\.0$/, '')}</strong></span>
+      <span class="cf-stat-pill">🕒 שעות שבועיות: <strong>${weeklyHours.toFixed(1).replace(/\.0$/, '')}</strong></span>
+      <span class="cf-stat-pill">📆 שבוע סמסטר: <strong>${getSemesterWeek()} / ${SEMESTER_WEEKS}</strong></span>
+      <span class="cf-stat-pill ${totalConflicts > 0 ? 'conflict' : ''}">${totalConflicts > 0 ? `⚠️ ${totalConflicts} התנגשויות שעות!` : '✅ 0 התנגשויות'}</span>
+    </div>
+
+    <div class="cf-layout">
+      <div>
+        <div class="cf-grid-scroll">
+          <div class="cf-grid-wrap">
+            <div class="cf-grid-head">
+              <div class="cf-day-hdr" style="border-right:none;">שעה</div>
+              ${CF_DAY_NAMES.map((dn, i) => `<div class="cf-day-hdr ${i === todayDow ? 'is-today' : ''}">יום ${dn}${i === todayDow ? ' • היום' : ''}</div>`).join('')}
+            </div>
+            <div class="cf-grid-body">
+              <div class="cf-time-col" style="height:${totalHeightPx}px;">${ticksHtml.join('')}</div>
+              ${colsHtml.join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h3 style="margin-bottom:10px;">🗓️ לוח מועדי בחינות (נתוני CheeseFork / SAP רשמיים)</h3>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:13px;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border-strong); color:var(--muted); text-align:right;">
+                  <th style="padding:8px;">מספר</th>
+                  <th style="padding:8px;">קורס</th>
+                  <th style="padding:8px;">נק״ז</th>
+                  <th style="padding:8px;">מועד א׳</th>
+                  <th style="padding:8px;">מועד ב׳</th>
+                </tr>
+              </thead>
+              <tbody>${examRowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <h3 style="margin:0;">📚 הקורסים שלי ובחירת קבוצות</h3>
+            <span class="badge">${allCourses.length} קורסים</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${coursesSideHtml}
+          </div>
+          ${catalogSearchHtml}
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:8px;">⚙️ הגדרות ספירת הרצאות אוטומטית</h3>
+          <div style="display:grid; gap:8px; font-size:13px;">
+            <label style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span>תאריך תחילת סמסטר:</span>
+              <input type="date" style="width:auto;" value="${esc(getSemesterStartStr())}" onchange="cfSetSemesterStart(this.value)" />
+            </label>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <input type="date" id="cfNoClassInput" style="flex:1; min-width:130px;" />
+              <button class="btn btn-sm" onclick="cfAddNoClassDate()">➕ הוסף יום חופש / ביטול</button>
+            </div>
+            ${(cfState.noClassDates || []).length ? `
+              <div class="chips">
+                ${cfState.noClassDates.map(d => `<span class="badge">🚫 ${esc(d.split('-').reverse().join('.'))} <button style="background:none;border:none;color:inherit;cursor:pointer;margin-right:4px;" onclick="cfRemoveNoClassDate('${esc(d)}')">✕</button></span>`).join('')}
+              </div>` : '<div class="muted" style="font-size:12px;">המערכת סופרת אוטומטית כל הרצאה שהתקיימה מתאריך תחילת הסמסטר ועד היום. הוסף כאן ימי חג/ביטול כדי לדייק את הספירה.</div>'}
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:8px;">➕ הוסף אירוע אישי למערכת</h3>
+          <div style="display:grid; gap:7px;">
+            <input id="cfEvTitle" placeholder="שם האירוע (למשל: שעת קבלה / חזרה / ספורט)" />
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+              <select id="cfEvDay">
+                ${CF_DAY_NAMES.map((dn, i) => `<option value="${i}">יום ${dn}</option>`).join('')}
+              </select>
+              <input id="cfEvStart" type="time" value="12:30" />
+              <input id="cfEvEnd" type="time" value="13:30" />
+            </div>
+            <div style="display:flex; gap:6px;">
+              <input id="cfEvLoc" placeholder="מיקום (אופציונלי)" style="flex:1;" />
+              <button class="btn btn-sm btn-primary" onclick="cfAddCustomEvent()">הוסף</button>
+            </div>
+            ${(cfState.customEvents || []).length ? `
+              <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+                ${cfState.customEvents.map(ce => `
+                  <div class="link-row" style="font-size:12px;">
+                    <span>${esc(ce.title)} · יום ${CF_DAY_NAMES[ce.day]} ${esc(ce.start)}–${esc(ce.end)}</span>
+                    <button class="btn btn-sm btn-bad" style="padding:2px 7px;" onclick="cfRemoveCustomEvent('${esc(ce.id)}')">✕</button>
+                  </div>`).join('')}
+              </div>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function openCfCourseModal(techId) {
+  const c = getAllCfCourses().find(x => x.general && x.general['מספר מקצוע'] === techId);
+  if (!c) return;
+  cfActiveModalCourseId = techId;
+  const g = c.general;
+  const { groupNum, slots } = getSelectedCfGroupSlots(c);
+  const code = TECH_ID_TO_COURSE_CODE[techId];
+  const sylObj = code ? COURSES_SYLLABUS.find(x => x.code === code) : null;
+  const autoInfo = sylObj ? computeAutoLecture(sylObj) : null;
+  const effLec = sylObj ? getCourseLecture(sylObj) : null;
+
+  const wrap = document.getElementById('cfModalWrap');
+  if (!wrap) return;
+  wrap.innerHTML = `
+    <div class="cf-modal-backdrop" onclick="if(event.target===this) closeCfModal()">
+      <div class="cf-modal">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div>
+            <span class="badge badge-alg" style="font-family:monospace;">${esc(techId)}</span>
+            <span class="badge">${esc(g['נקודות'] || '?')} נק״ז</span>
+            <h3 style="margin:6px 0 2px 0;">${esc(g['שם מקצוע'])}</h3>
+            <div class="muted" style="font-size:12.5px;">${esc(g['פקולטה'] || '')}${g['אחראים'] ? ' • אחראי: ' + esc(g['אחראים']) : ''}</div>
+          </div>
+          <button class="btn btn-sm" onclick="closeCfModal()">✕ סגור</button>
+        </div>
+
+        ${sylObj ? `
+          <div class="callout callout-ok" style="margin-bottom:12px;">
+            <strong>🤖 מצב הרצאה נוכחי: הרצאה ${effLec} מתוך ${sylObj.lectures.length}</strong> (${isCourseLectureManual(code) ? 'עודכן ידנית' : 'מחושב אוטומטית מהתאריך ומערכת השעות'})<br>
+            נושא ההרצאה הנוכחית: ${formatMath(sylObj.lectures[Math.max(0, effLec - 1)] || '')}
+          </div>` : ''}
+
+        <div style="margin-bottom:12px;">
+          <strong style="font-size:13px;">📅 שעות קבוצה ${groupNum || ''} במערכת שלך:</strong>
+          <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+            ${slots.map(sl => `
+              <div class="link-row" style="font-size:13px;">
+                <span><strong>${esc(sl['סוג'])}</strong> — יום ${esc(sl['יום'])} ${esc(sl['שעה'])}</span>
+                <span>📍 ${esc(formatCfLocation(sl))}${sl['מרצה/מתרגל'] ? ' · ' + esc(sl['מרצה/מתרגל']) : ''}</span>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        ${g['מועד א'] || g['מועד ב'] ? `
+          <div style="font-size:13px; margin-bottom:12px;">
+            <strong>🗓️ בחינות:</strong> מועד א׳: <strong>${esc(g['מועד א'] || '—')}</strong> · מועד ב׳: <strong>${esc(g['מועד ב'] || '—')}</strong>
+          </div>` : ''}
+
+        ${g['סילבוס'] ? `
+          <div style="font-size:13px; color:var(--text-soft); background:var(--surface-2); padding:10px 12px; border-radius:9px; margin-bottom:14px;">
+            <strong style="color:var(--text);">📖 סילבוס רשמי (SAP / CheeseFork):</strong><br>${esc(g['סילבוס'])}
+          </div>` : ''}
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          ${code ? `<button class="btn btn-primary btn-sm" onclick="closeCfModal(); jumpToPractice('${code}')">🎯 תרגל שאלות עד הרצאה ${effLec}</button>` : ''}
+          ${code ? `<button class="btn btn-sm" onclick="closeCfModal(); openExamPrepFor('${code}')">🎓 סימולציית מבחן לקורס</button>` : ''}
+          <a class="btn btn-sm" target="_blank" rel="noopener" href="https://cheesefork.cf/?course=${encodeURIComponent(techId)}">🧀 פתח ב־CheeseFork.cf ↗</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+function closeCfModal() {
+  cfActiveModalCourseId = null;
+  const wrap = document.getElementById('cfModalWrap');
+  if (wrap) wrap.innerHTML = '';
+}
+
+function cfSelectGroup(techId, groupVal) {
+  cfState.selectedGroups[techId] = Number(groupVal);
+  saveCfState();
+  renderCheeseFork();
+  renderReadiness();
+  if (typeof updateQuizSetFilter === 'function') updateQuizSetFilter();
+  showToast('הקבוצה עודכנה במערכת השעות ומספר ההרצאה חושב מחדש ✓');
+}
+
+function cfToggleCourseVisibility(techId) {
+  cfState.hiddenCourses[techId] = !cfState.hiddenCourses[techId];
+  saveCfState();
+  renderCheeseFork();
+  renderReadyScheduleStrip();
+}
+
+function cfSetSemesterStart(ymd) {
+  if (!ymd) return;
+  cfState.semesterStart = ymd;
+  saveCfState();
+  renderCheeseFork();
+  renderReadiness();
+  if (typeof updateQuizSetFilter === 'function') updateQuizSetFilter();
+  showToast('תאריך תחילת הסמסטר עודכן ✓');
+}
+
+function cfAddNoClassDate() {
+  const inp = document.getElementById('cfNoClassInput');
+  const val = inp ? inp.value : '';
+  if (!val) return;
+  if (!cfState.noClassDates.includes(val)) {
+    cfState.noClassDates.push(val);
+    cfState.noClassDates.sort();
+    saveCfState();
+    renderCheeseFork();
+    renderReadiness();
+    if (typeof updateQuizSetFilter === 'function') updateQuizSetFilter();
+    showToast('יום הביטול נוסף — מספר ההרצאות התעדכן אוטומטית ✓');
+  }
+}
+
+function cfRemoveNoClassDate(ymd) {
+  cfState.noClassDates = (cfState.noClassDates || []).filter(d => d !== ymd);
+  saveCfState();
+  renderCheeseFork();
+  renderReadiness();
+  if (typeof updateQuizSetFilter === 'function') updateQuizSetFilter();
+}
+
+function cfAddCustomEvent() {
+  const title = (document.getElementById('cfEvTitle') || {}).value?.trim();
+  const day = Number((document.getElementById('cfEvDay') || {}).value || 0);
+  const start = (document.getElementById('cfEvStart') || {}).value || '12:30';
+  const end = (document.getElementById('cfEvEnd') || {}).value || '13:30';
+  const location = (document.getElementById('cfEvLoc') || {}).value?.trim() || '';
+  if (!title) { showToast('הזן שם לאירוע'); return; }
+  if (parseTimeToMins(end) <= parseTimeToMins(start)) { showToast('שעת הסיום חייבת להיות אחרי ההתחלה'); return; }
+  cfState.customEvents.push({ id: 'ce_' + Date.now(), title, day, start, end, location, type: 'אישי' });
+  saveCfState();
+  renderCheeseFork();
+  renderReadyScheduleStrip();
+  showToast('האירוע נוסף למערכת השעות ✓');
+}
+
+function cfRemoveCustomEvent(id) {
+  cfState.customEvents = (cfState.customEvents || []).filter(e => e.id !== id);
+  saveCfState();
+  renderCheeseFork();
+  renderReadyScheduleStrip();
+}
+
+async function cfLoadFullCatalog() {
+  const btn = document.getElementById('cfCatalogBtn');
+  if (cfFullCatalog) { showToast(`הקטלוג כבר טעון (${cfFullCatalog.length} קורסים)`); return; }
+  if (btn) btn.textContent = '⏳ טוען קטלוג CheeseFork...';
+  try {
+    const res = await fetch('https://raw.githubusercontent.com/michael-maltsev/technion-sap-info-fetcher/gh-pages/courses_2026_200.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    cfFullCatalog = await res.json();
+    if (btn) btn.textContent = `✅ קטלוג טכניון טעון (${cfFullCatalog.length} קורסים)`;
+    renderCheeseFork();
+    showToast(`נטענו ${cfFullCatalog.length} קורסי טכניון חיים מ־CheeseFork! 🧀`);
+  } catch (e) {
+    if (btn) btn.textContent = '🔄 טען קטלוג טכניון מלא (1,277 קורסים)';
+    showToast('לא ניתן לטעון קטלוג אונליין כרגע — 5 הקורסים שלך זמינים במלואם אופליין');
+  }
+}
+
+function cfSearchCatalog(val) {
+  cfSearchQuery = val || '';
+  renderCheeseFork();
+  const inp = document.getElementById('cfCatalogSearchInput');
+  if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+
+function cfAddCatalogCourse(techId) {
+  if (!cfFullCatalog) return;
+  const found = cfFullCatalog.find(c => c.general && c.general['מספר מקצוע'] === techId);
+  if (!found) return;
+  if (getAllCfCourses().some(c => c.general['מספר מקצוע'] === techId)) {
+    showToast('הקורס כבר נמצא במערכת שלך');
+    return;
+  }
+  cfState.extraCourses.push({ general: found.general, schedule: found.schedule || [] });
+  saveCfState();
+  renderCheeseFork();
+  renderReadyScheduleStrip();
+  showToast(`נוסף למערכת: ${found.general['שם מקצוע']} ✓`);
+}
+
+function cfRemoveExtraCourse(techId) {
+  cfState.extraCourses = (cfState.extraCourses || []).filter(c => c.general && c.general['מספר מקצוע'] !== techId);
+  delete cfState.selectedGroups[techId];
+  delete cfState.hiddenCourses[techId];
+  saveCfState();
+  renderCheeseFork();
+  renderReadyScheduleStrip();
+}
+
+function cfImportIcs(inputEl) {
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const text = String(reader.result || '');
+    const blocks = text.split('BEGIN:VEVENT').slice(1);
+    let added = 0;
+    const seen = new Set();
+    blocks.forEach(blk => {
+      const getField = (name) => {
+        const m = blk.match(new RegExp('^' + name + '(?:;[^:]*)?:(.*)$', 'm'));
+        return m ? m[1].trim() : '';
+      };
+      const summary = getField('SUMMARY').replace(/\\,/g, ',');
+      const location = getField('LOCATION').replace(/\\,/g, ',');
+      const dtStart = getField('DTSTART');
+      const dtEnd = getField('DTEND');
+      const mS = dtStart.match(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/);
+      const mE = dtEnd.match(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/);
+      if (!summary || !mS || !mE) return;
+      const d = new Date(Number(mS[1]), Number(mS[2]) - 1, Number(mS[3]));
+      const dow = d.getDay();
+      if (dow < 0 || dow > 4) return;
+      const start = `${mS[4]}:${mS[5]}`;
+      const end = `${mE[4]}:${mE[5]}`;
+      const key = `${summary}_${dow}_${start}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      cfState.customEvents.push({ id: 'ics_' + Date.now() + '_' + added, title: summary, day: dow, start, end, location, type: 'ICS' });
+      added++;
+    });
+    saveCfState();
+    renderCheeseFork();
+    renderReadyScheduleStrip();
+    showToast(added ? `יובאו ${added} שיעורים מקובץ CheeseFork .ics ✓` : 'לא נמצאו אירועים שבועיים בקובץ .ics');
+  };
+  reader.readAsText(file);
+  inputEl.value = '';
+}
+
+function cfExportIcs() {
+  const events = getActiveTimetableEvents();
+  const start = new Date(getSemesterStartStr() + 'T00:00:00');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Technion Study Hub//CheeseFork//HE'];
+  const pad2 = n => String(n).padStart(2, '0');
+  events.forEach((ev, idx) => {
+    const d = new Date(start.getTime());
+    const diff = (ev.dayIdx - d.getDay() + 7) % 7;
+    d.setDate(d.getDate() + diff);
+    const ymd = `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+    const sH = pad2(Math.floor(ev.startMin / 60)), sM = pad2(ev.startMin % 60);
+    const eH = pad2(Math.floor(ev.endMin / 60)), eM = pad2(ev.endMin % 60);
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:tsh-${idx}-${ymd}@technion`,
+      `SUMMARY:${ev.title} (${ev.type})`,
+      `LOCATION:${ev.location}`,
+      `DESCRIPTION:${ev.staff ? 'מרצה/מתרגל: ' + ev.staff : ''}`,
+      `DTSTART:${ymd}T${sH}${sM}00`,
+      `DTEND:${ymd}T${eH}${eM}00`,
+      `RRULE:FREQ=WEEKLY;COUNT=${SEMESTER_WEEKS}`,
+      'END:VEVENT'
+    );
+  });
+  lines.push('END:VCALENDAR');
+  if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'technion_cheesefork_winter_2026_2027.ics';
+    a.click();
+    showToast('קובץ המערכת (.ics) הורד לייבוא ליומן ✓');
+  }
+  return lines.join('\r\n');
+}
+
+function cfResetDefaults() {
+  cfState = {
+    semesterStart: SEMESTER_START,
+    selectedGroups: { ...CF_DEFAULT_GROUPS },
+    hiddenCourses: {},
+    extraCourses: [],
+    customEvents: [],
+    noClassDates: []
+  };
+  saveCfState();
+  renderCheeseFork();
+  renderReadiness();
+  if (typeof updateQuizSetFilter === 'function') updateQuizSetFilter();
+  showToast('מערכת השעות אופסה לברירת המחדל של חורף תשפ"ז ✓');
 }
 
 function toggleSyllabusList(code) {
@@ -4398,9 +5768,10 @@ function jumpToPractice(courseCode, setName, qType) {
 }
 
 function computeCourseReadiness(course, currentWeek) {
+  const autoInfo = computeAutoLecture(course);
   const curLec = getCourseLecture(course);
-  const lpw = course.lecturesPerWeek || 1;
-  const expectedLec = Math.max(1, Math.min(course.lectures.length, Math.round(getElapsedWeeks() * lpw)));
+  const isManual = isCourseLectureManual(course.code);
+  const expectedLec = autoInfo.autoLec;
   const targetForMidterm = course.midtermLecture && daysUntil(course.midtermDate) >= 0;
   const targetLec = targetForMidterm ? course.midtermLecture : expectedLec;
   const lecPct = Math.min(100, Math.round((curLec / Math.max(1, targetLec)) * 100));
@@ -4447,14 +5818,14 @@ function computeCourseReadiness(course, currentWeek) {
 
   let recommendation = '';
   if (paceDiff <= -2) recommendation = `השלם קודם את הרצאות ${curLec + 1}–${expectedLec} כדי להדביק את קצב הסמסטר.`;
-  else if (qScorePct !== null && qAttempted < Math.min(8, qs.length)) recommendation = `פתור לפחות 10 שאלות בטאב התרגול (כולל אמריקאיות בסגנון מבחן) כדי למדוד דיוק אמיתי בקורס.`;
+  else if (qScorePct !== null && qAttempted < Math.min(8, qs.length)) recommendation = `פתור לפחות 10 שאלות בטאב התרגול (מסוננות אוטומטית עד הרצאה ${curLec}) כדי למדוד דיוק אמיתי בקורס.`;
   else if (qAcc !== null && qAcc < 75) recommendation = `הדיוק שלך בתרגול הוא ${qAcc}% — חזור על השאלות שטעית בהן ופתח "הסבר מעמיק".`;
   else if (thmPct !== null && thmPct < 60) recommendation = `עבור על בנק המשפטים וסמן "✅ שולט" על משפטים שכבר יושבים אצלך חזק.`;
   else if (cardPct !== null && cardPct < 70) recommendation = `עשה סבב קצר בכרטיסיות החזרה כדי לנעול את מלכודות הבוחן.`;
-  else recommendation = `אתה בקצב מצוין! המשך לפתור שאלות אמריקאיות ומבחני עבר ולחדד את יומן הטעויות.`;
+  else recommendation = `אתה בקצב מצוין! המשך לפתור שאלות אמריקאיות וסימולציות מבחן ולחדד את יומן הטעויות.`;
 
   return {
-    curLec, expectedLec, targetLec, targetForMidterm, lecPct, paceDiff,
+    curLec, expectedLec, isManual, autoInfo, targetLec, targetForMidterm, lecPct, paceDiff,
     thmsTotal: thms.length, thmDone, thmPct,
     qsTotal: qs.length, qAttempted, qAcc, qScorePct,
     cardsTotal: cards.length, cardsDone, cardPct,
@@ -4463,6 +5834,7 @@ function computeCourseReadiness(course, currentWeek) {
 }
 
 function renderReadiness() {
+  renderReadyScheduleStrip();
   const currentWeek = getSemesterWeek();
   const semPct = Math.round((getElapsedWeeks() / SEMESTER_WEEKS) * 100);
   const metrics = COURSES_SYLLABUS.map(c => ({ course: c, m: computeCourseReadiness(c, currentWeek) }));
@@ -4480,7 +5852,7 @@ function renderReadiness() {
     <div class="stat-tile">
       <div class="stat-label">מיקום בסמסטר (חורף תשפ"ז)</div>
       <div class="stat-val">שבוע ${currentWeek} / ${SEMESTER_WEEKS}</div>
-      <div class="stat-sub">${semPct}% מהסמסטר • 2 הרצ'/שבוע בחדו"א, אלגברה ומדמ"ח</div>
+      <div class="stat-sub">${semPct}% מהסמסטר • מסונכרן אוטומטית למערכת השעות (CheeseFork)</div>
     </div>
     <div class="stat-tile">
       <div class="stat-label">מוכנות לבוחן הקרוב (חדו"א 14.12)</div>
@@ -4532,11 +5904,17 @@ function renderReadiness() {
         ? `<span class="badge badge-kind">פער של הרצאה 1</span>`
         : `<span class="badge" style="background:var(--bad-soft); color:var(--bad-text);">פער של ${Math.abs(m.paceDiff)} הרצאות</span>`;
 
+    const modeBadge = m.isManual
+      ? `<span class="badge badge-kind">✏️ ידני</span>`
+      : `<span class="badge badge-alg">🤖 אוטומטי מהמערכת</span>`;
+
     const examNote = course.midtermDate && daysUntil(course.midtermDate) >= 0
       ? `בוחן אמצע: ${course.midtermDate.split('-').reverse().join('.')} (עד הרצאה ${course.midtermLecture})`
       : `מועד א': ${course.finalDate.split('-').reverse().join('.')}`;
 
-    const lpwNote = (course.lecturesPerWeek || 1) > 1 ? `${course.lecturesPerWeek} הרצ'/שבוע` : `הרצאה/שבוע`;
+    const schedNote = m.autoInfo && m.autoInfo.weeklySummary
+      ? `📍 ${m.autoInfo.weeklySummary}${m.autoInfo.groupNum ? ` (קבוצה ${m.autoInfo.groupNum})` : ''}`
+      : '';
     const isOpen = !!openSyllabi[course.code];
     const barColor = m.total >= 80 ? 'var(--ok)' : m.total >= 60 ? 'var(--primary)' : m.total >= 40 ? 'var(--warn)' : 'var(--bad)';
 
@@ -4547,8 +5925,10 @@ function renderReadiness() {
             <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:4px;">
               <strong style="font-size:16px;">${esc(course.name)}</strong>
               ${paceBadge}
+              ${modeBadge}
             </div>
-            <div class="muted" style="font-size:12.5px;">${esc(course.lecturer)} • ${lpwNote} • ${examNote}</div>
+            <div class="muted" style="font-size:12.5px;">${esc(course.lecturer)} • ${examNote}</div>
+            ${schedNote ? `<div style="font-size:12px; color:var(--primary); margin-top:3px; font-weight:600;">${esc(schedNote)}</div>` : ''}
           </div>
           <div class="score-ring ${m.scoreCls}">${m.total}%</div>
         </div>
@@ -4562,10 +5942,11 @@ function renderReadiness() {
           <button class="btn btn-sm" onclick="setCourseLecture('${course.code}', ${m.curLec - 1})" title="הרצאה קודמת">−</button>
           <input type="range" min="0" max="${course.lectures.length}" value="${m.curLec}" oninput="setCourseLecture('${course.code}', this.value)" aria-label="מספר הרצאה ב-${esc(course.name)}" />
           <button class="btn btn-sm" onclick="setCourseLecture('${course.code}', ${m.curLec + 1})" title="הרצאה הבאה">+</button>
+          ${m.isManual ? `<button class="btn btn-sm" onclick="resetCourseLectureAuto('${course.code}')" title="חזור לחישוב אוטומטי ממערכת השעות">🤖 אוטומטי</button>` : ''}
         </div>
 
         <div class="metric-row">
-          <span class="metric-chip">📅 הרצאות: ${m.curLec}/${m.targetLec}${m.targetForMidterm ? ' לבוחן' : ' צפוי'} (צפוי היום: ~${m.expectedLec})</span>
+          <span class="metric-chip">📅 הרצאות: ${m.curLec}/${m.targetLec}${m.targetForMidterm ? ' לבוחן' : ' צפוי'} (לפי המערכת היום: ${m.expectedLec})</span>
           ${m.thmsTotal ? `<span class="metric-chip">📚 משפטים: ${m.thmDone}/${m.thmsTotal}</span>` : ''}
           ${m.qsTotal ? `<span class="metric-chip">🎯 תרגול: ${m.qAttempted}/${m.qsTotal}${m.qAcc !== null ? ` (${m.qAcc}% דיוק)` : ''}</span>` : ''}
           ${m.cardsTotal ? `<span class="metric-chip">🃏 כרטיסיות: ${m.cardsDone}/${m.cardsTotal}</span>` : ''}
@@ -5508,8 +6889,10 @@ function renderExamPrep() {
   mountAllPads();
 }
 
-// Initialize Readiness & Exam Prep AFTER all configs and state variables are declared
+// Initialize CheeseFork, Readiness, Exam Prep & schedule-filtered Practice Drills AFTER all configs are declared
+renderCheeseFork();
 renderReadiness();
+updateQuizSetFilter();
 
 // === LIVE AUTO-SYNC LOADER (reads data.json on GitHub Pages; falls back gracefully offline) ===
 async function loadLiveData() {
@@ -5520,6 +6903,10 @@ async function loadLiveData() {
     const d = await res.json();
     if (Array.isArray(d.exams) && d.exams.length) { exams = d.exams; renderExams(); }
     if (Array.isArray(d.upcoming)) { upcoming = d.upcoming; renderUpcoming(); }
+    if (Array.isArray(d.cheeseforkCourses) && d.cheeseforkCourses.length) {
+      baseCheeseForkCourses = d.cheeseforkCourses;
+      renderCheeseFork();
+    }
     if (Array.isArray(d.theoremBank) && d.theoremBank.length) {
       theoremBank = d.theoremBank;
       updateCourseFilter();
@@ -5528,7 +6915,6 @@ async function loadLiveData() {
     }
     if (Array.isArray(d.quizData) && d.quizData.length) {
       baseQuizData = d.quizData;
-      updateQuizSetFilter();
     }
     if (Array.isArray(d.openExamBank) && d.openExamBank.length) {
       baseOpenExamBank = d.openExamBank;
@@ -5541,6 +6927,7 @@ async function loadLiveData() {
       document.getElementById('brandSub').textContent = `סהר קנדל • חורף תשפ"ז • עודכן ${d.lastUpdated}`;
     }
     renderReadiness();
+    updateQuizSetFilter();
   } catch (e) {
     // Offline or data.json not uploaded yet — built-in fallback data stays active
   }
