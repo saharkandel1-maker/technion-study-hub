@@ -7,75 +7,76 @@
 <title>Technion Study Hub — חורף תשפ"ז</title>
 <style>
   :root {
-    --bg: #0d1016;
-    --surface: #141821;
-    --surface-2: #1b212e;
-    --surface-hover: #212838;
-    --border: #272f40;
-    --border-strong: #364158;
-    --text: #eef2f8;
-    --text-soft: #c5cedf;
-    --muted: #8a95ad;
-    --primary: #3b82f6;
-    --primary-hover: #2563eb;
-    --primary-soft: rgba(59, 130, 246, 0.14);
+    --bg: #0e0f11;
+    --surface: #15171a;
+    --surface-2: #1c1e22;
+    --surface-hover: #24272d;
+    --border: #272a30;
+    --border-strong: #383c45;
+    --text: #f2f4f7;
+    --text-soft: #c7ccd6;
+    --muted: #8b919d;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: rgba(37, 99, 235, 0.13);
     --ok: #10b981;
-    --ok-soft: rgba(16, 185, 129, 0.13);
+    --ok-soft: rgba(16, 185, 129, 0.12);
     --ok-text: #6ee7b7;
-    --warn: #f59e0b;
-    --warn-soft: rgba(245, 158, 11, 0.12);
-    --warn-text: #fcd34d;
-    --bad: #ef4444;
-    --bad-soft: rgba(239, 68, 68, 0.13);
-    --bad-text: #fca5a5;
-    --cyan: #06b6d4;
-    --cyan-soft: rgba(6, 182, 212, 0.13);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.12);
+    --warn-text: #fbbf24;
+    --bad: #dc2626;
+    --bad-soft: rgba(220, 38, 38, 0.12);
+    --bad-text: #f87171;
+    --cyan: #0891b2;
+    --cyan-soft: rgba(8, 145, 178, 0.12);
     --cyan-text: #67e8f9;
-    --code-bg: #0a0d13;
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-    --radius: 14px;
-    --radius-sm: 9px;
+    --code-bg: #101215;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --radius: 10px;
+    --radius-sm: 7px;
   }
 
   body.light {
-    --bg: #f5f7fb;
+    --bg: #f8f9fa;
     --surface: #ffffff;
-    --surface-2: #f1f4f9;
-    --surface-hover: #e7ecf5;
-    --border: #dde3ee;
-    --border-strong: #c4cddf;
-    --text: #111827;
-    --text-soft: #374151;
-    --muted: #64748b;
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --primary-soft: rgba(37, 99, 235, 0.1);
+    --surface-2: #f3f4f6;
+    --surface-hover: #e9ecef;
+    --border: #e2e5ea;
+    --border-strong: #cbd2dc;
+    --text: #111317;
+    --text-soft: #3b404b;
+    --muted: #666e7d;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: rgba(29, 78, 216, 0.08);
     --ok: #059669;
-    --ok-soft: rgba(5, 150, 105, 0.1);
+    --ok-soft: rgba(5, 150, 105, 0.09);
     --ok-text: #047857;
-    --warn: #d97706;
-    --warn-soft: rgba(217, 119, 6, 0.11);
-    --warn-text: #b45309;
+    --warn: #b45309;
+    --warn-soft: rgba(180, 83, 9, 0.09);
+    --warn-text: #92400e;
     --bad: #dc2626;
-    --bad-soft: rgba(220, 38, 38, 0.1);
+    --bad-soft: rgba(220, 38, 38, 0.09);
     --bad-text: #b91c1c;
-    --cyan: #0891b2;
-    --cyan-soft: rgba(8, 145, 178, 0.11);
-    --cyan-text: #0e7490;
-    --code-bg: #eef2f7;
-    --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    --cyan: #0e7490;
+    --cyan-soft: rgba(14, 116, 144, 0.09);
+    --cyan-text: #155e75;
+    --code-bg: #f1f3f5;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Rubik", "Heebo", Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Rubik", "Heebo", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   /* Header */
@@ -83,14 +84,14 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: color-mix(in srgb, var(--surface) 90%, transparent);
-    backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
-    max-width: 1180px;
+    max-width: 1220px;
     margin: 0 auto;
-    padding: 14px 20px;
+    padding: 11px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -100,30 +101,30 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
   .brand-mark {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: var(--primary);
-    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--text);
+    color: var(--bg);
     display: grid;
     place-items: center;
     font-weight: 800;
-    font-size: 16px;
-    letter-spacing: -0.5px;
+    font-size: 14px;
+    letter-spacing: -0.6px;
     flex-shrink: 0;
   }
   .brand h1 {
     margin: 0;
-    font-size: 17px;
+    font-size: 15.5px;
     font-weight: 700;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.25px;
   }
   .brand-sub {
     color: var(--muted);
-    font-size: 12.5px;
+    font-size: 12px;
   }
   .topbar-right {
     display: flex;
@@ -142,26 +143,51 @@
     gap: 6px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    padding: 5px 11px;
-    border-radius: 999px;
+    padding: 4px 10px;
+    border-radius: 6px;
     font-size: 12px;
     color: var(--text-soft);
   }
   .exam-pill strong {
-    color: var(--primary);
+    color: var(--text);
     font-variant-numeric: tabular-nums;
+  }
+  .cmd-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: border-color 0.14s, color 0.14s;
+  }
+  .cmd-trigger-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .cmd-kbd {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
   }
   .theme-btn {
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
     cursor: pointer;
     display: grid;
     place-items: center;
-    font-size: 15px;
+    font-size: 14px;
     transition: background 0.15s, border-color 0.15s;
   }
   .theme-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
@@ -1586,6 +1612,183 @@
     cursor: pointer;
   }
   .yt-mini-btn:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+
+  /* Crisp non-AI functional surface refinements */
+  .cf-next-banner {
+    background: var(--surface) !important;
+    border: 1px solid var(--border-strong) !important;
+    box-shadow: var(--shadow) !important;
+  }
+  .cf-live-dot { box-shadow: none !important; }
+  .tab-ico {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    opacity: 0.78;
+  }
+  .tab-btn.active .tab-ico { opacity: 1; color: var(--primary); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* === ADVANCED ANALYTICS & STATISTICS === */
+  .stats-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 900px) { .stats-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .stats-kpi-grid { grid-template-columns: 1fr; } }
+  .stats-kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+  }
+  .stats-kpi-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .stats-kpi-val {
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+  .stats-kpi-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 10px;
+  }
+  @media (max-width: 640px) { .heatmap-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+  .hm-cell {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .hm-cell.l1 { background: color-mix(in srgb, var(--ok) 22%, var(--surface-2)); border-color: color-mix(in srgb, var(--ok) 35%, var(--border)); color: var(--text-soft); }
+  .hm-cell.l2 { background: color-mix(in srgb, var(--ok) 45%, var(--surface-2)); border-color: color-mix(in srgb, var(--ok) 60%, var(--border)); color: var(--text); }
+  .hm-cell.l3 { background: color-mix(in srgb, var(--ok) 72%, var(--surface-2)); border-color: var(--ok); color: #fff; font-weight: 700; }
+  .hm-cell.l4 { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 800; }
+  .hm-cell.is-today { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+  .stats-table-wrap { overflow-x: auto; }
+  .stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats-table th {
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+  .stats-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .stats-table tr:last-child td { border-bottom: none; }
+  .stats-table tr:hover td { background: var(--surface-2); }
+
+  .thm-bar-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) 110px 52px auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .thm-bar-row:last-child { border-bottom: none; }
+  @media (max-width: 680px) { .thm-bar-row { grid-template-columns: 1fr auto; } }
+
+  /* === COMMAND PALETTE (Ctrl+K / Cmd+K) === */
+  .cmd-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 10, 13, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 300;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 11vh 16px 16px;
+  }
+  .cmd-dialog {
+    width: 100%;
+    max-width: 580px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+  .cmd-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cmd-input-wrap input {
+    border: none;
+    background: transparent;
+    padding: 4px 0;
+    font-size: 14.5px;
+    box-shadow: none;
+  }
+  .cmd-input-wrap input:focus { outline: none; border: none; }
+  .cmd-results {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 6px;
+  }
+  .cmd-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .cmd-item:hover, .cmd-item.selected { background: var(--surface-2); }
+  .cmd-item-cat {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
 </style>
 </head>
 <body>
@@ -1593,7 +1796,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-mark">T+</div>
+      <div class="brand-mark">T</div>
       <div>
         <h1>Technion Study Hub</h1>
         <div class="brand-sub" id="brandSub">סהר קנדל • חורף תשפ"ז</div>
@@ -1601,30 +1804,68 @@
     </div>
     <div class="topbar-right">
       <div class="countdown-strip" id="countdownStrip"></div>
-      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="החלף מצב בהיר/כהה" aria-label="החלף מצב תצוגה">☀️</button>
+      <button class="cmd-trigger-btn" onclick="openCmdPalette()" title="חיפוש ומעבר מהיר (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>חיפוש מהיר</span>
+        <span class="cmd-kbd">⌘K</span>
+      </button>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="החלף מצב בהיר/כהה" aria-label="החלף מצב תצוגה">☀</button>
     </div>
   </div>
 </header>
 
 <div class="nav-wrap">
   <nav role="tablist">
-    <button class="tab-btn active" role="tab" data-tab="ready" onclick="openTab('ready', this)">📊 מוכנות ומפת סמסטר</button>
-    <button class="tab-btn" role="tab" data-tab="schedule" onclick="openTab('schedule', this)">📅 מערכת שעות (CheeseFork)</button>
-    <button class="tab-btn" role="tab" data-tab="exam" onclick="openTab('exam', this)">🎓 סימולציות והכנה למבחן</button>
-    <button class="tab-btn" role="tab" data-tab="bank" onclick="openTab('bank', this)">📚 בנק משפטים</button>
-    <button class="tab-btn" role="tab" data-tab="alg" onclick="openTab('alg', this)">🎯 תרגול ושאלות</button>
-    <button class="tab-btn" role="tab" data-tab="cards" onclick="openTab('cards', this)">🃏 כרטיסיות אמצע</button>
-    <button class="tab-btn" role="tab" data-tab="ww" onclick="openTab('ww', this)">⚡ בודק WeBWorK</button>
-    <button class="tab-btn" role="tab" data-tab="focus" onclick="openTab('focus', this)">⏱️ פומודורו וטעויות</button>
-    <button class="tab-btn" role="tab" data-tab="hub" onclick="openTab('hub', this)">🚀 קישורים מהירים</button>
+    <button class="tab-btn active" role="tab" data-tab="ready" onclick="openTab('ready', this)">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>מפת סמסטר</span>
+    </button>
+    <button class="tab-btn" role="tab" data-tab="schedule" onclick="openTab('schedule', this)">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>מערכת שעות</span>
+    </button>
+    <button class="tab-btn" role="tab" data-tab="stats" onclick="openTab('stats', this)">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span>סטטיסטיקות</span>
+    </button>
+    <button class="tab-btn" role="tab" data-tab="exam" onclick="openTab('exam', this)">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <span>סימולציות מבחן</span>
+    </button>
+    <button class="tab-btn" role="tab" data-tab="alg" onclick="openTab('alg', this)">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+      <span>תרגול שאלות</span>
+    </button>
+    <button class="tab-btn" role="tab" data-tab="bank" onclick="openTab('bank', this)">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>בנק משפטים</span>
+    </button>
+    <button class="tab-btn" role="tab" data-tab="cards" onclick="openTab('cards', this)">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="14" rx="2"/><path d="M6 9h8M6 13h5M22 9v10a2 2 0 0 1-2 2H8"/></svg>
+      <span>כרטיסיות</span>
+    </button>
+    <button class="tab-btn" role="tab" data-tab="ww" onclick="openTab('ww', this)">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <span>WeBWorK</span>
+    </button>
+    <button class="tab-btn" role="tab" data-tab="focus" onclick="openTab('focus', this)">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+      <span>פומודורו וטעויות</span>
+    </button>
+    <button class="tab-btn" role="tab" data-tab="hub" onclick="openTab('hub', this)">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span>קישורים</span>
+    </button>
   </nav>
 </div>
+
+<div id="cmdPaletteWrap"></div>
 
 <main>
   <section class="upcoming-bar" id="upcomingBar" aria-label="הגשות קרובות">
     <div class="row-between">
-      <strong style="font-size:13.5px;">📅 הגשות ומטלות קרובות (מסונכרן אוטומטית מהיומן)</strong>
-      <small class="muted" id="upcomingCount"></small>
+      <strong style="font-size:13px;">הגשות ומטלות קרובות (מסונכרן מהיומן)</strong>
+      <small class="muted num" id="upcomingCount"></small>
     </div>
     <div class="upcoming-list" id="upcomingList"></div>
   </section>
@@ -1633,12 +1874,12 @@
   <section id="tab-ready" class="tab active">
     <div class="section-header">
       <div>
-        <h2>הערכת רמה, מוכנות לבחנים ומפת סמסטר</h2>
-        <p>מספר ההרצאה בכל קורס מחושב אוטומטית לפי התאריך ומערכת השעות שלך (CheeseFork) — וניתן גם לעדכון ידני בכל רגע</p>
+        <h2>מפת סמסטר ומוכנות לבחנים</h2>
+        <p>מספר ההרצאה מחושב אוטומטית ממערכת השעות והתאריך — משוקלל עם תרגולים, משפטים, כרטיסיות וסימולציות</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-sm btn-primary" onclick="openTab('schedule', document.querySelector('.tab-btn[data-tab=&quot;schedule&quot;]'))">📅 מערכת שעות (CheeseFork)</button>
-        <button class="btn btn-sm" onclick="resetQuizStats()">↺ אפס סטטיסטיקת תרגול</button>
+        <button class="btn btn-sm btn-primary" onclick="openTab('schedule', document.querySelector('.tab-btn[data-tab=&quot;schedule&quot;]'))">מערכת שעות</button>
+        <button class="btn btn-sm" onclick="openTab('stats', document.querySelector('.tab-btn[data-tab=&quot;stats&quot;]'))">אנליטיקה מתקדמת</button>
       </div>
     </div>
 
@@ -1648,12 +1889,29 @@
     <div class="grid grid-2" id="readyCoursesGrid"></div>
   </section>
 
+  <!-- TAB 0S: ADVANCED STATISTICS & ANALYTICS -->
+  <section id="tab-stats" class="tab">
+    <div class="section-header">
+      <div>
+        <h2>סטטיסטיקות למידה ואנליטיקה מתקדמת</h2>
+        <p>רצף יומי, מפת פעילות 30 יום, מגמת ציוני סימולציות, דיוק לפי משפט ומטריצת שליטה לפי קורס</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="exportProgressBackup()">ייצוא גיבוי JSON</button>
+        <button class="btn btn-sm" onclick="document.getElementById('backupImportInput').click()">שחזור מגיבוי</button>
+        <input id="backupImportInput" type="file" accept="application/json,.json" style="display:none;" onchange="importProgressBackup(this)" />
+        <button class="btn btn-sm" onclick="resetQuizStats()">אפס סטטיסטיקת תרגול</button>
+      </div>
+    </div>
+    <div id="statsBody"></div>
+  </section>
+
   <!-- TAB 0A: BUILT-IN CHEESEFORK TIMETABLE APP -->
   <section id="tab-schedule" class="tab">
     <div class="section-header">
       <div>
-        <h2>🧀 מערכת שעות טכניונית — CheeseFork מובנה (חורף תשפ"ז 2026–2027)</h2>
-        <p>כל הקורסים, הקבוצות, הבניינים, החדרים, המרצים, מועדי הבחינות וזיהוי התנגשויות — עם חישוב אוטומטי של מספר ההרצאה הנוכחי בכל קורס</p>
+        <h2>מערכת שעות — CheeseFork מובנה (חורף תשפ"ז)</h2>
+        <p>קורסים, קבוצות, בניינים, חדרים, מרצים, מועדי בחינות וזיהוי התנגשויות — עם ספירת הרצאות אוטומטית</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-sm btn-primary" id="cfCatalogBtn" onclick="cfLoadFullCatalog()">🔄 טען קטלוג טכניון מלא (1,277 קורסים)</button>
@@ -2371,6 +2629,7 @@ function openTab(id, btn) {
   document.getElementById('tab-' + id).classList.add('active');
   if (btn) btn.classList.add('active');
   if (id === 'schedule' && typeof renderCheeseFork === 'function') renderCheeseFork();
+  if (id === 'stats' && typeof renderAdvancedStats === 'function') renderAdvancedStats();
   if ((id === 'alg' || id === 'exam') && typeof mountAllPads === 'function') setTimeout(mountAllPads, 20);
 }
 
@@ -3643,7 +3902,9 @@ function ytVidKey(courseCode, lecNum, idx) {
 function toggleYtWatched(vidKey) {
   ytWatched[vidKey] = !ytWatched[vidKey];
   storeSet('tech_yt_watched', JSON.stringify(ytWatched));
+  if (ytWatched[vidKey] && typeof logStudyEvent === 'function') logStudyEvent('vids', 1);
   if (typeof renderReadiness === 'function') renderReadiness();
+  if (typeof renderAdvancedStats === 'function') renderAdvancedStats();
   if (cfActiveModalCourseId && typeof openCfCourseModal === 'function') openCfCourseModal(cfActiveModalCourseId);
   if (typeof quizData !== 'undefined' && quizData[qIdx] && typeof renderCheatSheet === 'function') {
     renderCheatSheet(quizData[qIdx].c || 'alg');
@@ -6141,17 +6402,21 @@ function quizKey(qObj) {
 
 function recordQuizAttempt(qObj, ok) {
   const k = quizKey(qObj);
-  if (!quizStats[k]) quizStats[k] = { c: qObj.c || 'alg', set: qObj.set || '', q: qObj.q || '', ok: 0, bad: 0 };
+  if (!quizStats[k]) quizStats[k] = { c: qObj.c || 'alg', set: qObj.set || '', thmId: qObj.thmId || '', q: qObj.q || '', ok: 0, bad: 0 };
+  if (qObj.thmId && !quizStats[k].thmId) quizStats[k].thmId = qObj.thmId;
   if (ok) quizStats[k].ok++;
   else quizStats[k].bad++;
   storeSet('tech_quiz_stats', JSON.stringify(quizStats));
+  if (typeof logStudyEvent === 'function') logStudyEvent(ok ? 'qOk' : 'qBad', 1);
   renderReadiness();
+  if (typeof renderAdvancedStats === 'function') renderAdvancedStats();
 }
 
 function resetQuizStats() {
   quizStats = {};
   storeRemove('tech_quiz_stats');
   renderReadiness();
+  if (typeof renderAdvancedStats === 'function') renderAdvancedStats();
   showToast('סטטיסטיקת התרגול אופסה');
 }
 
@@ -6826,7 +7091,9 @@ function submitExamSim() {
   if (simHistory.length > 20) simHistory = simHistory.slice(0, 20);
   simState.histSavedIdx = 0;
   storeSet('tech_sim_history', JSON.stringify(simHistory));
+  if (typeof logStudyEvent === 'function') logStudyEvent('sims', 1);
   renderExamPrep();
+  if (typeof renderAdvancedStats === 'function') renderAdvancedStats();
 }
 
 function saveAllSimMistakes() {
@@ -7308,9 +7575,417 @@ function renderExamPrep() {
   mountAllPads();
 }
 
-// Initialize CheeseFork, Readiness, Exam Prep & schedule-filtered Practice Drills AFTER all configs are declared
+// === ADVANCED STATISTICS & ANALYTICS ENGINE ===
+let studyLog = JSON.parse(storeGet('tech_study_log', '{}')); // { 'YYYY-MM-DD': { qOk, qBad, sims, vids } }
+
+function logStudyEvent(field, delta) {
+  const key = formatDateYMD(new Date());
+  if (!studyLog[key]) studyLog[key] = { qOk: 0, qBad: 0, sims: 0, vids: 0 };
+  studyLog[key][field] = (studyLog[key][field] || 0) + (delta || 1);
+  storeSet('tech_study_log', JSON.stringify(studyLog));
+}
+
+function getDayActivityScore(rec) {
+  if (!rec) return 0;
+  return (rec.qOk || 0) + (rec.qBad || 0) + (rec.sims || 0) * 8 + (rec.vids || 0) * 3;
+}
+
+function computeStudyStreak() {
+  const today = new Date();
+  let current = 0;
+  let best = 0;
+  let running = 0;
+  // Walk backwards 90 days for best & current streak
+  const days = [];
+  for (let i = 89; i >= 0; i--) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+    const ymd = formatDateYMD(d);
+    const score = getDayActivityScore(studyLog[ymd]);
+    days.push({ ymd, score });
+    if (score > 0) {
+      running++;
+      if (running > best) best = running;
+    } else {
+      running = 0;
+    }
+  }
+  // Current streak counts back from today (or yesterday if today not started yet)
+  let idx = days.length - 1;
+  if (days[idx].score === 0 && idx > 0 && days[idx - 1].score > 0) idx--;
+  while (idx >= 0 && days[idx].score > 0) {
+    current++;
+    idx--;
+  }
+  return { current, best };
+}
+
+function buildSimTrendSvg(history) {
+  const pts = (history || []).slice(0, 12).reverse();
+  if (!pts.length) {
+    return `<div class="muted" style="padding:28px 12px; text-align:center; font-size:13px;">עדיין לא הוגשו סימולציות מבחן. הגש סימולציה ראשונה כדי לראות גרף מגמת ציונים.</div>`;
+  }
+  const W = 520, H = 178, padL = 34, padR = 16, padT = 16, padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const yOf = val => padT + plotH * (1 - Math.max(0, Math.min(100, val)) / 100);
+  const xOf = i => pts.length === 1 ? padL + plotW / 2 : padL + (i / (pts.length - 1)) * plotW;
+
+  const polyPts = pts.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.grade).toFixed(1)}`).join(' ');
+  const areaPts = `${xOf(0).toFixed(1)},${(padT + plotH).toFixed(1)} ${polyPts} ${xOf(pts.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)}`;
+  const yPass = yOf(55).toFixed(1);
+  const yTarget = yOf(85).toFixed(1);
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="גרף מגמת ציוני סימולציות">
+      ${[0, 25, 50, 75, 100].map(v => `
+        <line x1="${padL}" y1="${yOf(v).toFixed(1)}" x2="${W - padR}" y2="${yOf(v).toFixed(1)}" stroke="var(--border)" stroke-width="1" />
+        <text x="${padL - 6}" y="${(yOf(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="ui-monospace, monospace">${v}</text>
+      `).join('')}
+      <line x1="${padL}" y1="${yPass}" x2="${W - padR}" y2="${yPass}" stroke="var(--warn)" stroke-width="1" stroke-dasharray="4 3" />
+      <text x="${W - padR}" y="${Number(yPass) - 3}" text-anchor="end" font-size="9.5" fill="var(--warn-text)">עובר 55</text>
+      <line x1="${padL}" y1="${yTarget}" x2="${W - padR}" y2="${yTarget}" stroke="var(--ok)" stroke-width="1" stroke-dasharray="4 3" />
+      <text x="${W - padR}" y="${Number(yTarget) - 3}" text-anchor="end" font-size="9.5" fill="var(--ok-text)">יעד 85</text>
+      ${pts.length > 1 ? `<polygon points="${areaPts}" fill="var(--primary-soft)" />` : ''}
+      ${pts.length > 1 ? `<polyline points="${polyPts}" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />` : ''}
+      ${pts.map((p, i) => {
+        const cx = xOf(i).toFixed(1), cy = yOf(p.grade).toFixed(1);
+        const col = p.grade >= 85 ? 'var(--ok)' : p.grade >= 55 ? 'var(--primary)' : 'var(--bad)';
+        return `
+          <circle cx="${cx}" cy="${cy}" r="4.5" fill="${col}" stroke="var(--surface)" stroke-width="1.5">
+            <title>${esc(p.date)} — ${esc(COURSE_NAMES[p.course] || p.course)}: ${p.grade}</title>
+          </circle>
+          <text x="${cx}" y="${Number(cy) - 8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)" font-family="ui-monospace, monospace">${p.grade}</text>
+          <text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${esc((p.date || '').slice(0, 5))}</text>`;
+      }).join('')}
+    </svg>`;
+}
+
+function renderAdvancedStats() {
+  const el = document.getElementById('statsBody');
+  if (!el) return;
+
+  const streak = computeStudyStreak();
+  const attempts = Object.values(quizStats);
+  const totalOk = attempts.reduce((s, x) => s + (x.ok || 0), 0);
+  const totalBad = attempts.reduce((s, x) => s + (x.bad || 0), 0);
+  const totalAns = totalOk + totalBad;
+  const accPct = totalAns ? Math.round((totalOk / totalAns) * 100) : 0;
+  const uniqueQ = attempts.filter(x => (x.ok + x.bad) > 0).length;
+  const covPct = baseQuizData.length ? Math.round((uniqueQ / baseQuizData.length) * 100) : 0;
+
+  const simGrades = simHistory.map(s => Number(s.grade) || 0);
+  const simAvg = simGrades.length ? Math.round(simGrades.reduce((a, b) => a + b, 0) / simGrades.length) : null;
+  const simBest = simGrades.length ? Math.max(...simGrades) : null;
+  const simDelta = simGrades.length >= 2 ? (simGrades[0] - simGrades[1]) : null;
+
+  const pomoDone = Number(storeGet('tech_pomo_done', '0')) || 0;
+  const watchedTotal = Object.values(ytWatched || {}).filter(Boolean).length;
+  const thmsMastered = theoremBank.filter(t => bankDone[t.id]).length;
+
+  // 30-day heatmap cells
+  const today = new Date();
+  const todayYMD = formatDateYMD(today);
+  const hmCells = [];
+  let activeDays30 = 0;
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+    const ymd = formatDateYMD(d);
+    const rec = studyLog[ymd];
+    const score = getDayActivityScore(rec);
+    if (score > 0) activeDays30++;
+    const lvl = score >= 25 ? 'l4' : score >= 12 ? 'l3' : score >= 5 ? 'l2' : score > 0 ? 'l1' : '';
+    const tip = `${ymd.split('-').reverse().join('.')}: ${rec ? `${(rec.qOk||0)+(rec.qBad||0)} שאלות, ${rec.sims||0} סימולציות, ${rec.vids||0} סרטונים` : 'ללא פעילות'}`;
+    hmCells.push(`<div class="hm-cell ${lvl} ${ymd === todayYMD ? 'is-today' : ''}" title="${esc(tip)}">${d.getDate()}</div>`);
+  }
+
+  // Per-course performance matrix
+  const curWeek = getSemesterWeek();
+  const matrixRows = COURSES_SYLLABUS.map(c => {
+    const m = computeCourseReadiness(c, curWeek);
+    const cSims = simHistory.filter(s => s.course === c.code);
+    const cSimAvg = cSims.length ? Math.round(cSims.reduce((s, x) => s + x.grade, 0) / cSims.length) : null;
+    const cVidsDone = Object.keys(ytWatched || {}).filter(k => ytWatched[k] && k.startsWith(c.code + '_')).length;
+    const cVidsTot = c.lectures.length * 2;
+    return `
+      <tr>
+        <td><strong>${esc(c.name)}</strong></td>
+        <td>${m.curLec}/${c.lectures.length} <span class="muted" style="font-size:11px;">(${m.isManual ? 'ידני' : 'אוטו'})</span></td>
+        <td>${m.thmsTotal ? `${m.thmDone}/${m.thmsTotal}` : '—'}</td>
+        <td>${m.qAttempted}/${m.qsTotal}</td>
+        <td>${m.qAcc !== null ? `<strong style="color:${m.qAcc >= 80 ? 'var(--ok-text)' : m.qAcc >= 60 ? 'var(--text)' : 'var(--bad-text)'};">${m.qAcc}%</strong>` : '<span class="muted">—</span>'}</td>
+        <td>${m.cardsTotal ? `${m.cardsDone}/${m.cardsTotal}` : '—'}</td>
+        <td>${cVidsDone}/${cVidsTot}</td>
+        <td>${cSimAvg !== null ? `<strong>${cSimAvg}</strong> (${cSims.length})` : '<span class="muted">—</span>'}</td>
+        <td><strong>${m.total}%</strong></td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-sm" onclick="jumpToPractice('${c.code}')">תרגל</button>
+          <button class="btn btn-sm" onclick="openExamPrepFor('${c.code}')">מבחן</button>
+        </td>
+      </tr>`;
+  }).join('');
+
+  // Theorem-level accuracy breakdown
+  const thmAgg = {};
+  baseQuizData.forEach(q => {
+    if (!q.thmId) return;
+    const st = quizStats[quizKey(q)];
+    if (!st || (st.ok + st.bad) === 0) return;
+    if (!thmAgg[q.thmId]) thmAgg[q.thmId] = { id: q.thmId, ok: 0, bad: 0 };
+    thmAgg[q.thmId].ok += st.ok;
+    thmAgg[q.thmId].bad += st.bad;
+  });
+  const thmRanked = Object.values(thmAgg).map(t => {
+    const obj = theoremBank.find(x => x.id === t.id);
+    const total = t.ok + t.bad;
+    return { ...t, total, acc: Math.round((t.ok / total) * 100), title: obj ? obj.title : t.id, c: obj ? obj.c : 'alg' };
+  }).sort((a, b) => a.acc - b.acc || b.bad - a.bad).slice(0, 10);
+
+  const thmRowsHtml = thmRanked.length
+    ? thmRanked.map(t => {
+        const col = t.acc >= 80 ? 'var(--ok)' : t.acc >= 60 ? 'var(--warn)' : 'var(--bad)';
+        return `
+          <div class="thm-bar-row">
+            <div style="min-width:0;">
+              <div style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${formatMath(t.title)}</div>
+              <div class="muted" style="font-size:11px;">${esc(COURSE_NAMES[t.c] || t.c)} · ${t.ok}/${t.total} נכונות</div>
+            </div>
+            <div class="progress-track" style="height:7px;"><div class="progress-fill" style="width:${t.acc}%; background:${col};"></div></div>
+            <strong class="num" style="text-align:left;">${t.acc}%</strong>
+            <button class="btn btn-sm" onclick="openTab('alg', document.querySelector('.tab-btn[data-tab=&quot;alg&quot;]')); drillSameTheorem('${esc(t.id)}')">חזק</button>
+          </div>`;
+      }).join('')
+    : `<div class="muted" style="padding:14px 0; font-size:13px;">פתור שאלות בטאב התרגול כדי לקבל פילוח דיוק מדויק לפי משפט וזיהוי נקודות תורפה.</div>`;
+
+  el.innerHTML = `
+    <div class="stats-kpi-grid">
+      <div class="stats-kpi">
+        <div class="stats-kpi-label">רצף למידה יומי</div>
+        <div class="stats-kpi-val">${streak.current} ימים</div>
+        <div class="stats-kpi-sub">שיא אישי: ${streak.best} ימים · פעיל ב־${activeDays30}/30 הימים האחרונים</div>
+      </div>
+      <div class="stats-kpi">
+        <div class="stats-kpi-label">דיוק וכיסוי מאגר השאלות</div>
+        <div class="stats-kpi-val">${totalAns ? accPct + '%' : '—'}</div>
+        <div class="stats-kpi-sub">${totalAns} תשובות (${totalOk} נכונות) · כיסוי ${uniqueQ}/${baseQuizData.length} (${covPct}%)</div>
+      </div>
+      <div class="stats-kpi">
+        <div class="stats-kpi-label">ממוצע סימולציות מבחן</div>
+        <div class="stats-kpi-val">${simAvg !== null ? simAvg : '—'}</div>
+        <div class="stats-kpi-sub">${simGrades.length ? `שיא: ${simBest} · ${simGrades.length} סימולציות${simDelta !== null ? ` (${simDelta >= 0 ? '+' : ''}${simDelta} מהאחרונה)` : ''}` : 'טרם הוגשה סימולציה'}</div>
+      </div>
+      <div class="stats-kpi">
+        <div class="stats-kpi-label">הספק לימודי מצטבר</div>
+        <div class="stats-kpi-val">${pomoDone * 25} דק׳</div>
+        <div class="stats-kpi-sub">${thmsMastered}/${theoremBank.length} משפטים · ${watchedTotal} סרטונים · ${mistakes.length} ביומן טעויות</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="row-between">
+          <h3 style="margin:0;">מפת פעילות — 30 הימים האחרונים</h3>
+          <span class="muted num" style="font-size:12px;">${activeDays30} ימי למידה</span>
+        </div>
+        <div class="heatmap-grid">${hmCells.join('')}</div>
+        <div class="row-between" style="margin-top:10px; font-size:11.5px; color:var(--muted);">
+          <span>לפני 30 יום</span>
+          <span>עוצמה: נמוכה → גבוהה · מסגרת כחולה = היום</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:6px;">
+          <h3 style="margin:0;">מגמת ציונים בסימולציות מבחן</h3>
+          <span class="muted num" style="font-size:12px;">${simGrades.length} סימולציות</span>
+        </div>
+        ${buildSimTrendSvg(simHistory)}
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 style="margin:0;">מטריצת ביצועים ושליטה לפי קורס</h3>
+        <span class="muted" style="font-size:12px;">מסונכרן למערכת השעות (CheeseFork)</span>
+      </div>
+      <div class="stats-table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>קורס</th>
+              <th>הרצאה</th>
+              <th>משפטים</th>
+              <th>שאלות</th>
+              <th>דיוק</th>
+              <th>כרטיסיות</th>
+              <th>סרטונים</th>
+              <th>ממוצע סימ׳</th>
+              <th>מוכנות</th>
+              <th>פעולה</th>
+            </tr>
+          </thead>
+          <tbody>${matrixRows}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between" style="margin-bottom:6px;">
+        <h3 style="margin:0;">דיוק לפי משפט — איתור נקודות תורפה</h3>
+        <span class="muted" style="font-size:12px;">ממוין מהחלש לחזק</span>
+      </div>
+      ${thmRowsHtml}
+    </div>`;
+}
+
+function exportProgressBackup() {
+  const keys = [
+    'tech_bank_done', 'tech_exam_check', 'tech_lecture_progress', 'tech_mastery',
+    'tech_mistakes', 'tech_pad_paper', 'tech_pad_pen_only', 'tech_pomo_done',
+    'tech_quiz_pad_open', 'tech_quiz_stats', 'tech_sim_history', 'tech_theme',
+    'tech_cf_state', 'tech_quiz_lec_scope', 'tech_quiz_lec_min', 'tech_quiz_lec_max',
+    'tech_yt_watched', 'tech_study_log'
+  ];
+  const dump = { exportedAt: new Date().toISOString(), app: 'technion-study-hub', data: {} };
+  keys.forEach(k => {
+    const v = storeGet(k, null);
+    if (v !== null) dump.data[k] = v;
+  });
+  if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `technion_study_hub_backup_${formatDateYMD(new Date())}.json`;
+    a.click();
+    showToast('קובץ גיבוי ההתקדמות הורד ✓');
+  }
+  return dump;
+}
+
+function importProgressBackup(inputEl) {
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || '{}'));
+      if (!parsed || !parsed.data || typeof parsed.data !== 'object') throw new Error('Invalid backup');
+      Object.entries(parsed.data).forEach(([k, v]) => {
+        if (k.startsWith('tech_')) storeSet(k, String(v));
+      });
+      showToast('הגיבוי שוחזר בהצלחה — מרענן את הדף ✓');
+      if (typeof location !== 'undefined' && location.reload) setTimeout(() => location.reload(), 400);
+    } catch (e) {
+      showToast('קובץ הגיבוי אינו תקין');
+    }
+  };
+  reader.readAsText(file);
+  inputEl.value = '';
+}
+
+// === COMMAND PALETTE (Ctrl+K / Cmd+K) ===
+let cmdOpen = false;
+let cmdQuery = '';
+let cmdMatches = [];
+
+function buildCmdItems() {
+  const items = [
+    { cat: 'ניווט', label: 'מפת סמסטר ומוכנות', kw: 'ready roadmap מוכנות מפה', run: () => openTab('ready', document.querySelector('.tab-btn[data-tab="ready"]')) },
+    { cat: 'ניווט', label: 'מערכת שעות (CheeseFork)', kw: 'schedule cheesefork מערכת שעות חדרים', run: () => openTab('schedule', document.querySelector('.tab-btn[data-tab="schedule"]')) },
+    { cat: 'ניווט', label: 'סטטיסטיקות ואנליטיקה מתקדמת', kw: 'stats analytics heatmap סטטיסטיקות', run: () => openTab('stats', document.querySelector('.tab-btn[data-tab="stats"]')) },
+    { cat: 'ניווט', label: 'סימולציות מבחן טכניוני (100 נק׳)', kw: 'exam simulation מבחן סימולציה', run: () => openTab('exam', document.querySelector('.tab-btn[data-tab="exam"]')) },
+    { cat: 'ניווט', label: 'תרגול שאלות + דף GoodNotes', kw: 'quiz drill תרגול שאלות goodnotes', run: () => openTab('alg', document.querySelector('.tab-btn[data-tab="alg"]')) },
+    { cat: 'ניווט', label: 'בנק משפטים והגדרות', kw: 'bank theorems משפטים', run: () => openTab('bank', document.querySelector('.tab-btn[data-tab="bank"]')) },
+    { cat: 'ניווט', label: 'כרטיסיות חזרה', kw: 'cards flashcards כרטיסיות', run: () => openTab('cards', document.querySelector('.tab-btn[data-tab="cards"]')) },
+    { cat: 'ניווט', label: 'בודק תחביר WeBWorK', kw: 'webwork syntax', run: () => openTab('ww', document.querySelector('.tab-btn[data-tab="ww"]')) },
+    { cat: 'ניווט', label: 'פומודורו ויומן טעויות', kw: 'pomodoro mistakes פומודורו טעויות', run: () => openTab('focus', document.querySelector('.tab-btn[data-tab="focus"]')) }
+  ];
+  COURSES_SYLLABUS.forEach(c => {
+    items.push({ cat: 'תרגול', label: `תרגל עכשיו — ${c.name}`, kw: c.code + ' ' + c.name, run: () => jumpToPractice(c.code) });
+    items.push({ cat: 'סימולציה', label: `מבחן טכניוני מלא — ${c.name}`, kw: c.code + ' ' + c.name + ' מבחן', run: () => { openExamPrepFor(c.code); startFullTechnionExam(false); } });
+  });
+  theoremBank.forEach(t => {
+    items.push({
+      cat: 'משפט',
+      label: `${t.title} (${COURSE_NAMES[t.c] || t.c})`,
+      kw: (t.title + ' ' + t.topic + ' ' + t.body).toLowerCase(),
+      run: () => {
+        openTab('bank', document.querySelector('.tab-btn[data-tab="bank"]'));
+        const inp = document.getElementById('bankSearch');
+        if (inp) { inp.value = t.title.slice(0, 20); renderBank(); }
+      }
+    });
+  });
+  return items;
+}
+
+function openCmdPalette() {
+  cmdOpen = true;
+  cmdQuery = '';
+  renderCmdPalette();
+  const inp = document.getElementById('cmdPaletteInput');
+  if (inp) inp.focus();
+}
+
+function closeCmdPalette() {
+  cmdOpen = false;
+  const wrap = document.getElementById('cmdPaletteWrap');
+  if (wrap) wrap.innerHTML = '';
+}
+
+function filterCmdPalette(q) {
+  cmdQuery = q || '';
+  renderCmdPalette();
+  const inp = document.getElementById('cmdPaletteInput');
+  if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+
+function execCmdItem(idx) {
+  const item = cmdMatches[idx];
+  closeCmdPalette();
+  if (item && typeof item.run === 'function') item.run();
+}
+
+function renderCmdPalette() {
+  const wrap = document.getElementById('cmdPaletteWrap');
+  if (!wrap) return;
+  if (!cmdOpen) { wrap.innerHTML = ''; return; }
+  const all = buildCmdItems();
+  const q = cmdQuery.trim().toLowerCase();
+  cmdMatches = q ? all.filter(it => (it.label + ' ' + it.kw).toLowerCase().includes(q)).slice(0, 12) : all.slice(0, 10);
+  wrap.innerHTML = `
+    <div class="cmd-backdrop" onclick="if(event.target===this) closeCmdPalette()">
+      <div class="cmd-dialog" role="dialog" aria-label="חיפוש מהיר">
+        <div class="cmd-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="cmdPaletteInput" value="${esc(cmdQuery)}" oninput="filterCmdPalette(this.value)" onkeydown="if(event.key==='Escape') closeCmdPalette(); if(event.key==='Enter' && cmdMatches.length) execCmdItem(0);" placeholder="חפש קורס, משפט, סימולציה או מסך..." />
+          <span class="cmd-kbd">ESC</span>
+        </div>
+        <div class="cmd-results">
+          ${cmdMatches.map((it, i) => `
+            <div class="cmd-item ${i === 0 ? 'selected' : ''}" onclick="execCmdItem(${i})">
+              <span>${esc(it.label)}</span>
+              <span class="cmd-item-cat">${esc(it.cat)}</span>
+            </div>`).join('') || '<div class="muted" style="padding:18px; text-align:center; font-size:13px;">לא נמצאו תוצאות</div>'}
+        </div>
+      </div>
+    </div>`;
+}
+
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdOpen) closeCmdPalette(); else openCmdPalette();
+    } else if (e.key === 'Escape' && cmdOpen) {
+      closeCmdPalette();
+    }
+  });
+}
+
+// Initialize CheeseFork, Readiness, Stats, Exam Prep & schedule-filtered Practice Drills AFTER all configs are declared
 renderCheeseFork();
 renderReadiness();
+renderAdvancedStats();
 updateQuizSetFilter();
 
 // === LIVE AUTO-SYNC LOADER (reads data.json on GitHub Pages; falls back gracefully offline) ===
