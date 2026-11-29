@@ -991,6 +991,100 @@
     align-items: center;
     margin-top: 8px;
   }
+  .m-frac-sm { font-size: 0.82em; margin: 0 0.12em; }
+  .sim-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .sim-preset-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 13px 15px;
+    border-radius: 11px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    text-align: right;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.08s;
+  }
+  .sim-preset-btn:hover {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 10%, var(--surface-2));
+    transform: translateY(-1px);
+  }
+  .sim-preset-btn.featured {
+    border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
+    background: color-mix(in srgb, var(--primary) 12%, var(--surface-2));
+  }
+  .sim-custom-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .sim-custom-row select { width: auto; }
+  .sim-nav-strip {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .sim-nav-dot {
+    min-width: 34px;
+    height: 32px;
+    padding: 0 7px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .sim-nav-dot:hover { border-color: var(--primary); color: var(--text); }
+  .sim-nav-dot.ans { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .sim-nav-dot.flagged { background: var(--warn-soft); border-color: var(--warn); color: var(--warn-text); }
+  .sim-diag-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+  .sim-diag-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .sim-hist-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
 </style>
 </head>
 <body>
@@ -1014,7 +1108,7 @@
 <div class="nav-wrap">
   <nav role="tablist">
     <button class="tab-btn active" role="tab" data-tab="ready" onclick="openTab('ready', this)">📊 מוכנות ומפת סמסטר</button>
-    <button class="tab-btn" role="tab" data-tab="exam" onclick="openTab('exam', this)">🎓 הכנה לבחינות</button>
+    <button class="tab-btn" role="tab" data-tab="exam" onclick="openTab('exam', this)">🎓 סימולציות והכנה למבחן</button>
     <button class="tab-btn" role="tab" data-tab="bank" onclick="openTab('bank', this)">📚 בנק משפטים</button>
     <button class="tab-btn" role="tab" data-tab="alg" onclick="openTab('alg', this)">🎯 תרגול ושאלות</button>
     <button class="tab-btn" role="tab" data-tab="cards" onclick="openTab('cards', this)">🃏 כרטיסיות אמצע</button>
@@ -1414,9 +1508,12 @@ const NON_FRAC_WORDS = new Set([
   'max','min','or','and','if','else','elif','try','except','for','while',
   'in','not','is','true','false','none','seen','unseen','skimming','scanning',
   'input','output','return','print','read','write','int','float','str','bool',
-  'list','dict','set','tuple','hw','gr','lp','dp','cpm','pert','eoq','ev','ai'
+  'list','dict','set','tuple','hw','gr','lp','dp','cpm','pert','eoq','ev','ai',
+  'start','stop','slack','float'
 ]);
 const BB_MAP = { R:'ℝ', C:'ℂ', Q:'ℚ', Z:'ℤ', N:'ℕ' };
+const SUP_UNI = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','⁺':'+','⁻':'-' };
+const SUB_UNI = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' };
 
 function findMatchingClose(str, openIdx, openCh, closeCh) {
   let depth = 0;
@@ -1473,12 +1570,18 @@ function styleMathPlain(chunk, slots, inScript) {
       const sym = m[4].trim();
       const disp = sym === '-' ? '−' : esc(sym);
       const before = chunk.slice(0, m.index).trimEnd();
-      const isUnary = (sym === '-' || sym === '+') && (!before || /[(\[{,=≠≤≥<>⇒⇔→∈∉⊆∩∪⊕+\-·]$/.test(before));
+      const isUnary = (sym === '-' || sym === '+') && (!before || /[(\[{|=≠≤≥<>⇒⇔→∈∉⊆∩∪⊕+\-·,]$/.test(before));
       out += isUnary ? disp : `<span class="${relCls}">${disp}</span>`;
       prevState = /[∈∉⊆]/.test(sym) ? 'set' : 'op';
     } else if (m[5] !== undefined) {
-      out += '<span class="m-dot">·</span>';
-      prevState = 'op';
+      const prevCh = chunk[m.index - 1] || '';
+      const nextCh = chunk[m.index + 1] || '';
+      if (/[Qp]/.test(prevCh) && !/[A-Za-z0-9(]/.test(nextCh)) {
+        out += '<sup class="m-sup">*</sup>';
+      } else {
+        out += '<span class="m-dot">·</span>';
+        prevState = 'op';
+      }
     } else {
       out += esc(m[6]);
       if (m[6].trim()) prevState = '';
@@ -1486,13 +1589,100 @@ function styleMathPlain(chunk, slots, inScript) {
   }
   return out;
 }
+function typesetFractions(s, slots, put, depth) {
+  if (depth > 2) return s;
+  let fGuard = 0, searchFrom = 0;
+  const isAtomChar = c => /[A-Za-z0-9π∞εδαβλμρΠθω'′*\u0304\uE000\uE001]/.test(c);
+  while (fGuard++ < 35) {
+    const slashIdx = s.indexOf('/', searchFrom);
+    if (slashIdx === -1) break;
+    if (s[slashIdx + 1] === '/' || s[slashIdx - 1] === '/') { searchFrom = slashIdx + 2; continue; }
+
+    let lEnd = slashIdx - 1;
+    while (lEnd >= 0 && s[lEnd] === ' ') lEnd--;
+    let lStart = lEnd;
+    if (lEnd < 0) { searchFrom = slashIdx + 1; continue; }
+
+    while (lStart >= 0) {
+      if (s[lStart] === '\uE001') {
+        const o = s.lastIndexOf('\uE000', lStart);
+        if (o !== -1) { lStart = o - 1; continue; }
+      }
+      // Match |...| in numerator ONLY when numerator ends with '|' (or |...| followed by a slot like |w|²) and no relation inside
+      if (s[lStart] === '|' && (lStart === lEnd || s[lStart + 1] === '\uE000')) {
+        const o = s.lastIndexOf('|', lStart - 1);
+        if (o !== -1 && !/[=≠≤≥<>⇒⇔→,;]/.test(s.slice(o + 1, lStart))) { lStart = o - 1; continue; }
+      }
+      if (s[lStart] === ')' || s[lStart] === ']') {
+        const o = findMatchingOpen(s, lStart, s[lStart] === ')' ? '(' : '[', s[lStart]);
+        if (o !== -1) {
+          lStart = o - 1;
+          let fnStart = lStart;
+          while (fnStart >= 0 && /[A-Za-z]/.test(s[fnStart])) fnStart--;
+          if (fnStart < lStart) lStart = fnStart;
+          continue;
+        }
+      }
+      if (isAtomChar(s[lStart]) || (s[lStart] === '.' && lStart > 0 && /[0-9]/.test(s[lStart - 1]) && /[0-9]/.test(s[lStart + 1] || ''))) {
+        lStart--; continue;
+      }
+      break;
+    }
+    lStart++;
+    const numRaw = s.slice(lStart, lEnd + 1).trim();
+
+    let rStart = slashIdx + 1;
+    while (rStart < s.length && s[rStart] === ' ') rStart++;
+    let rEnd = rStart;
+    if (rStart >= s.length) { searchFrom = slashIdx + 1; continue; }
+
+    while (rEnd < s.length) {
+      if (s[rEnd] === '\uE000') {
+        const c = s.indexOf('\uE001', rEnd);
+        if (c !== -1) { rEnd = c + 1; continue; }
+      }
+      // Match |...| in denominator ONLY when denominator starts with '|' (e.g. 5x/|x|, K/|f(x)|) and no relation inside
+      if (s[rEnd] === '|' && rEnd === rStart) {
+        const c = s.indexOf('|', rEnd + 1);
+        if (c !== -1 && !/[=≠≤≥<>⇒⇔→,;]/.test(s.slice(rEnd + 1, c))) { rEnd = c + 1; continue; }
+      }
+      if (s[rEnd] === '(' || s[rEnd] === '[') {
+        const c = findMatchingClose(s, rEnd, s[rEnd], s[rEnd] === '(' ? ')' : ']');
+        if (c !== -1) { rEnd = c + 1; continue; }
+      }
+      if (isAtomChar(s[rEnd]) || (s[rEnd] === '.' && rEnd > 0 && /[0-9]/.test(s[rEnd - 1]) && /[0-9]/.test(s[rEnd + 1] || ''))) {
+        rEnd++; continue;
+      }
+      break;
+    }
+    const denRaw = s.slice(rStart, rEnd).trim();
+
+    const numLow = numRaw.toLowerCase(), denLow = denRaw.toLowerCase();
+    if (!numRaw || !denRaw || NON_FRAC_WORDS.has(numLow) || NON_FRAC_WORDS.has(denLow) || (/^[A-Za-z]{4,}$/.test(numRaw) && !MATH_OPS.has(numRaw)) || (/^[A-Za-z]{4,}$/.test(denRaw) && !MATH_OPS.has(denRaw))) {
+      searchFrom = slashIdx + 1; continue;
+    }
+
+    const numProc = typesetFractions(stripOuterParens(numRaw), slots, put, depth + 1);
+    const denProc = typesetFractions(stripOuterParens(denRaw), slots, put, depth + 1);
+    const cls = depth > 0 ? 'm-frac m-frac-sm' : 'm-frac';
+    const fracHtml = `<span class="${cls}"><span class="m-num">${styleMathPlain(numProc, slots, true)}</span><span class="m-den">${styleMathPlain(denProc, slots, true)}</span></span>`;
+    const rep = put(fracHtml);
+    let cutL = lStart, cutR = rEnd;
+    if (cutL > 0 && s[cutL - 1] === '(' && s[cutR] === ')' && s[cutR + 1] !== '\uE000') {
+      const beforeParen = s[cutL - 2] || ' ';
+      if (!/[A-Za-z]/.test(beforeParen)) { cutL--; cutR++; }
+    }
+    s = s.slice(0, cutL) + rep + s.slice(cutR);
+    searchFrom = cutL + rep.length;
+  }
+  return s;
+}
 function typesetMath(raw, inScript) {
   let s = String(raw || '')
     .replace(/<=>/g, '⇔').replace(/=>/g, '⇒').replace(/->/g, '→')
     .replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/!=/g, '≠')
-    .replace(/⁻¹/g, '^(-1)').replace(/²/g, '^2').replace(/³/g, '^3')
-    .replace(/⁰/g, '^0').replace(/¹/g, '^1').replace(/ⁿ/g, '^n')
-    .replace(/₀/g, '_0').replace(/₁/g, '_1').replace(/₂/g, '_2');
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁺⁻]+/g, m => '^(' + [...m].map(c => SUP_UNI[c] || c).join('') + ')')
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]+/g, m => '_(' + [...m].map(c => SUB_UNI[c] || c).join('') + ')');
   const slots = [];
   const put = (html) => { const id = slots.length; slots.push(html); return `\uE000${id}\uE001`; };
 
@@ -1555,79 +1745,9 @@ function typesetMath(raw, inScript) {
   }
   s = out;
 
-  // 4. Stacked vertical fractions (outside sub/sup)
+  // 4. Stacked vertical fractions (including nested fractions & |...|)
   if (!inScript) {
-    let fGuard = 0, searchFrom = 0;
-    const isAtomChar = c => /[A-Za-z0-9π∞εδαβλμρΠθω\uE000\uE001]/.test(c);
-    while (fGuard++ < 30) {
-      const slashIdx = s.indexOf('/', searchFrom);
-      if (slashIdx === -1) break;
-      if (s[slashIdx + 1] === '/' || s[slashIdx - 1] === '/') { searchFrom = slashIdx + 2; continue; }
-
-      let lEnd = slashIdx - 1;
-      while (lEnd >= 0 && s[lEnd] === ' ') lEnd--;
-      let lStart = lEnd;
-      if (lEnd < 0) { searchFrom = slashIdx + 1; continue; }
-
-      while (lStart >= 0) {
-        if (s[lStart] === '\uE001') {
-          const o = s.lastIndexOf('\uE000', lStart);
-          if (o !== -1) { lStart = o - 1; continue; }
-        }
-        if (s[lStart] === ')' || s[lStart] === ']') {
-          const o = findMatchingOpen(s, lStart, s[lStart] === ')' ? '(' : '[', s[lStart]);
-          if (o !== -1) {
-            lStart = o - 1;
-            let fnStart = lStart;
-            while (fnStart >= 0 && /[A-Za-z]/.test(s[fnStart])) fnStart--;
-            if (fnStart < lStart) lStart = fnStart;
-            continue;
-          }
-        }
-        if (isAtomChar(s[lStart]) || (s[lStart] === '.' && lStart > 0 && /[0-9]/.test(s[lStart - 1]) && /[0-9]/.test(s[lStart + 1] || ''))) {
-          lStart--; continue;
-        }
-        break;
-      }
-      lStart++;
-      const numRaw = s.slice(lStart, lEnd + 1).trim();
-
-      let rStart = slashIdx + 1;
-      while (rStart < s.length && s[rStart] === ' ') rStart++;
-      let rEnd = rStart;
-      if (rStart >= s.length) { searchFrom = slashIdx + 1; continue; }
-
-      while (rEnd < s.length) {
-        if (s[rEnd] === '\uE000') {
-          const c = s.indexOf('\uE001', rEnd);
-          if (c !== -1) { rEnd = c + 1; continue; }
-        }
-        if (s[rEnd] === '(' || s[rEnd] === '[') {
-          const c = findMatchingClose(s, rEnd, s[rEnd], s[rEnd] === '(' ? ')' : ']');
-          if (c !== -1) { rEnd = c + 1; continue; }
-        }
-        if (isAtomChar(s[rEnd]) || (s[rEnd] === '.' && rEnd > 0 && /[0-9]/.test(s[rEnd - 1]) && /[0-9]/.test(s[rEnd + 1] || ''))) {
-          rEnd++; continue;
-        }
-        break;
-      }
-      const denRaw = s.slice(rStart, rEnd).trim();
-
-      const numLow = numRaw.toLowerCase(), denLow = denRaw.toLowerCase();
-      if (!numRaw || !denRaw || NON_FRAC_WORDS.has(numLow) || NON_FRAC_WORDS.has(denLow) || (/^[A-Za-z]{4,}$/.test(numRaw) && !MATH_OPS.has(numRaw)) || (/^[A-Za-z]{4,}$/.test(denRaw) && !MATH_OPS.has(denRaw))) {
-        searchFrom = slashIdx + 1; continue;
-      }
-
-      const fracHtml = `<span class="m-frac"><span class="m-num">${styleMathPlain(stripOuterParens(numRaw), slots, true)}</span><span class="m-den">${styleMathPlain(stripOuterParens(denRaw), slots, true)}</span></span>`;
-      const rep = put(fracHtml);
-      let cutL = lStart, cutR = rEnd;
-      if (cutL > 0 && s[cutL - 1] === '(' && s[cutR] === ')' && s[cutR + 1] !== '\uE000') {
-        const beforeParen = s[cutL - 2] || ' ';
-        if (!/[A-Za-z]/.test(beforeParen)) { cutL--; cutR++; }
-      }
-      s = s.slice(0, cutL) + rep + s.slice(cutR);
-      searchFrom = cutL + rep.length;
-    }
+    s = typesetFractions(s, slots, put, 0);
   }
   return styleMathPlain(s, slots, inScript);
 }
@@ -1639,7 +1759,7 @@ function isPythonCode(s) {
   return /\/\/|!=|==|\b(?:def|import|elif|None|True|False|range|len|print|input|dict|list|tuple|try|except|self|__init__)\b|\[\s*:\s*:\s*-?\d\s*\]|\bO\s*\(/.test(s);
 }
 function isMathExpr(s) {
-  return /\blim_|[∈∉⊆∩∪⊕≤≥≠=⇒⇔→±∞√∑∫^²³⁰¹⁻¹πεδαβλμρΠθω·×]|\b(?:sin|cos|tan|ln|log|det|rank|dim|span|tr|Ker|Im|adj|sup|inf)\b|\b[a-zA-Z]\([^)]+\)|\b[A-Za-z0-9]+_[A-Za-z0-9{]|(?:^|[\s(])(?:\([^()]+\)|[A-Za-z0-9π]+)\s*\/\s*(?:\([^()]+\)|[A-Za-z0-9π]+)/.test(s);
+  return /\blim_|[∈∉⊆∩∪⊕≤≥≠=⇒⇔→±∞√∑∫^²³⁴⁵⁶⁰¹⁻¹πεδαβλμρΠθω·×]|\b(?:sin|cos|tan|ln|log|det|rank|dim|span|tr|Ker|Im|adj|sup|inf)\b|\b[a-zA-Z]\([^)]+\)|\b[A-Za-z0-9]+_[A-Za-z0-9{]|(?:^|[\s(])(?:\([^()]+\)|\|[^|]+\||[A-Za-z0-9π]+)\s*\/\s*(?:\([^()]+\)|\|[^|]+\||[A-Za-z0-9π]+)/.test(s);
 }
 function formatMath(str) {
   const s = String(str == null ? '' : str);
@@ -3745,7 +3865,9 @@ let examCourse = 'calc';
 let examMode = 'midterm';
 let examOnlyTaught = true;
 let examChecks = JSON.parse(storeGet('tech_exam_check', '{}'));
-let simState = null; // { questions, answers, secsLeft, timerId, submitted, course, mode, qType }
+let simState = null; // { questions, answers, flags, secsLeft, totalSecs, elapsedSecs, untimed, timerId, submitted, course, mode, qType }
+let simReviewFilter = 'all'; // 'all' | 'wrong' | 'ok' | 'flagged'
+let simHistory = JSON.parse(storeGet('tech_sim_history', '[]'));
 
 function getSemesterWeek() {
   const start = new Date(SEMESTER_START + 'T00:00:00');
@@ -4125,7 +4247,7 @@ function stopExamSimTimer() {
   }
 }
 
-function startExamSim(count, qType) {
+function startExamSim(count, qType, untimed) {
   const cfg = EXAM_PREP_CONFIG[examCourse][examMode];
   const filterType = qType || 'all';
   const pool = getEligibleSimQuestions(examCourse, examMode, cfg.maxLec, filterType);
@@ -4135,32 +4257,49 @@ function startExamSim(count, qType) {
   }
   stopExamSimTimer();
   const picked = smartShuffleQuiz(pool).slice(0, Math.min(count, pool.length));
-  const secs = picked.length * (filterType === 'mcq' ? 120 : 90); // 2 min per MCQ, 1.5 min mixed
+  const totalSecs = picked.length * (filterType === 'mcq' ? 120 : 105);
+  simReviewFilter = 'all';
   simState = {
     course: examCourse,
     mode: examMode,
     qType: filterType,
+    untimed: !!untimed,
     questions: picked,
     answers: new Array(picked.length).fill(null),
-    secsLeft: secs,
+    flags: new Array(picked.length).fill(false),
+    totalSecs,
+    secsLeft: totalSecs,
+    elapsedSecs: 0,
     submitted: false,
     timerId: null
   };
   simState.timerId = setInterval(() => {
     if (!simState || simState.submitted) { stopExamSimTimer(); return; }
+    simState.elapsedSecs++;
+    const el = document.getElementById('simTimerText');
+    if (simState.untimed) {
+      if (el) el.textContent = formatSimClock(simState.elapsedSecs);
+      return;
+    }
     if (simState.secsLeft > 0) {
       simState.secsLeft--;
-      const el = document.getElementById('simTimerText');
       if (el) {
         el.textContent = formatSimClock(simState.secsLeft);
         el.classList.toggle('low', simState.secsLeft <= 60);
       }
     } else {
       submitExamSim();
-      showToast('הזמן נגמר — הבחינה הוגשה אוטומטית ⏱️');
+      showToast('הזמן נגמר — הבחינה הוגשה ונבדקה אוטומטית ⏱️');
     }
   }, 1000);
   renderExamPrep();
+}
+
+function startCustomExamSim() {
+  const cnt = Number((document.getElementById('simCustomCount') || {}).value) || 15;
+  const tp = (document.getElementById('simCustomType') || {}).value || 'all';
+  const untimed = ((document.getElementById('simCustomTimer') || {}).value === 'untimed');
+  startExamSim(cnt, tp, untimed);
 }
 
 function formatSimClock(secs) {
@@ -4173,14 +4312,71 @@ function pickSimAnswer(idx, val) {
   renderExamPrep();
 }
 
+function toggleSimFlag(idx) {
+  if (!simState || simState.submitted) return;
+  simState.flags[idx] = !simState.flags[idx];
+  renderExamPrep();
+}
+
+function scrollToSimQ(idx) {
+  const el = document.getElementById('simQ_' + idx);
+  if (el && typeof el.scrollIntoView === 'function') {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function setSimReviewFilter(f) {
+  simReviewFilter = f;
+  renderExamPrep();
+}
+
+function drillTheoremFromSim(courseCode, thmId) {
+  const btn = document.querySelector('.tab-btn[data-tab="alg"]');
+  openTab('alg', btn);
+  document.getElementById('quizCourseSelect').value = courseCode;
+  const typeEl = document.getElementById('quizTypeSelect');
+  if (typeEl) typeEl.value = 'all';
+  const matching = baseQuizData.filter(x => (x.c || 'alg') === courseCode && (thmId ? x.thmId === thmId : true));
+  if (matching.length) {
+    quizData = smartShuffleQuiz(matching);
+    qIdx = 0; qScore = 0; qTotal = 0;
+    renderQuiz();
+    const thm = thmId ? theoremBank.find(t => t.id === thmId) : null;
+    showToast(thm ? `מתמקד ב-${matching.length} שאלות על: ${thm.title}` : `נטענו ${matching.length} שאלות לתרגול`);
+  }
+}
+
+function clearSimHistory() {
+  simHistory = [];
+  storeRemove('tech_sim_history');
+  renderExamPrep();
+  showToast('היסטוריית הסימולציות נוקתה');
+}
+
 function submitExamSim() {
   if (!simState || simState.submitted) return;
   stopExamSimTimer();
   simState.submitted = true;
+  simReviewFilter = 'all';
+  let correctCnt = 0;
   simState.questions.forEach((q, i) => {
     const ok = simState.answers[i] === q.ans;
+    if (ok) correctCnt++;
     recordQuizAttempt(q, ok);
   });
+  const grade = Math.round((correctCnt / simState.questions.length) * 100);
+  simHistory.unshift({
+    date: new Date().toLocaleDateString('he-IL'),
+    course: simState.course,
+    mode: simState.mode,
+    qType: simState.qType,
+    grade,
+    correct: correctCnt,
+    total: simState.questions.length,
+    secs: simState.elapsedSecs
+  });
+  if (simHistory.length > 20) simHistory = simHistory.slice(0, 20);
+  storeSet('tech_sim_history', JSON.stringify(simHistory));
   renderExamPrep();
 }
 
@@ -4254,17 +4450,25 @@ function renderExamPrep() {
   if (simState && simState.course === examCourse && simState.mode === examMode) {
     if (!simState.submitted) {
       const answeredCnt = simState.answers.filter(a => a !== null).length;
+      const flaggedCnt = simState.flags.filter(Boolean).length;
+      const typeLabel = simState.qType === 'mcq' ? 'אמריקאי בסגנון מבחן' : simState.qType === 'tf' ? 'נכון / לא נכון' : 'משולב';
       simHtml = `
         <div class="sim-banner">
           <div>
-            <strong>⏱️ סימולציית בחינה פעילה ${simState.qType === 'mcq' ? '(אמריקאי בסגנון מבחן)' : '(משולב)'}</strong>
-            <div class="muted" style="font-size:12.5px;">ענית על ${answeredCnt} מתוך ${simState.questions.length} שאלות • בלי ספוילרים עד ההגשה</div>
+            <strong>⏱️ סימולציית מבחן פעילה (${typeLabel} • ${simState.questions.length} שאלות)</strong>
+            <div class="muted" style="font-size:12.5px;">ענית על <strong>${answeredCnt}</strong> / ${simState.questions.length}${flaggedCnt ? ` • 🚩 ${flaggedCnt} מסומנות לבדיקה` : ''} • בלי ספוילרים עד ההגשה</div>
           </div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="sim-timer ${simState.secsLeft <= 60 ? 'low' : ''}" id="simTimerText">${formatSimClock(simState.secsLeft)}</span>
-            <button class="btn btn-primary btn-sm" onclick="submitExamSim()">✅ הגש בחינה</button>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="sim-timer ${!simState.untimed && simState.secsLeft <= 60 ? 'low' : ''}" id="simTimerText" title="${simState.untimed ? 'זמן שחלף' : 'זמן שנותר'}">${formatSimClock(simState.untimed ? simState.elapsedSecs : simState.secsLeft)}</span>
+            <button class="btn btn-primary btn-sm" onclick="submitExamSim()">✅ הגש ובדוק מבחן</button>
             <button class="btn btn-sm" onclick="closeExamSim()">ביטול</button>
           </div>
+        </div>
+        <div class="sim-nav-strip" aria-label="מפת שאלות במבחן">
+          ${simState.questions.map((_, i) => {
+            const cls = simState.flags[i] ? 'flagged' : simState.answers[i] !== null ? 'ans' : '';
+            return `<button class="sim-nav-dot ${cls}" onclick="scrollToSimQ(${i})" title="קפוץ לשאלה ${i + 1}">${i + 1}${simState.flags[i] ? '🚩' : simState.answers[i] !== null ? '✓' : ''}</button>`;
+          }).join('')}
         </div>
         ${simState.questions.map((q, i) => {
           const mcq = isMcq(q);
@@ -4279,69 +4483,205 @@ function renderExamPrep() {
                 <button class="btn btn-sm ${simState.answers[i] === false ? 'btn-primary' : ''}" onclick="pickSimAnswer(${i}, false)">❌ לא / לא נכון</button>
               </div>`;
           return `
-            <div class="sim-q-card ${simState.answers[i] !== null ? 'selected' : ''}">
-              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <span class="badge badge-alg">שאלה ${i + 1} (הרצאה ${q.lec || 1})</span>
+            <div class="sim-q-card ${simState.answers[i] !== null ? 'selected' : ''}" id="simQ_${i}">
+              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap; align-items:center;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <span class="badge badge-alg">שאלה ${i + 1} / ${simState.questions.length} (הרצאה ${q.lec || 1})</span>
                   <span class="badge ${mcq ? 'badge-kind' : ''}">${mcq ? '📝 אמריקאית' : '✅❌ נכון / לא נכון'}</span>
+                  ${simState.answers[i] !== null ? '<span class="badge" style="background:var(--ok-soft); color:var(--ok-text);">נענתה ✓</span>' : ''}
                 </div>
-                ${simState.answers[i] !== null ? '<span class="badge" style="background:var(--ok-soft); color:var(--ok-text);">נענתה ✓</span>' : ''}
+                <button class="btn btn-sm ${simState.flags[i] ? 'btn-warn' : ''}" onclick="toggleSimFlag(${i})">${simState.flags[i] ? '🚩 מסומנת לבדיקה' : '🏳️ סמן לבדיקה'}</button>
               </div>
-              <div style="font-weight:600; font-size:15px; margin-bottom:10px;">${formatMath(q.q)}</div>
+              <div style="font-weight:600; font-size:15.5px; margin-bottom:10px;">${formatMath(q.q)}</div>
               ${optsHtml}
             </div>`;
         }).join('')}
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
-          <button class="btn btn-primary" onclick="submitExamSim()">✅ הגש וקבל ציון</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <span class="muted" style="font-size:13px;">${answeredCnt < simState.questions.length ? `⚠️ נותרו ${simState.questions.length - answeredCnt} שאלות ללא מענה` : '✅ ענית על כל השאלות — מוכן לבדיקה!'}</span>
+          <button class="btn btn-primary" onclick="submitExamSim()">✅ הגש ובדוק מבחן (קבל ציון וניתוח)</button>
         </div>`;
     } else {
+      // === COMPREHENSIVE AUTO-GRADING REPORT ===
+      const totalQ = simState.questions.length;
       const correctCnt = simState.questions.filter((q, i) => simState.answers[i] === q.ans).length;
-      const grade = Math.round((correctCnt / simState.questions.length) * 100);
-      const gradeCls = grade >= 85 ? 'score-high' : grade >= 70 ? 'score-mid' : grade >= 55 ? 'score-warn' : 'score-low';
+      const unansweredCnt = simState.answers.filter(a => a === null).length;
+      const wrongCnt = totalQ - correctCnt;
+      const flaggedCnt = simState.flags.filter(Boolean).length;
+      const mcqQs = simState.questions.map((q, i) => ({ q, i })).filter(x => isMcq(x.q));
+      const tfQs = simState.questions.map((q, i) => ({ q, i })).filter(x => !isMcq(x.q));
+      const mcqOk = mcqQs.filter(x => simState.answers[x.i] === x.q.ans).length;
+      const tfOk = tfQs.filter(x => simState.answers[x.i] === x.q.ans).length;
+
+      const grade = Math.round((correctCnt / totalQ) * 100);
+      const gradeCls = grade >= 90 ? 'score-high' : grade >= 75 ? 'score-mid' : grade >= 55 ? 'score-warn' : 'score-low';
+      const verdict = grade >= 90 ? '🏆 הצטיינות! מוכנות גבוהה מאוד לבחינה' : grade >= 75 ? '✅ טוב מאוד! סגור את הטעויות הבודדות ותגיע ל-90+' : grade >= 55 ? '👍 עובר — יש כמה משפטים שדורשים חיזוק לפני המבחן' : '⚠️ מתחת לעובר (55) — עבור על הניתוח לפי משפטים ותרגל ניסוחים נוספים';
+
+      // Per-theorem / per-topic diagnostic breakdown
+      const byTopic = {};
+      simState.questions.forEach((q, i) => {
+        const ok = simState.answers[i] === q.ans;
+        const thm = q.thmId ? theoremBank.find(t => t.id === q.thmId) : null;
+        const key = q.thmId || q.set || 'כללי';
+        const label = thm ? thm.title : (q.set || 'נושא כללי');
+        if (!byTopic[key]) byTopic[key] = { key, thmId: q.thmId || '', label, ok: 0, total: 0 };
+        byTopic[key].total++;
+        if (ok) byTopic[key].ok++;
+      });
+      const diagRows = Object.values(byTopic).sort((a, b) => (a.ok / a.total) - (b.ok / b.total));
+
+      const reviewItems = simState.questions.map((q, i) => ({ q, i, ok: simState.answers[i] === q.ans, flagged: !!simState.flags[i] })).filter(item => {
+        if (simReviewFilter === 'wrong') return !item.ok;
+        if (simReviewFilter === 'ok') return item.ok;
+        if (simReviewFilter === 'flagged') return item.flagged;
+        return true;
+      });
+
       simHtml = `
         <div class="sim-banner">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div class="score-ring ${gradeCls}">${grade}</div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="score-ring ${gradeCls}" style="font-size:24px; padding:10px 16px;">${grade}</div>
             <div>
-              <strong>תוצאת הסימולציה: ${correctCnt} / ${simState.questions.length} נכונות</strong>
-              <div class="muted" style="font-size:12.5px;">${grade >= 85 ? 'רמת בחינה מצוינת! 🎉' : grade >= 65 ? 'בסיס טוב — עבור על הטעויות ופתח הסבר מעמיק.' : 'כדאי לחזור על החומר ולנסות שוב.'}</div>
+              <strong style="font-size:16px;">דוח בדיקת מבחן: ${correctCnt} / ${totalQ} נכונות (${grade}%)</strong>
+              <div class="muted" style="font-size:13px; margin-top:2px;">${verdict}</div>
+              <div class="metric-row" style="margin-top:8px;">
+                <span class="metric-chip">⏱️ זמן פתרון: ${formatSimClock(simState.elapsedSecs)}</span>
+                ${mcqQs.length ? `<span class="metric-chip">📝 אמריקאיות: ${mcqOk}/${mcqQs.length}</span>` : ''}
+                ${tfQs.length ? `<span class="metric-chip">✅❌ נכון/לא נכון: ${tfOk}/${tfQs.length}</span>` : ''}
+                ${unansweredCnt ? `<span class="metric-chip">⬜ לא נענו: ${unansweredCnt}</span>` : ''}
+              </div>
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            ${correctCnt < simState.questions.length ? '<button class="btn btn-warn btn-sm" onclick="saveAllSimMistakes()">📝 שמור טעויות ליומן</button>' : ''}
-            <button class="btn btn-primary btn-sm" onclick="startExamSim(${simState.questions.length}, '${simState.qType || 'all'}')">🔁 סימולציה חדשה</button>
-            <button class="btn btn-sm" onclick="closeExamSim()">סגור</button>
+            ${wrongCnt > 0 ? `<button class="btn btn-warn btn-sm" onclick="saveAllSimMistakes()">📝 שמור ${wrongCnt} טעויות ליומן</button>` : ''}
+            <button class="btn btn-primary btn-sm" onclick="startExamSim(${totalQ}, '${simState.qType || 'all'}', ${!!simState.untimed})">🔁 סימולציה חדשה</button>
+            <button class="btn btn-sm" onclick="closeExamSim()">סגור דוח</button>
           </div>
         </div>
-        ${simState.questions.map((q, i) => {
-          const ok = simState.answers[i] === q.ans;
+
+        <div class="callout ${wrongCnt === 0 ? 'callout-ok' : 'callout-warn'}" style="margin:0 0 14px 0;">
+          <strong>📊 ניתוח בדיקה לפי משפטים / נושאים (מהחלש לחזק):</strong>
+          <div class="sim-diag-list">
+            ${diagRows.map(d => {
+              const pct = Math.round((d.ok / d.total) * 100);
+              const bStyle = pct === 100 ? 'background:var(--ok-soft); color:var(--ok-text);' : pct >= 50 ? 'background:var(--warn-soft); color:var(--warn-text);' : 'background:var(--bad-soft); color:var(--bad-text);';
+              return `
+                <div class="sim-diag-row">
+                  <span>${pct === 100 ? '✅' : pct >= 50 ? '⚠️' : '❌'} <strong>${formatMath(d.label)}</strong></span>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="badge" style="${bStyle}">${d.ok} / ${d.total} (${pct}%)</span>
+                    ${pct < 100 && d.thmId ? `<button class="btn btn-sm" onclick="drillTheoremFromSim('${examCourse}', '${esc(d.thmId)}')">🎯 תרגל משפט זה</button>` : ''}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="row-between" style="margin-bottom:10px; gap:8px;">
+          <strong style="font-size:14.5px;">🔍 בדיקה מפורטת שאלה־אחר־שאלה:</strong>
+          <div class="seg-group">
+            <button class="seg-btn ${simReviewFilter === 'all' ? 'active' : ''}" onclick="setSimReviewFilter('all')">הכל (${totalQ})</button>
+            <button class="seg-btn ${simReviewFilter === 'wrong' ? 'active' : ''}" onclick="setSimReviewFilter('wrong')">❌ שגויות (${wrongCnt})</button>
+            <button class="seg-btn ${simReviewFilter === 'ok' ? 'active' : ''}" onclick="setSimReviewFilter('ok')">✅ נכונות (${correctCnt})</button>
+            ${flaggedCnt ? `<button class="seg-btn ${simReviewFilter === 'flagged' ? 'active' : ''}" onclick="setSimReviewFilter('flagged')">🚩 מסומנות (${flaggedCnt})</button>` : ''}
+          </div>
+        </div>
+
+        ${reviewItems.map(({ q, i, ok, flagged }) => {
           const userLabel = formatAnswerText(q, simState.answers[i]);
           const correctLabel = formatAnswerText(q, q.ans);
+          const thm = q.thmId ? theoremBank.find(t => t.id === q.thmId) : null;
           const deepLines = (q.deep || q.exp).split('\n').filter(Boolean).map(l => `<p>${formatMath(l)}</p>`).join('');
+          const thmHtml = thm ? `<div class="deep-thm"><div style="font-weight:700; color:var(--text); margin-bottom:4px;">📌 המשפט הרלוונטי: ${formatMath(thm.title)}</div><div>${formatMath(thm.body)}</div><div style="margin-top:6px; color:var(--warn-text);"><strong>⚠️ דגש בוחן:</strong> ${formatMath(thm.trap)}</div></div>` : '';
           return `
             <div class="sim-q-card ${ok ? 'rev-ok' : 'rev-bad'}">
-              <div style="font-weight:700; margin-bottom:6px;">${ok ? '✅' : '❌'} שאלה ${i + 1}: ${formatMath(q.q)}</div>
-              <div class="muted" style="font-size:12.5px; margin-bottom:6px;">ענית: <strong>${formatMath(userLabel)}</strong> • תשובה נכונה: <strong>${formatMath(correctLabel)}</strong></div>
-              <div style="font-size:13.5px;">${formatMath(q.exp)}</div>
-              <button class="btn btn-sm" style="margin-top:8px;" onclick="toggleSimDeep(${i})">📖 הסבר מעמיק</button>
-              <div class="deep-box" id="simDeep_${i}"><div class="deep-lines">${deepLines}</div></div>
+              <div style="font-weight:700; margin-bottom:6px;">${ok ? '✅' : '❌'} שאלה ${i + 1}${flagged ? ' 🚩' : ''}: ${formatMath(q.q)}</div>
+              <div class="muted" style="font-size:13px; margin-bottom:6px;">ענית: <strong>${formatMath(userLabel)}</strong> • תשובה נכונה: <strong>${formatMath(correctLabel)}</strong></div>
+              <div style="font-size:13.8px;">${formatMath(q.exp)}</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                <button class="btn btn-sm" onclick="toggleSimDeep(${i})">📖 הסבר מעמיק ומשפט</button>
+                ${!ok && q.thmId ? `<button class="btn btn-sm" onclick="drillTheoremFromSim('${examCourse}', '${esc(q.thmId)}')">🎯 תרגל עוד על המשפט</button>` : ''}
+              </div>
+              <div class="deep-box" id="simDeep_${i}"><div class="deep-lines">${deepLines}</div>${thmHtml}</div>
             </div>`;
-        }).join('')}`;
+        }).join('') || '<p class="muted">אין שאלות בסינון הנוכחי.</p>'}`;
     }
   } else {
+    const courseHist = simHistory.filter(h => h.course === examCourse).slice(0, 6);
+    const maxAmq = Math.min(12, eligibleMcq.length);
+    const maxMid = Math.min(15, eligibleQs.length);
+    const maxFull = Math.min(20, eligibleQs.length);
     simHtml = `
-      <div class="row-between" style="gap:12px;">
-        <div>
-          <h3 style="margin:0 0 4px 0;">⏱️ סימולטור מיני־בחינה על זמן</h3>
-          <p class="muted" style="margin:0; font-size:13.5px;">
-            זמינות כרגע <strong>${eligibleQs.length}</strong> שאלות (<strong>${eligibleMcq.length}</strong> אמריקאיות בסגנון מבחן + ${eligibleTf.length} נכון/לא נכון) ${examOnlyTaught ? `• מסונן עד הרצאה ${Math.min(curLec, spec.maxLec)}` : `• כל חומר הבחינה עד הרצאה ${spec.maxLec}`}.
-          </p>
+      <div>
+        <div class="row-between" style="gap:10px;">
+          <div>
+            <h3 style="margin:0 0 4px 0;">⏱️ מרכז סימולציות מבחן ובדיקה אוטומטית</h3>
+            <p class="muted" style="margin:0; font-size:13.5px;">
+              זמינות כרגע <strong>${eligibleQs.length}</strong> שאלות (<strong>${eligibleMcq.length}</strong> אמריקאיות בסגנון מבחן + <strong>${eligibleTf.length}</strong> נכון/לא נכון) ${examOnlyTaught ? `• מסונן עד הרצאה ${Math.min(curLec, spec.maxLec)}` : `• כל חומר הבחינה עד הרצאה ${spec.maxLec}`}.
+            </p>
+          </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          ${eligibleMcq.length ? `<button class="btn btn-primary" onclick="startExamSim(${Math.min(6, eligibleMcq.length)}, 'mcq')">📝 מבחן אמריקאי (${Math.min(6, eligibleMcq.length)} שאלות)</button>` : ''}
-          <button class="btn ${eligibleMcq.length ? '' : 'btn-primary'}" onclick="startExamSim(5, 'all')">▶ מיני־בוחן משולב (5 שאלות)</button>
-          <button class="btn" onclick="startExamSim(10, 'all')">▶ סימולציה מלאה (10 שאלות)</button>
+
+        <div class="sim-preset-grid">
+          <button class="sim-preset-btn" onclick="startExamSim(${Math.min(5, eligibleQs.length)}, 'all', false)">
+            <strong>⚡ מיני־בוחן מהיר</strong>
+            <span class="muted" style="font-size:12.5px;">${Math.min(5, eligibleQs.length)} שאלות משולבות • ~9 דק'</span>
+          </button>
+          ${eligibleMcq.length ? `
+          <button class="sim-preset-btn featured" onclick="startExamSim(${maxAmq}, 'mcq', false)">
+            <strong>📝 מבחן אמריקאי (סגנון בחינה)</strong>
+            <span class="muted" style="font-size:12.5px;">${maxAmq} שאלות א'–ד' • ${maxAmq * 2} דק'</span>
+          </button>` : ''}
+          <button class="sim-preset-btn featured" onclick="startExamSim(${maxMid}, 'all', false)">
+            <strong>🎯 סימולציית בוחן אמצע מלאה</strong>
+            <span class="muted" style="font-size:12.5px;">${maxMid} שאלות משולבות • ~${Math.round(maxMid * 1.75)} דק'</span>
+          </button>
+          <button class="sim-preset-btn" onclick="startExamSim(${maxFull}, 'all', false)">
+            <strong>🏆 סימולציית מבחן מקיפה</strong>
+            <span class="muted" style="font-size:12.5px;">${maxFull} שאלות + דוח ציון וניתוח משפטים</span>
+          </button>
         </div>
+
+        <div class="sim-custom-row">
+          <strong style="font-size:13px;">⚙️ התאמה אישית:</strong>
+          <select id="simCustomCount">
+            <option value="5">5 שאלות</option>
+            <option value="10">10 שאלות</option>
+            <option value="15" selected>15 שאלות</option>
+            <option value="20">20 שאלות</option>
+            <option value="25">25 שאלות</option>
+          </select>
+          <select id="simCustomType">
+            <option value="all">משולב (אמריקאי + נכון/לא נכון)</option>
+            <option value="mcq">אמריקאיות בלבד (א'–ד')</option>
+            <option value="tf">נכון / לא נכון בלבד</option>
+          </select>
+          <select id="simCustomTimer">
+            <option value="timed">⏱️ על זמן (מצב מבחן)</option>
+            <option value="untimed">🧘 ללא לחץ זמן (בדיקה מלאה בסוף)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="startCustomExamSim()">▶ התחל סימולציה</button>
+        </div>
+
+        ${courseHist.length ? `
+          <div style="margin-top:14px;">
+            <div class="row-between" style="margin-bottom:8px;">
+              <strong style="font-size:13.5px;">📈 היסטוריית סימולציות ב־${esc(courseCfg.shortName)}</strong>
+              <button class="btn btn-sm" onclick="clearSimHistory()">נקה היסטוריה</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              ${courseHist.map(h => {
+                const cCls = h.grade >= 85 ? 'background:var(--ok-soft); color:var(--ok-text);' : h.grade >= 55 ? 'background:var(--warn-soft); color:var(--warn-text);' : 'background:var(--bad-soft); color:var(--bad-text);';
+                return `
+                  <div class="sim-hist-row">
+                    <span>${esc(h.date)} • ${h.mode === 'midterm' ? 'בוחן אמצע' : 'מבחן סוף'} • ${h.qType === 'mcq' ? 'אמריקאי' : h.qType === 'tf' ? 'נכון/לא נכון' : 'משולב'}</span>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                      <span class="muted">⏱️ ${formatSimClock(h.secs || 0)}</span>
+                      <span class="badge" style="${cCls}">ציון ${h.grade} (${h.correct}/${h.total})</span>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>` : ''}
       </div>`;
   }
 
