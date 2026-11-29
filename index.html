@@ -613,11 +613,84 @@
   }
   .upcoming-pill strong { color: var(--primary); font-variant-numeric: tabular-nums; }
   .upcoming-pill.urgent strong { color: var(--warn-text); }
-  .math-iso {
+  /* Textbook-grade mathematical typography (zero-dependency CSS math) */
+  .math-iso, .math-tex {
     direction: ltr;
     unicode-bidi: isolate;
-    font-variant-numeric: tabular-nums;
+    font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', Georgia, serif;
+    font-size: 1.09em;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.45;
   }
+  .math-tex .m-var { font-style: italic; padding-right: 0.04em; }
+  .math-tex .m-op { font-style: normal; font-weight: 500; margin-right: 0.08em; }
+  .math-tex .m-bb { font-style: normal; font-weight: 600; letter-spacing: 0; }
+  .math-tex .m-rel { display: inline-block; margin: 0 0.24em; font-style: normal; }
+  .math-tex .m-rel-sm { display: inline-block; margin: 0 0.12em; font-style: normal; }
+  .math-tex .m-dot { display: inline-block; margin: 0 0.14em; }
+  .math-tex .m-sup { font-size: 0.72em; vertical-align: 0.45em; line-height: 0; margin-left: 0.03em; }
+  .math-tex .m-sub { font-size: 0.72em; vertical-align: -0.25em; line-height: 0; margin-left: 0.03em; }
+  .m-lim {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: -0.42em;
+    line-height: 1;
+    margin: 0 0.22em 0 0.08em;
+  }
+  .m-lim-op { font-style: normal; font-weight: 500; font-size: 0.98em; }
+  .m-lim-sub { font-size: 0.66em; line-height: 1.05; margin-top: 2px; white-space: nowrap; }
+  .m-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 0.18em;
+    line-height: 1.1;
+    font-size: 0.9em;
+  }
+  .m-num {
+    display: block;
+    padding: 0 4px 2px;
+    border-bottom: 1.25px solid currentColor;
+    text-align: center;
+  }
+  .m-den {
+    display: block;
+    padding: 2px 4px 0;
+    text-align: center;
+  }
+  .m-sqrt {
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: baseline;
+    margin: 0 0.08em;
+  }
+  .m-sqrt-sym {
+    font-size: 1.12em;
+    line-height: 1;
+    transform: translateY(0.06em);
+    margin-right: -0.05em;
+  }
+  .m-radicand {
+    border-top: 1.25px solid currentColor;
+    padding: 1px 3px 0 2px;
+    line-height: 1.18;
+  }
+  .code-iso {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+  .quiz-prompt, .sim-q-card { line-height: 2.05; }
+  .mcq-opt { line-height: 1.85; }
+  .thm-body, .thm-trap, .deep-lines p { line-height: 1.9; }
   .deep-actions {
     display: flex;
     gap: 8px;
@@ -1332,13 +1405,282 @@ const COURSE_NAMES = {
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 }
+const MATH_OPS = new Set([
+  'lim','sin','cos','tan','cot','sec','csc','arcsin','arccos','arctan',
+  'ln','log','exp','sup','inf','max','min','deg','det','rank','dim',
+  'span','tr','Ker','Im','adj','Re','arg','cis','sgn','mod','gcd','lcm'
+]);
+const NON_FRAC_WORDS = new Set([
+  'max','min','or','and','if','else','elif','try','except','for','while',
+  'in','not','is','true','false','none','seen','unseen','skimming','scanning',
+  'input','output','return','print','read','write','int','float','str','bool',
+  'list','dict','set','tuple','hw','gr','lp','dp','cpm','pert','eoq','ev','ai'
+]);
+const BB_MAP = { R:'ℝ', C:'ℂ', Q:'ℚ', Z:'ℤ', N:'ℕ' };
+
+function findMatchingClose(str, openIdx, openCh, closeCh) {
+  let depth = 0;
+  for (let i = openIdx; i < str.length; i++) {
+    if (str[i] === openCh) depth++;
+    else if (str[i] === closeCh) { depth--; if (depth === 0) return i; }
+  }
+  return -1;
+}
+function findMatchingOpen(str, closeIdx, openCh, closeCh) {
+  let depth = 0;
+  for (let i = closeIdx; i >= 0; i--) {
+    if (str[i] === closeCh) depth++;
+    else if (str[i] === openCh) { depth--; if (depth === 0) return i; }
+  }
+  return -1;
+}
+function stripOuterParens(s) {
+  const t = s.trim();
+  if (t.length >= 2 && t[0] === '(' && findMatchingClose(t, 0, '(', ')') === t.length - 1) {
+    return t.slice(1, -1).trim();
+  }
+  return t;
+}
+function styleMathPlain(chunk, slots, inScript) {
+  const relCls = inScript ? 'm-rel-sm' : 'm-rel';
+  const tokenRe = /\uE000(\d+)\uE001|([A-Za-z]+)|([0-9]+(?:\.[0-9]+)?)|(\s*(?:=|≠|≤|≥|<|>|⇒|⇔|→|∈|∉|⊆|∩|∪|⊕|\+|-)\s*)|(\*)|([\s\S])/g;
+  let out = '', prevState = '', m;
+  while ((m = tokenRe.exec(chunk)) !== null) {
+    if (m[1] !== undefined) {
+      out += slots[Number(m[1])] || '';
+      prevState = '';
+    } else if (m[2] !== undefined) {
+      const w = m[2];
+      const nextSlice = chunk.slice(tokenRe.lastIndex);
+      const nextSlotM = nextSlice.match(/^\uE000(\d+)\uE001/);
+      const nextSlotHtml = nextSlotM ? (slots[Number(nextSlotM[1])] || '') : '';
+      if (w.length === 1 && BB_MAP[w] && (nextSlotHtml.startsWith('<sup') || prevState === 'set')) {
+        out += `<span class="m-bb">${BB_MAP[w]}</span>`;
+      } else if (MATH_OPS.has(w)) {
+        out += `<span class="m-op">${w}</span>`;
+      } else if (w.length === 1) {
+        out += `<i class="m-var">${w}</i>`;
+      } else if (w.length === 2 && !/^(or|if|in|to|of|is|at|by|on|no|so|do|as|be|we|he|it|an|up|us|my|ok|hw|gr|lp|dp|ev|ai)$/i.test(w)) {
+        out += `<i class="m-var">${w[0]}</i><i class="m-var">${w[1]}</i>`;
+      } else {
+        out += esc(w);
+      }
+      prevState = '';
+    } else if (m[3] !== undefined) {
+      out += m[3];
+      prevState = '';
+    } else if (m[4] !== undefined) {
+      const sym = m[4].trim();
+      const disp = sym === '-' ? '−' : esc(sym);
+      const before = chunk.slice(0, m.index).trimEnd();
+      const isUnary = (sym === '-' || sym === '+') && (!before || /[(\[{,=≠≤≥<>⇒⇔→∈∉⊆∩∪⊕+\-·]$/.test(before));
+      out += isUnary ? disp : `<span class="${relCls}">${disp}</span>`;
+      prevState = /[∈∉⊆]/.test(sym) ? 'set' : 'op';
+    } else if (m[5] !== undefined) {
+      out += '<span class="m-dot">·</span>';
+      prevState = 'op';
+    } else {
+      out += esc(m[6]);
+      if (m[6].trim()) prevState = '';
+    }
+  }
+  return out;
+}
+function typesetMath(raw, inScript) {
+  let s = String(raw || '')
+    .replace(/<=>/g, '⇔').replace(/=>/g, '⇒').replace(/->/g, '→')
+    .replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/!=/g, '≠')
+    .replace(/⁻¹/g, '^(-1)').replace(/²/g, '^2').replace(/³/g, '^3')
+    .replace(/⁰/g, '^0').replace(/¹/g, '^1').replace(/ⁿ/g, '^n')
+    .replace(/₀/g, '_0').replace(/₁/g, '_1').replace(/₂/g, '_2');
+  const slots = [];
+  const put = (html) => { const id = slots.length; slots.push(html); return `\uE000${id}\uE001`; };
+
+  // 1. Stacked limits lim_{...}
+  s = s.replace(/\blim_\{([^}]+)\}/g, (_, sub) =>
+    put(`<span class="m-lim"><span class="m-lim-op">lim</span><span class="m-lim-sub">${typesetMath(sub.trim(), true)}</span></span>`)
+  );
+  s = s.replace(/\blim_([A-Za-z0-9→∞+\-]+)/g, (_, sub) =>
+    put(`<span class="m-lim"><span class="m-lim-op">lim</span><span class="m-lim-sub">${typesetMath(sub.trim(), true)}</span></span>`)
+  );
+
+  // 2. Square roots √(...) and √atom
+  let guard = 0;
+  while (s.includes('√') && guard++ < 40) {
+    const idx = s.indexOf('√');
+    if (s[idx + 1] === '(') {
+      const close = findMatchingClose(s, idx + 1, '(', ')');
+      if (close !== -1) {
+        const innerHtml = typesetMath(s.slice(idx + 2, close), inScript);
+        const rep = put(`<span class="m-sqrt"><span class="m-sqrt-sym" aria-hidden="true">√</span><span class="m-radicand">${innerHtml}</span></span>`);
+        s = s.slice(0, idx) + rep + s.slice(close + 1);
+        continue;
+      }
+    }
+    const atomM = s.slice(idx + 1).match(/^([A-Za-z0-9π]+(?:\^[A-Za-z0-9]+)?)/);
+    if (atomM) {
+      const innerHtml = typesetMath(atomM[1], inScript);
+      const rep = put(`<span class="m-sqrt"><span class="m-sqrt-sym" aria-hidden="true">√</span><span class="m-radicand">${innerHtml}</span></span>`);
+      s = s.slice(0, idx) + rep + s.slice(idx + 1 + atomM[1].length);
+      continue;
+    }
+    s = s.slice(0, idx) + put('√') + s.slice(idx + 1);
+  }
+
+  // 3. Superscripts ^ and Subscripts _
+  let out = '', i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if ((ch === '^' || ch === '_') && i > 0) {
+      const isSup = ch === '^', tag = isSup ? 'sup' : 'sub';
+      if (!isSup) {
+        const prevWord = out.match(/([A-Za-z]{2,})$/);
+        if (prevWord && !MATH_OPS.has(prevWord[1])) { out += ch; i++; continue; }
+      }
+      const nxt = s[i + 1];
+      if (nxt === '(' || nxt === '{') {
+        const close = findMatchingClose(s, i + 1, nxt, nxt === '(' ? ')' : '}');
+        if (close !== -1) {
+          out += put(`<${tag} class="m-${tag}">${typesetMath(s.slice(i + 2, close), true)}</${tag}>`);
+          i = close + 1; continue;
+        }
+      }
+      const atomM = s.slice(i + 1).match(isSup ? /^([+\-±]?(?:∞|[A-Za-z0-9]+))/ : /^([A-Za-z0-9]+)/);
+      if (atomM) {
+        out += put(`<${tag} class="m-${tag}">${typesetMath(atomM[1], true)}</${tag}>`);
+        i += 1 + atomM[1].length; continue;
+      }
+    }
+    out += ch; i++;
+  }
+  s = out;
+
+  // 4. Stacked vertical fractions (outside sub/sup)
+  if (!inScript) {
+    let fGuard = 0, searchFrom = 0;
+    const isAtomChar = c => /[A-Za-z0-9π∞εδαβλμρΠθω\uE000\uE001]/.test(c);
+    while (fGuard++ < 30) {
+      const slashIdx = s.indexOf('/', searchFrom);
+      if (slashIdx === -1) break;
+      if (s[slashIdx + 1] === '/' || s[slashIdx - 1] === '/') { searchFrom = slashIdx + 2; continue; }
+
+      let lEnd = slashIdx - 1;
+      while (lEnd >= 0 && s[lEnd] === ' ') lEnd--;
+      let lStart = lEnd;
+      if (lEnd < 0) { searchFrom = slashIdx + 1; continue; }
+
+      while (lStart >= 0) {
+        if (s[lStart] === '\uE001') {
+          const o = s.lastIndexOf('\uE000', lStart);
+          if (o !== -1) { lStart = o - 1; continue; }
+        }
+        if (s[lStart] === ')' || s[lStart] === ']') {
+          const o = findMatchingOpen(s, lStart, s[lStart] === ')' ? '(' : '[', s[lStart]);
+          if (o !== -1) {
+            lStart = o - 1;
+            let fnStart = lStart;
+            while (fnStart >= 0 && /[A-Za-z]/.test(s[fnStart])) fnStart--;
+            if (fnStart < lStart) lStart = fnStart;
+            continue;
+          }
+        }
+        if (isAtomChar(s[lStart]) || (s[lStart] === '.' && lStart > 0 && /[0-9]/.test(s[lStart - 1]) && /[0-9]/.test(s[lStart + 1] || ''))) {
+          lStart--; continue;
+        }
+        break;
+      }
+      lStart++;
+      const numRaw = s.slice(lStart, lEnd + 1).trim();
+
+      let rStart = slashIdx + 1;
+      while (rStart < s.length && s[rStart] === ' ') rStart++;
+      let rEnd = rStart;
+      if (rStart >= s.length) { searchFrom = slashIdx + 1; continue; }
+
+      while (rEnd < s.length) {
+        if (s[rEnd] === '\uE000') {
+          const c = s.indexOf('\uE001', rEnd);
+          if (c !== -1) { rEnd = c + 1; continue; }
+        }
+        if (s[rEnd] === '(' || s[rEnd] === '[') {
+          const c = findMatchingClose(s, rEnd, s[rEnd], s[rEnd] === '(' ? ')' : ']');
+          if (c !== -1) { rEnd = c + 1; continue; }
+        }
+        if (isAtomChar(s[rEnd]) || (s[rEnd] === '.' && rEnd > 0 && /[0-9]/.test(s[rEnd - 1]) && /[0-9]/.test(s[rEnd + 1] || ''))) {
+          rEnd++; continue;
+        }
+        break;
+      }
+      const denRaw = s.slice(rStart, rEnd).trim();
+
+      const numLow = numRaw.toLowerCase(), denLow = denRaw.toLowerCase();
+      if (!numRaw || !denRaw || NON_FRAC_WORDS.has(numLow) || NON_FRAC_WORDS.has(denLow) || (/^[A-Za-z]{4,}$/.test(numRaw) && !MATH_OPS.has(numRaw)) || (/^[A-Za-z]{4,}$/.test(denRaw) && !MATH_OPS.has(denRaw))) {
+        searchFrom = slashIdx + 1; continue;
+      }
+
+      const fracHtml = `<span class="m-frac"><span class="m-num">${styleMathPlain(stripOuterParens(numRaw), slots, true)}</span><span class="m-den">${styleMathPlain(stripOuterParens(denRaw), slots, true)}</span></span>`;
+      const rep = put(fracHtml);
+      let cutL = lStart, cutR = rEnd;
+      if (cutL > 0 && s[cutL - 1] === '(' && s[cutR] === ')' && s[cutR + 1] !== '\uE000') {
+        const beforeParen = s[cutL - 2] || ' ';
+        if (!/[A-Za-z]/.test(beforeParen)) { cutL--; cutR++; }
+      }
+      s = s.slice(0, cutL) + rep + s.slice(cutR);
+      searchFrom = cutL + rep.length;
+    }
+  }
+  return styleMathPlain(s, slots, inScript);
+}
+function isEnglishProse(s) {
+  const words = (s.match(/\b[A-Za-z]{3,}\b/g) || []).filter(w => !MATH_OPS.has(w));
+  return words.length >= 3;
+}
+function isPythonCode(s) {
+  return /\/\/|!=|==|\b(?:def|import|elif|None|True|False|range|len|print|input|dict|list|tuple|try|except|self|__init__)\b|\[\s*:\s*:\s*-?\d\s*\]|\bO\s*\(/.test(s);
+}
+function isMathExpr(s) {
+  return /\blim_|[∈∉⊆∩∪⊕≤≥≠=⇒⇔→±∞√∑∫^²³⁰¹⁻¹πεδαβλμρΠθω·×]|\b(?:sin|cos|tan|ln|log|det|rank|dim|span|tr|Ker|Im|adj|sup|inf)\b|\b[a-zA-Z]\([^)]+\)|\b[A-Za-z0-9]+_[A-Za-z0-9{]|(?:^|[\s(])(?:\([^()]+\)|[A-Za-z0-9π]+)\s*\/\s*(?:\([^()]+\)|[A-Za-z0-9π]+)/.test(s);
+}
 function formatMath(str) {
   const s = String(str == null ? '' : str);
-  return s.replace(/([^\u0590-\u05FF]+)/g, seg => {
-    if (!/[A-Za-z∈∉⊆∩∪⊕≤≥≠=⇒⇔→±∞√∑∫^²³]/.test(seg)) return esc(seg);
-    const m = seg.match(/^([\s,:;!?]*)(.*?)([\s,:;!?]*)$/);
-    return esc(m[1]) + '<bdi dir="ltr" class="math-iso">' + esc(m[2]) + '</bdi>' + esc(m[3]);
-  });
+  let out = '';
+  const re = /([^\u0590-\u05FF]+)/g;
+  let last = 0, m;
+  while ((m = re.exec(s)) !== null) {
+    const start = m.index;
+    const prevHeb = start > 0 && /[\u0590-\u05FF]/.test(s[start - 1]);
+    out += esc(s.slice(last, start));
+    let seg = m[1];
+    let prefix = '';
+    if (prevHeb && /^[-־](?=[A-Za-z0-9(\[|√∈∞πεδαβλμρΠθω])/.test(seg)) {
+      prefix = '־';
+      seg = seg.slice(1);
+    }
+    const parts = seg.match(/^([\s,:;?]*)([\s\S]*?)([\s,:;?]*)$/);
+    let lead = parts[1], core = parts[2], trail = parts[3];
+    if (core.endsWith('.') && !core.endsWith('..')) {
+      core = core.slice(0, -1);
+      trail = '.' + trail;
+    }
+    let rendered;
+    if (!core) {
+      rendered = '';
+    } else if (isPythonCode(core) && !isEnglishProse(core)) {
+      rendered = '<code dir="ltr" class="code-iso">' + esc(core) + '</code>';
+    } else if (isEnglishProse(core)) {
+      rendered = '<bdi dir="ltr">' + esc(core) + '</bdi>';
+    } else if (/^[RCQZN]$/.test(core) && /(?:מעל|ב|ל)[-־\s]*$/.test(s.slice(Math.max(0, start - 6), start) + prefix)) {
+      rendered = '<bdi dir="ltr" class="math-tex"><span class="m-bb">' + BB_MAP[core] + '</span></bdi>';
+    } else if (isMathExpr(core) || (prefix && /^[A-Za-z0-9]$/.test(core))) {
+      rendered = '<bdi dir="ltr" class="math-tex">' + typesetMath(core, false) + '</bdi>';
+    } else {
+      rendered = esc(core);
+    }
+    out += prefix + esc(lead) + rendered + esc(trail);
+    last = re.lastIndex;
+  }
+  out += esc(s.slice(last));
+  return out;
 }
 
 let exams = [
@@ -4217,8 +4559,8 @@ function renderMistakes() {
           <span class="badge badge-alg">${escapeHtml(m.course)}</span>
           <small class="muted">${escapeHtml(m.date)}</small>
         </div>
-        <div style="font-weight:700; font-size:14.5px;">${escapeHtml(m.topic)}</div>
-        <div class="muted" style="font-size:13.5px; margin-top:2px;">${escapeHtml(m.lesson)}</div>
+        <div style="font-weight:700; font-size:14.5px; line-height:1.9;">${formatMath(m.topic)}</div>
+        <div class="muted" style="font-size:13.5px; margin-top:2px; line-height:1.85;">${formatMath(m.lesson)}</div>
       </div>
       <button class="btn btn-bad btn-sm" onclick="delMistake(${i})" title="מחק">✕</button>
     </div>
