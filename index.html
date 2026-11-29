@@ -1475,6 +1475,117 @@
     font-size: 12.5px;
     text-align: center;
   }
+
+  /* === PER-LECTURE YOUTUBE RECOMMENDATIONS === */
+  .yt-box {
+    background: color-mix(in srgb, #ef4444 7%, var(--surface-2));
+    border: 1px solid color-mix(in srgb, #ef4444 26%, var(--border));
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .yt-box-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .yt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .yt-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .yt-item:hover { border-color: #ef4444; }
+  .yt-item.watched {
+    border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
+    background: color-mix(in srgb, var(--ok) 7%, var(--surface));
+  }
+  .yt-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text);
+    flex: 1;
+    min-width: 0;
+  }
+  .yt-link:hover .yt-title { color: #ef4444; text-decoration: underline; }
+  .yt-play-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 18px;
+    border-radius: 5px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+  .yt-title {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .yt-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .yt-watch-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-soft);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .yt-watch-btn.done {
+    background: var(--ok-soft);
+    color: var(--ok-text);
+    border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
+    font-weight: 700;
+  }
+  .yt-drawer {
+    margin: -2px 0 8px 0;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid color-mix(in srgb, #ef4444 30%, var(--border));
+  }
+  .yt-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid color-mix(in srgb, #ef4444 40%, var(--border));
+    background: color-mix(in srgb, #ef4444 12%, var(--surface));
+    color: var(--text);
+    cursor: pointer;
+  }
+  .yt-mini-btn:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
 </style>
 </head>
 <body>
@@ -3284,6 +3395,302 @@ let baseQuizData = [
 let quizData = [...baseQuizData];
 let qIdx = 0, qScore = 0, qTotal = 0, qAnswered = false;
 
+// === PER-LECTURE YOUTUBE RECOMMENDATIONS (ALL 102 LECTURES ACROSS ALL 5 COURSES) ===
+const ytSearch = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+
+const COURSE_PLAYLISTS = {
+  calc: { label: 'פלייליסט הטכניון — אביב צנזור (חדו"א 1)', url: ytSearch('הטכניון אביב צנזור חדו"א 1ת הרצאה') },
+  alg:  { label: 'פלייליסט הטכניון — פרופ׳ דוד צילג (אלגברה 1מ) + 3Blue1Brown', url: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab' },
+  cs:   { label: 'פלייליסט Harvard CS50P — Python מלא', url: 'https://www.youtube.com/playlist?list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V' },
+  ie:   { label: 'פלייליסט חקר ביצועים ותכנות דינמי (Abdul Bari + OR)', url: ytSearch('Operations Research Industrial Engineering Linear Programming Knapsack PERT CPM EOQ') },
+  eng:  { label: 'פלייליסט Academic English & Reading Strategies', url: ytSearch('Academic English reading strategies formal email paraphrasing university') }
+};
+
+const LECTURE_VIDEOS = {
+  calc: {
+    1:  [{ t:'חדו"א 1ת — חסמים, sup / inf וקבוצות (אביב צנזור)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=kh_1eSwXKjc' },
+         { t:'Supremum, Infimum & Completeness Explained', ch:'The Bright Side of Mathematics', l:'EN', u:ytSearch('supremum infimum completeness real numbers calculus') }],
+    2:  [{ t:'חדו"א 1ת — אקסיומת השלמות ופונקציות (אביב צנזור)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=G8Iix4YDqqc' },
+         { t:'חדו"א 1 — הרצאה 06: פונקציות אלמנטריות (הטכניון)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=YDnHmpfXhkg' }],
+    3:  [{ t:'חדו"א 1ת — הגדרת גבול של פונקציה ε-δ (אביב צנזור)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=gBM42bNcSmQ' },
+         { t:'Epsilon-Delta Definition of Limits — Easy Explanation', ch:'Math Visualized', l:'EN', u:'https://www.youtube.com/watch?v=8qi-hv48Hws' }],
+    4:  [{ t:'חדו"א 1ת — הוכחות ε-δ, יחידות ומקומיות (אביב צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון הגדרת גבול אפסילון דלתא יחידות') },
+         { t:'חדו"א 1ת תרגול — טכניקות הוכחות ε-δ (הטכניון)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=9kaMITn0Jik' }],
+    5:  [{ t:'חדו"א 1ת — גבולות חד־צדדיים, חסימות ותכונות סדר (צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון גבול חד צדדי חסימות משפט הסדר') },
+         { t:'One-Sided Limits & Boundedness Examples', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor one sided limits calculus') }],
+    6:  [{ t:'חדו"א 1 — אריתמטיקת גבולות, משפט הסנדוויץ\' וחסומה×אפסה', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון משפט הסנדוויץ אריתמטיקת גבולות') },
+         { t:'Squeeze Theorem & Bounded × Zero Examples', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor squeeze theorem limits') }],
+    7:  [{ t:'חדו"א 1 — גבול של הרכבת פונקציות ותנאי ההרכבה (צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון גבול של הרכבת פונקציות') },
+         { t:'Limit of Composite Functions — Key Condition & Counterexample', ch:'Professor Leonard / Calculus', l:'EN', u:ytSearch('limit of composite functions counterexample calculus') }],
+    8:  [{ t:'חדו"א 1 — גבולות באינסוף, צורות אי־ודאות וגבול אוילר e', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון גבולות אינסופיים גבול אוילר') },
+         { t:'Limits at Infinity & Euler Limit (1+1/x)^x Without L\'Hopital', ch:'Calculus 1', l:'EN', u:'https://www.youtube.com/watch?v=9SeJHfyYM68' }],
+    9:  [{ t:'חדו"א 1 — משפט היינה והוכחת אי־קיום גבול + מונוטוניות', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון משפט היינה גבולות סדרות') },
+         { t:'Sequential Criterion for Limits (Heine Theorem) — Proving DNE', ch:'Real Analysis', l:'EN', u:ytSearch('sequential criterion for limits Heine theorem prove limit does not exist') }],
+    10: [{ t:'חדו"א 1 — רציפות בנקודה ובקטע וסיווג אי־רציפויות (צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון רציפות של פונקציה נקודות אי רציפות') },
+         { t:'Limits and Continuity — Key Pitfalls & Examples', ch:'Calculus Visualized', l:'EN', u:'https://www.youtube.com/watch?v=mHWFWKLz_7o' }],
+    11: [{ t:'חדו"א 1 — משפט ערך הביניים ומשפטי ויירשטראס (אביב צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון משפט ערך הביניים ויירשטראס') },
+         { t:'Intermediate Value Theorem & Extreme Value Theorem', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor intermediate value theorem extreme value theorem') }],
+    12: [{ t:'חדו"א 1 — הגדרת הנגזרת, גזירות⇔רציפות וכללי גזירה (צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון הגדרת הנגזרת גזירות רציפות') },
+         { t:'The Paradox of the Derivative | Essence of Calculus Ch. 2', ch:'3Blue1Brown', l:'EN', u:ytSearch('3Blue1Brown Essence of calculus Chapter 2 derivative') }],
+    13: [{ t:'חדו"א 1 — כלל השרשרת, נגזרת הפוכה וגזירה סתומה (צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון כלל השרשרת נגזרת פונקציה הפוכה') },
+         { t:'Visualizing the Chain Rule & Product Rule | Essence of Calculus', ch:'3Blue1Brown', l:'EN', u:ytSearch('3Blue1Brown visualizing chain rule product rule') }],
+    14: [{ t:'חדו"א 1 — חזרה לבוחן אמצע (גבולות, רציפות, נגזרת — טכניון)', ch:'הטכניון', l:'HE', u:ytSearch('טכניון חדו"א 1 פתרון מבחן בוחן אמצע גבולות רציפות') },
+         { t:'Calculus 1 Limits & Continuity Midterm Review Problems', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor calculus 1 limits continuity review') }],
+    15: [{ t:'חדו"א 1 — משפטי פרמה, רול ולגראנז\' (אביב צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון משפט רול משפט לגראנז פרמה') },
+         { t:'Rolle\'s Theorem & Mean Value Theorem (Lagrange)', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor Rolle theorem mean value theorem') }],
+    16: [{ t:'חדו"א 1 — משפט קושי וכלל לופיטל (אביב צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון כלל לופיטל משפט קושי') },
+         { t:'Limits, Epsilon-Delta & L\'Hôpital\'s Rule | 3Blue1Brown Ch. 7', ch:'3Blue1Brown', l:'EN', u:'https://www.youtube.com/watch?v=IsEIx2mR1vM' }],
+    17: [{ t:'חדו"א 1 — חקירת פונקציה, קיצון ואסימפטוטות (אביב צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון חקירת פונקציה קיצון אסימפטוטות') },
+         { t:'Curve Sketching, Local Extrema & Asymptotes', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor curve sketching first derivative test asymptotes') }],
+    18: [{ t:'חדו"א 1 — קמירות, קעירות ונקודות פיתול (אביב צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון קמירות קעירות נקודת פיתול') },
+         { t:'Concavity, Inflection Points & Second Derivative Test', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor concavity inflection points second derivative test') }],
+    19: [{ t:'חדו"א 1 — פולינום טיילור ושארית לגראנז\' (אביב צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון פולינום טיילור שארית לגראנז') },
+         { t:'Taylor Series Visual Intuition | Essence of Calculus Ch. 11', ch:'3Blue1Brown', l:'EN', u:ytSearch('3Blue1Brown Taylor series Essence of calculus') }],
+    20: [{ t:'חדו"א 1 — פונקציה קדומה, אינטגרלים מיידיים והצבה (צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון אינטגרל לא מסוים שיטת ההצבה') },
+         { t:'U-Substitution Integration — Complete Examples', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor u substitution integration') }],
+    21: [{ t:'חדו"א 1 — אינטגרציה בחלקים ושברים חלקיים (אביב צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון אינטגרציה בחלקים שברים חלקיים') },
+         { t:'Integration by Parts & Partial Fractions Decomposition', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor integration by parts partial fractions') }],
+    22: [{ t:'חדו"א 1 — אינטגרל מסוים וסכומי רימן (אביב צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון אינטגרל מסוים סכומי רימן דרבו') },
+         { t:'Integration and the Fundamental Theorem | 3Blue1Brown Ch. 8', ch:'3Blue1Brown', l:'EN', u:ytSearch('3Blue1Brown Integration fundamental theorem of calculus') }],
+    23: [{ t:'חדו"א 1 — המשפט היסודי של החדו"א וגזירת אינטגרל (צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון המשפט היסודי של החדוא ניוטון לייבניץ') },
+         { t:'Fundamental Theorem of Calculus Part 1 & Part 2', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor fundamental theorem of calculus part 1 2') }],
+    24: [{ t:'חדו"א 1 — יישומי אינטגרל: שטחים ונפחי גופי סיבוב (צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון שטחים ונפחי גופי סיבוב אינטגרל') },
+         { t:'Area Between Curves & Volumes of Revolution', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor volume of revolution disk washer shell method') }],
+    25: [{ t:'חדו"א 1 — אינטגרלים לא אמיתיים ומבחני התכנסות (צנזור)', ch:'הטכניון', l:'HE', u:ytSearch('אביב צנזור טכניון אינטגרלים לא אמיתיים מבחן ההשוואה') },
+         { t:'Improper Integrals & Comparison Tests', ch:'Professor Leonard / Calculus', l:'EN', u:ytSearch('improper integrals comparison test convergence calculus') }],
+    26: [{ t:'חדו"א 1 — פתרון מבחני עבר מלאים (הטכניון)', ch:'הטכניון', l:'HE', u:ytSearch('טכניון חדו"א 1מ פתרון מבחן מועד א') },
+         { t:'Calculus 1 Final Exam Complete Review', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor calculus 1 final exam review') }]
+  },
+  alg: {
+    1:  [{ t:'אלגברה 1מ הרצאה 02 — מספרים מרוכבים ומישור גאוס (דוד צילג)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=3nTrfk5Lqgs' },
+         { t:'Complex Numbers, Conjugate & Modulus — Complete Guide', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor complex numbers polar form modulus') }],
+    2:  [{ t:'אלגברה 1מ — דה מואבר, הוצאת n שורשים ושורשי יחידה (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון אלגברה 1מ מספרים מרוכבים שורשי יחידה דה מואבר') },
+         { t:'De Moivre\'s Theorem & nth Roots of Complex Numbers', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor De Moivre theorem nth roots complex numbers') }],
+    3:  [{ t:'אלגברה 1מ הרצאה 04 — שדות ופולינומים (פרופ׳ דוד צילג)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=AruwNkNbMzU' },
+         { t:'Polynomial Long Division, Remainder & Rational Root Theorem', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor polynomial division remainder theorem rational root') }],
+    4:  [{ t:'אלגברה 1מ — ריבוי שורשים, וייטה ושורשים צמודים מעל R (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון אלגברה 1מ פולינומים שורשים צמודים') },
+         { t:'Complex Conjugate Root Theorem & Factoring Over R and C', ch:'Linear Algebra', l:'EN', u:ytSearch('complex conjugate root theorem factoring polynomials over R and C') }],
+    5:  [{ t:'אלגברה 1מ הרצאה 07 — מטריצות, כפל ושחלוף (דוד צילג)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=hlG2hbKa72E' },
+         { t:'Matrix Multiplication as Composition | 3Blue1Brown Ch. 4', ch:'3Blue1Brown', l:'EN', u:ytSearch('3Blue1Brown matrix multiplication as composition linear algebra') }],
+    6:  [{ t:'אלגברה 1מ — עקבה, אי־חילופיות, סימטריות ומחלקי אפס (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון מטריצות סימטריות עקבה שחלוף') },
+         { t:'Symmetric, Skew-Symmetric Matrices & Trace Properties', ch:'Linear Algebra', l:'EN', u:ytSearch('symmetric skew symmetric matrices trace tr AB tr BA proof') }],
+    7:  [{ t:'אלגברה 1מ — מערכות לינאריות ודירוג גאוס RREF (דוד צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון דירוג מטריצות מערכות משוואות לינאריות') },
+         { t:'Gaussian Elimination & RREF Step by Step', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Organic Chemistry Tutor gaussian elimination row echelon form') }],
+    8:  [{ t:'אלגברה 1מ — דרגה, רושה־קפלי, פרמטרים ומבנה u + W (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון דרגת מטריצה מערכת משוואות עם פרמטר') },
+         { t:'Rank, Parametric Linear Systems & Solution Structure u+W', ch:'Gilbert Strang / MIT', l:'EN', u:ytSearch('MIT 18.06 solving Ax=b rank nullspace particular solution') }],
+    9:  [{ t:'אלגברה 1מ הרצאה 12 — מרחבים וקטוריים ותתי־מרחבים (צילג)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=-ckv1-1Wn-0' },
+         { t:'Vectors, Subspaces & Linear Combinations | 3Blue1Brown', ch:'3Blue1Brown', l:'EN', u:'https://www.youtube.com/watch?v=k7RM-ot2NWY' }],
+    10: [{ t:'אלגברה 1מ — סכום תתי־מרחבים, סכום ישר U ⊕ W ו־span (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון סכום ישר תתי מרחבים פרישה span') },
+         { t:'Linear Combinations, Span & Basis Vectors | 3Blue1Brown Ch. 2', ch:'3Blue1Brown', l:'EN', u:'https://www.youtube.com/watch?v=k7RM-ot2NWY' }],
+    11: [{ t:'אלגברה 1מ — תלות ואי־תלות לינארית (ת"ל / בת"ל) (דוד צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון תלות לינארית אי תלות לינארית') },
+         { t:'Linear Independence & Homogeneous Systems', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('linear independence linear algebra examples proof') }],
+    12: [{ t:'אלגברה 1מ — בסיס ומימד dim(V) בפולינומים ומטריצות (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון בסיס ומימד מרחב וקטורי') },
+         { t:'Basis and Dimension of Vector Spaces (R^n, Polynomials, Matrices)', ch:'MIT 18.06 / Linear Algebra', l:'EN', u:ytSearch('basis and dimension of vector spaces polynomials matrices') }],
+    13: [{ t:'אלגברה 1מ — מרחב שורות, עמודות, אפס ושוויון דרגות (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון מרחב שורות מרחב עמודות מרחב אפס') },
+         { t:'Column Space, Null Space & Rank | 3Blue1Brown Ch. 7', ch:'3Blue1Brown', l:'EN', u:ytSearch('3Blue1Brown inverse matrices column space null space') }],
+    14: [{ t:'אלגברה 1מ — משפט המימדים dim(U+W) וקואורדינטות (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון משפט המימדים קואורדינטות לפי בסיס') },
+         { t:'Grassmann Dimension Formula dim(U+W) & Coordinate Vectors', ch:'Linear Algebra', l:'EN', u:ytSearch('dimension of sum of subspaces dim U+W proof coordinates') }],
+    15: [{ t:'אלגברה 1מ הרצאה 20 — מטריצת מעבר ושינוי בסיס (דוד צילג)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=-CEh_LUZOEo' },
+         { t:'Change of Basis Visualized | 3Blue1Brown Ch. 13', ch:'3Blue1Brown', l:'EN', u:ytSearch('3Blue1Brown change of basis essence of linear algebra') }],
+    16: [{ t:'אלגברה 1מ — מטריצות הפיכות, אלמנטריות ומציאת A⁻¹ (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון מטריצה הפיכה מטריצות אלמנטריות') },
+         { t:'Inverse Matrices & Elementary Matrices (Gauss-Jordan)', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('inverse matrix Gauss Jordan elementary matrices linear algebra') }],
+    17: [{ t:'אלגברה 1מ — חזרה ותרגול מסכם לבוחן אמצע (הטכניון)', ch:'הטכניון', l:'HE', u:ytSearch('טכניון אלגברה 1מ פתרון בוחן אמצע מרחבים וקטוריים') },
+         { t:'Essence of Linear Algebra — Full Visual Playlist', ch:'3Blue1Brown', l:'EN', u:'https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab' }],
+    18: [{ t:'אלגברה 1מ הרצאה 27 — דטרמיננטות (פרופ׳ דוד צילג)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=H5hIgSDwCPE' },
+         { t:'The Determinant Visualized | 3Blue1Brown Ch. 6', ch:'3Blue1Brown', l:'EN', u:ytSearch('3Blue1Brown the determinant essence of linear algebra') }],
+    19: [{ t:'אלגברה 1מ — תכונות det(AB), כלל קרמר ומטריצה מצורפת adj', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון דטרמיננטה כלל קרמר מטריצה מצורפת') },
+         { t:'Determinant Properties, Cramer\'s Rule & Adjugate Matrix', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Cramer rule adjugate matrix determinant properties linear algebra') }],
+    20: [{ t:'אלגברה 1מ הרצאה 25 — העתקות לינאריות, Ker ו־Im (צילג)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=F1r298E43_0' },
+         { t:'Linear Transformations & Matrices | 3Blue1Brown Ch. 3', ch:'3Blue1Brown', l:'EN', u:ytSearch('3Blue1Brown linear transformations and matrices') }],
+    21: [{ t:'אלגברה 1מ — איזומורפיזם ומטריצה מייצגת [T]_B^C (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון מטריצה מייצגת העתקה לינארית איזומורפיזם') },
+         { t:'Matrix Representation of a Linear Transformation [T]_B^C', ch:'Linear Algebra', l:'EN', u:ytSearch('matrix representation of linear transformation with respect to basis') }],
+    22: [{ t:'אלגברה 1מ — דמיון, פולינום אופייני וערכים עצמיים (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון ערכים עצמיים וקטורים עצמיים פולינום אופייני') },
+         { t:'Eigenvectors and Eigenvalues | 3Blue1Brown Ch. 14', ch:'3Blue1Brown', l:'EN', u:ytSearch('3Blue1Brown eigenvectors and eigenvalues') }],
+    23: [{ t:'אלגברה 1מ — ריבוי אלגברי/גאומטרי ותנאי לכסון (דוד צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון לכסון מטריצות ריבוי אלגברי גאומטרי') },
+         { t:'Diagonalization, Algebraic & Geometric Multiplicity', ch:'Linear Algebra', l:'EN', u:ytSearch('diagonalization algebraic geometric multiplicity linear algebra') }],
+    24: [{ t:'אלגברה 1מ — מכפלה פנימית, נורמה וקושי־שוורץ (דוד צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון מרחב מכפלה פנימית קושי שוורץ אורתוגונליות') },
+         { t:'Inner Product Spaces, Norm & Cauchy-Schwarz Inequality', ch:'MIT 18.06 / Linear Algebra', l:'EN', u:ytSearch('inner product space Cauchy Schwarz orthogonality linear algebra') }],
+    25: [{ t:'אלגברה 1מ — תהליך גראם־שמידט ולכסון אורתוגונלי (צילג)', ch:'הטכניון', l:'HE', u:ytSearch('דוד צילג טכניון תהליך גרם שמידט לכסון אורתוגונלי') },
+         { t:'Gram-Schmidt Process & Orthogonal Diagonalization', ch:'The Organic Chemistry Tutor', l:'EN', u:ytSearch('Gram Schmidt process orthogonal diagonalization symmetric matrix') }],
+    26: [{ t:'אלגברה 1מ הרצאה 35 — סיכום אלגברה 1 (פרופ׳ דוד צילג)', ch:'הטכניון', l:'HE', u:'https://www.youtube.com/watch?v=AZEcQSq4FNU' },
+         { t:'אלגברה 1מ — פתרון מבחני עבר מלאים (הטכניון)', ch:'הטכניון', l:'HE', u:ytSearch('טכניון אלגברה 1מ פתרון מבחן מועד א') }]
+  },
+  cs: {
+    1:  [{ t:'Harvard CS50P — Python Introduction, Variables & Types', ch:'CS50 (Harvard)', l:'EN', u:'https://www.youtube.com/watch?v=nLRL_NcnK-4' },
+         { t:'פייתון למתחילים — משתנים, טיפוסים int/float/bool (בעברית)', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון משתנים טיפוסים int float bool עברית') }],
+    2:  [{ t:'Python Expressions, Integer Division //, Modulo % & Input', ch:'Corey Schafer', l:'EN', u:ytSearch('Corey Schafer Python integers floats arithmetic operators') },
+         { t:'חלוקה שלמה // ושארית % בפייתון + תרגול בסיסי', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון חלוקה שלמה מודולו קלט פלט עברית') }],
+    3:  [{ t:'CS50P Lecture 1 — Conditionals (if / elif / else & Boolean)', ch:'CS50 (Harvard)', l:'EN', u:'https://www.youtube.com/watch?v=_b6NgY_pMdw' },
+         { t:'תנאים if/elif/else ולוגיקה בוליאנית Short-Circuit בפייתון', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון תנאים if elif else לוגיקה בוליאנית עברית') }],
+    4:  [{ t:'CS50P Lecture 2 — Loops (while & for Loops)', ch:'CS50 (Harvard)', l:'EN', u:'https://www.youtube.com/watch?v=-7xg8pGcP6w' },
+         { t:'לולאות while בפייתון — תנאי עצירה ודוגמאות', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון לולאת while עברית') }],
+    5:  [{ t:'Python for Loops, range() & Nested Loops Tracing', ch:'Corey Schafer', l:'EN', u:ytSearch('Corey Schafer Python loops iterations for while') },
+         { t:'לולאות מקוננות ומעקב Tracing בפייתון (מבוא למדמ"ח)', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון לולאות מקוננות range מעקב עברית') }],
+    6:  [{ t:'Python Functions, Parameters, return vs print & Scope', ch:'Corey Schafer', l:'EN', u:ytSearch('Corey Schafer Python functions return scope') },
+         { t:'פונקציות בפייתון — return מול print ו־Scope (בעברית)', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון פונקציות return scope עברית') }],
+    7:  [{ t:'Python Strings, Immutability, Indexing & Slicing [::-1]', ch:'Corey Schafer', l:'EN', u:ytSearch('Corey Schafer Python strings slicing indexing') },
+         { t:'מחרוזות בפייתון ו־Slicing — הכנה למבחן מדמ"ח', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון מחרוזות slicing אינדוקס עברית') }],
+    8:  [{ t:'Python Lists, Mutability, In-Place Methods & Aliasing', ch:'Corey Schafer', l:'EN', u:ytSearch('Corey Schafer Python lists tuples sets') },
+         { t:'רשימות בפייתון, מוטביליות ו־Aliasing (מלכודת מבחן!)', ch:'Python Visualized', l:'EN', u:ytSearch('Python list aliasing mutability shallow copy visualization') }],
+    9:  [{ t:'Shallow vs Deep Copy & 2D Matrices in Python', ch:'Python Core', l:'EN', u:ytSearch('Python shallow copy deep copy 2D list trap [[0]*3]*3') },
+         { t:'רשימות מקוננות, מטריצות והעתקה עמוקה בפייתון', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון רשימות דו מימדיות מטריצות העתקה עמוקה עברית') }],
+    10: [{ t:'Python Tuples, Sets & List Comprehensions', ch:'Corey Schafer', l:'EN', u:ytSearch('Corey Schafer Python list comprehensions') },
+         { t:'Tuples, Sets ו־List Comprehension בפייתון (בעברית)', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון list comprehension tuple set עברית') }],
+    11: [{ t:'Python Dictionaries — Hashable Keys & O(1) Frequency Counts', ch:'Corey Schafer', l:'EN', u:ytSearch('Corey Schafer Python dictionaries key value pairs') },
+         { t:'מילונים (dict) בפייתון — ספירת שכיחויות ומבני נתונים', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון מילונים dict עברית') }],
+    12: [{ t:'Big-O Notation & Time Complexity — O(1), O(log n), O(n), O(n²)', ch:'NeetCode / CS Dojo', l:'EN', u:ytSearch('Big O notation time complexity Python O(1) O(log n) O(n^2)') },
+         { t:'ניתוח סיבוכיות זמן ריצה Big-O — מבוא למדמ"ח (בעברית)', ch:'מדמ"ח בעברית', l:'HE', u:ytSearch('סיבוכיות זמן ריצה Big O מבוא למדעי המחשב עברית') }],
+    13: [{ t:'Linear Search vs Binary Search in Python (O(n) vs O(log n))', ch:'CS50 / Python', l:'EN', u:ytSearch('binary search Python implementation time complexity O(log n)') },
+         { t:'חיפוש בינארי וחיפוש לינארי בפייתון (בעברית)', ch:'מדמ"ח בעברית', l:'HE', u:ytSearch('חיפוש בינארי פייתון סיבוכיות עברית') }],
+    14: [{ t:'Sorting Algorithms — Selection, Insertion & Merge Sort', ch:'Abdul Bari / CS', l:'EN', u:ytSearch('merge sort insertion sort selection sort Python complexity') },
+         { t:'מיון מיזוג Merge Sort ומיון הכנסה — הסבר וסיבוכיות', ch:'מדמ"ח בעברית', l:'HE', u:ytSearch('מיון מיזוג merge sort פייתון עברית') }],
+    15: [{ t:'Recursion in Python — Base Case, Call Stack & Tracing', ch:'freeCodeCamp / CS', l:'EN', u:ytSearch('Python recursion call stack base case explained clearly') },
+         { t:'רקורסיה בפייתון — תנאי עצירה ומחסנית קריאות (בעברית)', ch:'מדמ"ח בעברית', l:'HE', u:ytSearch('רקורסיה פייתון מבוא למדעי המחשב עברית') }],
+    16: [{ t:'Recursion on Strings & Lists + Recursion Tree Tracing', ch:'Python CS', l:'EN', u:ytSearch('recursion on strings lists Python recursion tree trace') },
+         { t:'תרגול רקורסיה על מחרוזות ורשימות בפייתון (סגנון מבחן)', ch:'מדמ"ח בעברית', l:'HE', u:ytSearch('תרגול רקורסיה פייתון רשימות מחרוזות מבחן עברית') }],
+    17: [{ t:'Backtracking in Python — Subsets & Permutations', ch:'NeetCode', l:'EN', u:ytSearch('NeetCode backtracking subsets permutations Python') },
+         { t:'Backtracking, תת־קבוצות ופרמוטציות ברקורסיה (פייתון)', ch:'מדמ"ח בעברית', l:'HE', u:ytSearch('רקורסיה תת קבוצות פרמוטציות backtracking פייתון') }],
+    18: [{ t:'Memoization & Intro to Dynamic Programming in Python', ch:'freeCodeCamp / NeetCode', l:'EN', u:ytSearch('Python memoization dynamic programming recursion optimization') },
+         { t:'ממואיזציה (Memoization) ותכנות דינמי בפייתון', ch:'מדמ"ח בעברית', l:'HE', u:ytSearch('memoization תכנות דינמי פייתון רקורסיה עברית') }],
+    19: [{ t:'CS50P Lecture 6 — File I/O (Reading & Writing Files)', ch:'CS50 (Harvard)', l:'EN', u:'https://www.youtube.com/watch?v=KD-Yoel6EVQ' },
+         { t:'CS50P Lecture 3 — Exceptions (try / except)', ch:'CS50 (Harvard)', l:'EN', u:'https://www.youtube.com/watch?v=LW7g1169v7w' }],
+    20: [{ t:'CS50P Lecture 8 — Object-Oriented Programming (Classes, __init__, self)', ch:'CS50 (Harvard)', l:'EN', u:'https://www.youtube.com/watch?v=e4fwY9ZsxPw' },
+         { t:'תכנות מונחה עצמים (OOP) בפייתון — מחלקות ו־self (בעברית)', ch:'פייתון בעברית', l:'HE', u:ytSearch('תכנות מונחה עצמים פייתון class init self עברית') }],
+    21: [{ t:'Python Magic/Dunder Methods (__str__, __eq__) & Inheritance', ch:'Corey Schafer', l:'EN', u:ytSearch('Corey Schafer Python OOP special magic dunder methods inheritance') },
+         { t:'הורשה ומתודות מיוחדות __str__ / __eq__ בפייתון', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון הורשה מתודות מיוחדות str eq עברית') }],
+    22: [{ t:'Python Iterators, Generators (yield) & map / filter / lambda', ch:'Corey Schafer', l:'EN', u:ytSearch('Corey Schafer Python generators iterators yield lambda') },
+         { t:'גנרטורים (yield), איטרטורים ו־lambda בפייתון', ch:'פייתון בעברית', l:'HE', u:ytSearch('פייתון גנרטורים yield איטרטורים lambda עברית') }],
+    23: [{ t:'Python Exam-Style Algorithms & Data Structures Walkthrough', ch:'CS50 / Python', l:'EN', u:'https://www.youtube.com/playlist?list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V' },
+         { t:'מבוא למדמ"ח טכניון — פתרון שאלות ממבחני עבר בפייתון', ch:'מדמ"ח טכניון', l:'HE', u:ytSearch('מבוא למדעי המחשב פייתון פתרון מבחן טכניון') }],
+    24: [{ t:'CS50P Full Python Review & Tracing Practice', ch:'CS50 (Harvard)', l:'EN', u:'https://www.youtube.com/watch?v=nLRL_NcnK-4' },
+         { t:'חזרה מלאה למבחן מבוא למדמ"ח פייתון (רקורסיה, סיבוכיות, OOP)', ch:'מדמ"ח בעברית', l:'HE', u:ytSearch('מרתון מבוא למדעי המחשב פייתון רקורסיה סיבוכיות') }]
+  },
+  ie: {
+    1:  [{ t:'What Is Industrial Engineering & Systems Thinking?', ch:'Industrial Engineering', l:'EN', u:ytSearch('what is industrial engineering systems optimization introduction') },
+         { t:'מבוא להנדסת תעשייה וניהול וחקר ביצועים — עקרונות מידול', ch:'תעו"נ / חקר ביצועים', l:'HE', u:ytSearch('חקר ביצועים מידול בעיות אופטימיזציה תעשיה וניהול') }],
+    2:  [{ t:'Linear Programming Formulation — Variables, Objective & Constraints', ch:'Operations Research', l:'EN', u:ytSearch('linear programming formulation decision variables objective constraints') },
+         { t:'תכנון לינארי (LP) — בניית מודל ופתרון גרפי (בעברית)', ch:'חקר ביצועים בעברית', l:'HE', u:ytSearch('תכנון לינארי פתרון גרפי אילוצים פונקציית מטרה עברית') }],
+    3:  [{ t:'3.1 Fractional Knapsack Problem — Greedy Method (Abdul Bari)', ch:'Abdul Bari', l:'EN', u:'https://www.youtube.com/watch?v=oTTzNMHM05I' },
+         { t:'0/1 Knapsack vs Fractional Knapsack & LP Relaxation Bound', ch:'Operations Research', l:'EN', u:ytSearch('0/1 knapsack vs fractional knapsack greedy fails LP relaxation upper bound') }],
+    4:  [{ t:'4.5 0/1 Knapsack Problem — Dynamic Programming Table & Backtracking', ch:'Abdul Bari', l:'EN', u:'https://www.youtube.com/watch?v=zRza99HPvkQ' },
+         { t:'תכנות דינמי ובעיית תרמיל הגב 0-1 — טבלה ושחזור פתרון (בעברית)', ch:'אלגוריתמים בעברית', l:'HE', u:ytSearch('תכנות דינמי בעיית התרמיל knapsack עברית') }],
+    5:  [{ t:'Pricing, Demand Curves & Profit Maximization Π(p) = (p-c)D(p) - F', ch:'Microeconomics / IE', l:'EN', u:ytSearch('profit maximization linear demand curve optimal price marginal revenue') },
+         { t:'שיווק, תמחור, פונקציית ביקוש ומקסום רווח (תעו"נ)', ch:'כלכלה / תעו"נ בעברית', l:'HE', u:ytSearch('מקסום רווח פונקציית ביקוש תמחור מונופול עלות קבועה עברית') }],
+    6:  [{ t:'PERT / CPM Project Networks — Critical Path & Slack Step by Step', ch:'Operations Research', l:'EN', u:ytSearch('PERT CPM critical path method forward backward pass slack example') },
+         { t:'רשתות פרויקטים PERT / CPM ונתיב קריטי (בעברית)', ch:'תעו"נ בעברית', l:'HE', u:ytSearch('PERT CPM נתיב קריטי מרווח זמנים ניהול פרויקטים עברית') }],
+    7:  [{ t:'Demand Forecasting (Moving Avg, Exponential Smoothing) & Learning Curves', ch:'Operations Management', l:'EN', u:ytSearch('demand forecasting exponential smoothing learning curve industrial engineering') },
+         { t:'חיזוי ביקושים ועקומות למידה — הנדסת תעשייה וניהול', ch:'תעו"נ', l:'HE', u:ytSearch('חיזוי ביקושים החלקה מעריכית עקומת למידה תעשיה וניהול') }],
+    8:  [{ t:'EOQ Inventory Model — Economic Order Quantity Formula & Intuition', ch:'Operations Management', l:'EN', u:ytSearch('EOQ economic order quantity inventory model derivation example') },
+         { t:'ניהול מלאי — מודל EOQ (כמות הזמנה כלכלית) בעברית', ch:'תעו"נ בעברית', l:'HE', u:ytSearch('מודל EOQ ניהול מלאי כמות הזמנה כלכלית עברית') }],
+    9:  [{ t:'Queueing Theory M/M/1 & Little\'s Law L = λW Explained Clearly', ch:'Operations Research', l:'EN', u:ytSearch('queueing theory M/M/1 Little law L=lambda W utilization') },
+         { t:'תורת התורים, חוק ליטל וצווארי בקבוק (בעברית)', ch:'תעו"נ בעברית', l:'HE', u:ytSearch('תורת התורים חוק ליטל M/M/1 עברית') }],
+    10: [{ t:'Job Scheduling (SPT, EDD, Johnson\'s Rule) & Line Balancing', ch:'Operations Management', l:'EN', u:ytSearch('scheduling SPT EDD Johnson rule assembly line balancing') },
+         { t:'תזמון עבודות ואיזון קווי ייצור — הנדסת תעשייה', ch:'תעו"נ', l:'HE', u:ytSearch('תזמון עבודות איזון קווי ייצור תעשיה וניהול') }],
+    11: [{ t:'Decision Trees, Expected Monetary Value (EMV) & EVPI', ch:'Operations Research', l:'EN', u:ytSearch('decision tree analysis expected value EMV EVPI operations research') },
+         { t:'קבלת החלטות בתנאי אי־ודאות ועצי החלטה (בעברית)', ch:'תעו"נ בעברית', l:'HE', u:ytSearch('עץ החלטה תוחלת קבלת החלטות בתנאי אי ודאות עברית') }],
+    12: [{ t:'Engineering Economics — Time Value of Money, NPV & IRR', ch:'Engineering Economy', l:'EN', u:ytSearch('engineering economics NPV IRR time value of money explained') },
+         { t:'כלכלה הנדסית — ערך נוכחי נקי NPV וריבית (בעברית)', ch:'כלכלה הנדסית', l:'HE', u:ytSearch('כלכלה הנדסית ערך נוכחי נקי NPV שיעור תשואה פנימי') }],
+    13: [{ t:'Operations Research & Industrial Engineering Comprehensive Review', ch:'Operations Research', l:'EN', u:ytSearch('operations research review linear programming dynamic programming CPM EOQ queueing') },
+         { t:'חזרה למבחן מבוא לתעשייה וניהול — פתרון תרגילי אינטגרציה', ch:'תעו"נ', l:'HE', u:ytSearch('חקר ביצועים פתרון מבחן תכנון לינארי תכנות דינמי CPM') }]
+  },
+  eng: {
+    1:  [{ t:'Skimming and Scanning — Fast Academic Reading Strategies', ch:'Academic English', l:'EN', u:ytSearch('skimming and scanning academic reading strategies main idea university') },
+         { t:'How to Find the Main Idea of an Academic Passage', ch:'EAP Reading', l:'EN', u:ytSearch('how to find main idea academic text reading comprehension exam') }],
+    2:  [{ t:'Paragraph Structure, Topic Sentences & Logical Connectors', ch:'Academic Writing', l:'EN', u:ytSearch('academic paragraph structure topic sentence linking words contrast addition') },
+         { t:'Transition Words (However, Moreover, Nevertheless, Consequently)', ch:'English Grammar', l:'EN', u:ytSearch('academic transition words however moreover nevertheless consequently') }],
+    3:  [{ t:'How to Write a Formal Academic Email to a Professor', ch:'Academic English', l:'EN', u:ytSearch('how to write formal email to professor university academic guidelines') },
+         { t:'Formal vs Informal Email Tone & Common Mistakes', ch:'Oxford Online English', l:'EN', u:ytSearch('Oxford Online English formal email writing mistakes') }],
+    4:  [{ t:'Guessing Academic Vocabulary from Context Clues', ch:'Academic English', l:'EN', u:ytSearch('academic vocabulary context clues reading comprehension strategies') },
+         { t:'Top Academic Word List (AWL) Verbs & Nouns for STEM', ch:'EAP Vocabulary', l:'EN', u:ytSearch('academic word list vocabulary university engineering science') }],
+    5:  [{ t:'Identifying Author\'s Tone, Stance, Purpose & Attitude', ch:'Academic Reading', l:'EN', u:ytSearch('author tone attitude purpose stance academic reading comprehension') },
+         { t:'Reporting Verbs: Claims vs Demonstrates vs Refutes', ch:'EAP Writing', l:'EN', u:ytSearch('academic reporting verbs claims demonstrates suggests argues') }],
+    6:  [{ t:'How to Paraphrase & Summarize Without Plagiarism', ch:'Academic Writing', l:'EN', u:ytSearch('how to paraphrase academic text avoid patchwriting plagiarism') },
+         { t:'Summarizing Scientific & Engineering Articles Concisely', ch:'EAP Skills', l:'EN', u:ytSearch('how to summarize an academic research article step by step') }],
+    7:  [{ t:'Unseen Reading Comprehension Exam Tips & Time Management', ch:'Academic English', l:'EN', u:ytSearch('university unseen reading comprehension exam strategies MCQ open questions') },
+         { t:'Pronoun Reference Questions (this, it, they, which) in Exams', ch:'EAP Reading', l:'EN', u:ytSearch('pronoun reference questions reading comprehension academic English') }],
+    8:  [{ t:'Comparing Two Arguments & Evaluating Research Evidence', ch:'Critical Reading', l:'EN', u:ytSearch('comparing two arguments critical reading academic English') },
+         { t:'Understanding Research Methodology & Limitations Sections', ch:'Academic Research', l:'EN', u:ytSearch('how to read scientific research paper methodology limitations') }],
+    9:  [{ t:'Delivering a Clear Academic Oral Presentation in English', ch:'Academic Speaking', l:'EN', u:ytSearch('academic oral presentation skills signposting language university') },
+         { t:'Signposting Phrases & Answering Q&A Confidently', ch:'Oxford Online English', l:'EN', u:ytSearch('presentation signposting phrases English academic speaking') }],
+    10: [{ t:'Complex Academic Grammar: Passive Voice, Clauses & Modals', ch:'Academic Grammar', l:'EN', u:ytSearch('academic English grammar passive voice relative clauses hedging modals') },
+         { t:'Hedging Language in Scientific Writing (may, tends to, suggests)', ch:'EAP Grammar', l:'EN', u:ytSearch('hedging language academic writing science engineering') }],
+    11: [{ t:'Eliminating Distractors in Academic Multiple-Choice Questions', ch:'Reading Exams', l:'EN', u:ytSearch('multiple choice reading comprehension strategies eliminate distractors') },
+         { t:'Answering Open-Ended Comprehension Questions in Your Own Words', ch:'EAP Exams', l:'EN', u:ytSearch('open ended reading comprehension questions answer in own words') }],
+    12: [{ t:'Timed Academic Reading Exam Strategy (With Dictionary)', ch:'Exam Prep', l:'EN', u:ytSearch('timed reading comprehension test strategy dictionary university English') },
+         { t:'Inference & Implied Meaning Questions Explained', ch:'Academic Reading', l:'EN', u:ytSearch('inference questions reading comprehension academic English') }],
+    13: [{ t:'Complete Academic English Reading & Writing Final Review', ch:'EAP Review', l:'EN', u:ytSearch('academic English reading comprehension final exam full review') },
+         { t:'Common Mistakes to Avoid in University English Exams', ch:'Academic English', l:'EN', u:ytSearch('common mistakes university English reading exam') }]
+  }
+};
+
+let ytWatched = JSON.parse(storeGet('tech_yt_watched', '{}'));
+let openLecVideoDrawers = {};
+
+function getLectureVideos(courseCode, lecNum) {
+  const map = LECTURE_VIDEOS[courseCode];
+  if (!map) return [];
+  const n = Math.max(1, Number(lecNum) || 1);
+  if (map[n]) return map[n];
+  const keys = Object.keys(map).map(Number).sort((a, b) => a - b);
+  const clamped = keys.reduce((best, k) => (Math.abs(k - n) < Math.abs(best - n) ? k : best), keys[0]);
+  return map[clamped] || [];
+}
+
+function ytVidKey(courseCode, lecNum, idx) {
+  return `${courseCode}_L${lecNum}_V${idx}`;
+}
+
+function toggleYtWatched(vidKey) {
+  ytWatched[vidKey] = !ytWatched[vidKey];
+  storeSet('tech_yt_watched', JSON.stringify(ytWatched));
+  if (typeof renderReadiness === 'function') renderReadiness();
+  if (cfActiveModalCourseId && typeof openCfCourseModal === 'function') openCfCourseModal(cfActiveModalCourseId);
+  if (typeof quizData !== 'undefined' && quizData[qIdx] && typeof renderCheatSheet === 'function') {
+    renderCheatSheet(quizData[qIdx].c || 'alg');
+  }
+}
+
+function toggleLecVideosDrawer(courseCode, lecNum, ev) {
+  if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+  const k = `${courseCode}_${lecNum}`;
+  openLecVideoDrawers[k] = !openLecVideoDrawers[k];
+  if (typeof renderReadiness === 'function') renderReadiness();
+}
+
+function buildLectureVideosHtml(courseCode, lecNum, opts) {
+  const o = opts || {};
+  const vids = getLectureVideos(courseCode, lecNum);
+  if (!vids.length) return '';
+  const playlist = COURSE_PLAYLISTS[courseCode];
+  const itemsHtml = vids.map((v, idx) => {
+    const k = ytVidKey(courseCode, lecNum, idx);
+    const done = !!ytWatched[k];
+    return `
+      <div class="yt-item ${done ? 'watched' : ''}">
+        <a class="yt-link" href="${esc(v.u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+          <span class="yt-play-ico">▶</span>
+          <div style="min-width:0;">
+            <div class="yt-title">${esc(v.t)}</div>
+            <div class="yt-meta">${esc(v.ch)} · ${v.l === 'HE' ? '🇮🇱 עברית' : '🌐 English'}</div>
+          </div>
+        </a>
+        <button class="yt-watch-btn ${done ? 'done' : ''}" onclick="event.stopPropagation(); toggleYtWatched('${esc(k)}')" title="סמן שצפית בסרטון">${done ? '✅ צפיתי' : 'סמן צפייה'}</button>
+      </div>`;
+  }).join('');
+
+  if (o.drawerOnly) {
+    return `<div class="yt-list">${itemsHtml}</div>`;
+  }
+  return `
+    <div class="yt-box">
+      <div class="yt-box-hdr">
+        <span>🎬 ${esc(o.heading || `סרטוני יוטיוב מומלצים להרצאה ${lecNum}`)}</span>
+        ${playlist && !o.hidePlaylist ? `<a class="btn btn-sm" style="padding:2px 8px; font-size:11px;" href="${esc(playlist.url)}" target="_blank" rel="noopener">פלייליסט מלא ↗</a>` : ''}
+      </div>
+      <div class="yt-list">${itemsHtml}</div>
+    </div>`;
+}
+
 function renderCheatSheet(course) {
   const box = document.getElementById('quizCheatBox');
   if (course === 'calc') {
@@ -3388,6 +3795,10 @@ function renderCheatSheet(course) {
         </ul>
       </div>`;
   }
+  const curQ = (typeof quizData !== 'undefined' && quizData[qIdx]) ? quizData[qIdx] : null;
+  const qLec = (curQ && Number(curQ.lec)) ? Number(curQ.lec) : getEffectiveCourseLecSafe(course);
+  const ytHtml = buildLectureVideosHtml(course, qLec < 99 ? qLec : 1, { heading: `סרטוני יוטיוב להרצאה ${qLec < 99 ? qLec : 1} (נושא השאלה)` });
+  if (ytHtml) box.innerHTML += `<div style="margin-top:12px;">${ytHtml}</div>`;
 }
 
 const HEB_OPT = ["א'", "ב'", "ג'", "ד'"];
@@ -5468,7 +5879,8 @@ function openCfCourseModal(techId) {
           <div class="callout callout-ok" style="margin-bottom:12px;">
             <strong>🤖 מצב הרצאה נוכחי: הרצאה ${effLec} מתוך ${sylObj.lectures.length}</strong> (${isCourseLectureManual(code) ? 'עודכן ידנית' : 'מחושב אוטומטית מהתאריך ומערכת השעות'})<br>
             נושא ההרצאה הנוכחית: ${formatMath(sylObj.lectures[Math.max(0, effLec - 1)] || '')}
-          </div>` : ''}
+          </div>
+          <div style="margin-bottom:12px;">${buildLectureVideosHtml(code, effLec, { heading: `סרטוני יוטיוב מומלצים להרצאה ${effLec}` })}</div>` : ''}
 
         <div style="margin-bottom:12px;">
           <strong style="font-size:13px;">📅 שעות קבוצה ${groupNum || ''} במערכת שלך:</strong>
@@ -5956,8 +6368,10 @@ function renderReadiness() {
           <strong>${m.level}:</strong> ${m.recommendation}
         </div>
 
+        ${buildLectureVideosHtml(course.code, Math.max(1, m.curLec), { heading: `מומלץ לצפייה עכשיו (הרצאה ${Math.max(1, m.curLec)})` })}
+
         <div class="row-between">
-          <button class="btn btn-sm" onclick="toggleSyllabusList('${course.code}')">${isOpen ? `🔼 הסתר מפת ${course.lectures.length} הרצאות` : `🗺️ מפת ${course.lectures.length} הרצאות (לחץ לסימון)`}</button>
+          <button class="btn btn-sm" onclick="toggleSyllabusList('${course.code}')">${isOpen ? `🔼 הסתר מפת ${course.lectures.length} הרצאות + סרטונים` : `🗺️ מפת ${course.lectures.length} הרצאות + סרטוני יוטיוב`}</button>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-sm" onclick="openExamPrepFor('${course.code}')">🎓 הכנה למבחן</button>
             <button class="btn btn-primary btn-sm" onclick="jumpToPractice('${course.code}')">🎯 תרגל עכשיו</button>
@@ -5970,17 +6384,22 @@ function renderReadiness() {
             const done = n <= m.curLec;
             const isMid = course.midtermLecture === n;
             const isNow = n === m.expectedLec;
+            const vids = getLectureVideos(course.code, n);
+            const drawerOpen = !!openLecVideoDrawers[`${course.code}_${n}`];
+            const watchedCnt = vids.filter((_, vi) => ytWatched[ytVidKey(course.code, n, vi)]).length;
             return `
               <div class="lec-row ${done ? 'done' : ''} ${isMid ? 'midterm' : isNow ? 'now-week' : ''}" onclick="setCourseLecture('${course.code}', ${n === m.curLec ? n - 1 : n})">
                 <div style="display:flex; align-items:center; gap:8px;">
                   <span class="lec-num">${done ? '✅' : '⬜'} הרצאה ${n}</span>
                   <span>${formatMath(title)}</span>
                 </div>
-                <div style="display:flex; gap:5px; flex-shrink:0;">
+                <div style="display:flex; gap:5px; flex-shrink:0; align-items:center;">
+                  ${vids.length ? `<button class="yt-mini-btn" onclick="toggleLecVideosDrawer('${course.code}', ${n}, event)" title="סרטוני יוטיוב להרצאה ${n}">${drawerOpen ? '🔼' : '▶'} יוטיוב${watchedCnt ? ` (${watchedCnt}/${vids.length} ✓)` : ''}</button>` : ''}
                   ${isNow ? '<span class="badge badge-alg">קצב צפוי היום</span>' : ''}
                   ${isMid ? '<span class="badge badge-kind">⭐ בוחן אמצע</span>' : ''}
                 </div>
-              </div>`;
+              </div>
+              ${drawerOpen ? `<div class="yt-drawer">${buildLectureVideosHtml(course.code, n, { drawerOnly: true })}</div>` : ''}`;
           }).join('')}
         </div>
       </article>`;
