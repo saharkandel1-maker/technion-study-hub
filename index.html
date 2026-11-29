@@ -1085,6 +1085,139 @@
     border: 1px solid var(--border);
     font-size: 13px;
   }
+
+  /* GoodNotes-style iPad / Apple Pencil Scratchpad */
+  .pad-shell {
+    margin-top: 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .pad-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .pad-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .pad-swatch.active {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 2px var(--primary);
+    border-color: #fff;
+  }
+  .pad-sep { width: 1px; height: 20px; background: var(--border-strong); margin: 0 2px; }
+  .pad-stage {
+    position: relative;
+    width: 100%;
+    background-color: #0d1424;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body.light .pad-stage { background-color: #ffffff; }
+  .pad-stage.paper-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.13) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  body.light .pad-stage.paper-grid {
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  }
+  .pad-stage.paper-ruled {
+    background-image: linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+    background-size: 100% 30px;
+  }
+  body.light .pad-stage.paper-ruled {
+    background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.11) 1px, transparent 1px);
+  }
+  .pad-stage.paper-blank { background-image: none; }
+  .pad-canvas {
+    display: block;
+    width: 100%;
+    cursor: crosshair;
+    touch-action: none;
+    -webkit-touch-callout: none;
+  }
+  .pad-canvas.pen-only { touch-action: pan-y; }
+  .pad-hint {
+    position: absolute;
+    bottom: 6px;
+    left: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    pointer-events: none;
+    opacity: 0.72;
+  }
+
+  /* Full Technion Exam — Open-Ended Problems & Auto-Rubric */
+  .exam-part-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    margin: 16px 0 10px 0;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    border-right: 4px solid var(--primary);
+    font-weight: 700;
+  }
+  .open-ans-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .open-ans-row input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+  .rubric-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+  }
+  .rubric-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 13.5px;
+    margin-top: 6px;
+    transition: border-color 0.14s;
+  }
+  .rubric-item:hover { border-color: var(--primary); }
+  .rubric-item.checked {
+    border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+    background: var(--ok-soft);
+  }
 </style>
 </head>
 <body>
@@ -1148,8 +1281,8 @@
   <section id="tab-exam" class="tab">
     <div class="section-header">
       <div>
-        <h2>🎓 מרכז הכנה לבחינות — אמצע וסוף (כל 5 הקורסים)</h2>
-        <p>מותאם אוטומטית למספר ההרצאה שסימנת — כולל סימולטור מיני־בחינה על זמן, צ'קליסט טכניקות ותוכנית הכנה</p>
+        <h2>🎓 סימולציות מבחן טכניוני מלא ובדיקה אוטומטית (כל 5 הקורסים)</h2>
+        <p>במבנה המבחן האמיתי (סגורות + שאלות פתוחות עם דף GoodNotes מובנה לאייפד), בדיקה אוטומטית, מחוון ניקוד והיסטוריית ציונים</p>
       </div>
       <button class="chip active" id="examOnlyTaughtBtn" onclick="toggleExamOnlyTaught()">🔒 רק חומר שנלמד עד ההרצאה שלי</button>
     </div>
@@ -1244,8 +1377,11 @@
 
         <div id="qOptionsBox"></div>
         <div class="quiz-action-bar">
+          <button class="btn btn-sm" id="quizPadToggleBtn" onclick="toggleQuizPad()">✍️ דף חישובים (אייפד)</button>
+          <button class="btn btn-sm btn-ok" onclick="revealQuizSolution()">✅ בדוק / הצג פתרון</button>
           <button class="btn btn-primary" onclick="nextQuiz()" style="margin-right:auto;">הבא ←</button>
         </div>
+        <div id="qScratchpadWrap"></div>
         <div id="qFeedback"></div>
       </div>
 
@@ -1480,6 +1616,7 @@ function applyTheme(mode) {
   const light = mode === 'light';
   document.body.classList.toggle('light', light);
   document.getElementById('themeBtn').textContent = light ? '🌙' : '☀️';
+  if (typeof redrawAllVisiblePads === 'function') redrawAllVisiblePads();
 }
 function toggleTheme() {
   const next = document.body.classList.contains('light') ? 'dark' : 'light';
@@ -3054,6 +3191,285 @@ function selectQuizSet() {
   qIdx = 0; qScore = 0; qTotal = 0;
   renderQuiz();
 }
+// === GOODNOTES-STYLE iPAD / APPLE PENCIL SCRATCHPAD ENGINE ===
+const padStrokes = {}; // padKey -> [{ color, width, eraser, pts: [{x, y, p}] }]
+const padHeights = {}; // padKey -> height px
+const padOpenMap = {}; // padKey -> boolean (for collapsible pads on closed exam questions)
+let padPenColor = 'ink'; // 'ink' (adaptive) | '#3b82f6' | '#10b981' | '#ef4444'
+let padPenWidth = 2.6;
+let padEraser = false;
+let padPenOnly = storeGet('tech_pad_pen_only', '0') === '1';
+let padPaper = storeGet('tech_pad_paper', 'grid'); // 'grid' | 'ruled' | 'blank'
+let quizPadOpen = storeGet('tech_quiz_pad_open', '0') === '1';
+
+function resolveInkColor(c) {
+  if (c === 'ink') return document.body.classList.contains('light') ? '#0f172a' : '#f1f5f9';
+  return c;
+}
+function padAttrKey(padKey) {
+  return encodeURIComponent(String(padKey || 'default'));
+}
+function buildPadHtml(padKey, opts) {
+  const o = opts || {};
+  const defH = o.defaultHeight || 260;
+  const h = padHeights[padKey] || defH;
+  const encKey = esc(padKey);
+  const paperLbl = padPaper === 'grid' ? '📐 משבצות' : padPaper === 'ruled' ? '📝 שורות' : '⬜ חלק';
+  const inkBg = document.body.classList.contains('light') ? '#0f172a' : '#f1f5f9';
+  const checkBtn = o.checkFn
+    ? `<button class="btn btn-sm btn-ok" style="margin-right:auto;" onclick="${o.checkFn}">${o.checkLabel || '✅ בדוק תרגיל'}</button>`
+    : '';
+  return `
+    <div class="pad-shell" data-pad-shell="${esc(padAttrKey(padKey))}">
+      <div class="pad-toolbar">
+        <span style="font-size:12px; font-weight:700; color:var(--text-soft);">✍️ דף חישובים</span>
+        <span class="pad-sep"></span>
+        <button type="button" class="pad-swatch ${!padEraser && padPenColor === 'ink' ? 'active' : ''}" style="background:${inkBg};" title="דיו ראשי" onclick="setPadColor('ink')"></button>
+        <button type="button" class="pad-swatch ${!padEraser && padPenColor === '#3b82f6' ? 'active' : ''}" style="background:#3b82f6;" title="כחול" onclick="setPadColor('#3b82f6')"></button>
+        <button type="button" class="pad-swatch ${!padEraser && padPenColor === '#10b981' ? 'active' : ''}" style="background:#10b981;" title="ירוק" onclick="setPadColor('#10b981')"></button>
+        <button type="button" class="pad-swatch ${!padEraser && padPenColor === '#ef4444' ? 'active' : ''}" style="background:#ef4444;" title="אדום" onclick="setPadColor('#ef4444')"></button>
+        <span class="pad-sep"></span>
+        <button type="button" class="btn btn-sm ${!padEraser && padPenWidth <= 2 ? 'btn-primary' : ''}" onclick="setPadWidth(1.8)" title="עט דק">דק</button>
+        <button type="button" class="btn btn-sm ${!padEraser && padPenWidth > 2 && padPenWidth < 4 ? 'btn-primary' : ''}" onclick="setPadWidth(2.6)" title="עט בינוני">בינוני</button>
+        <button type="button" class="btn btn-sm ${!padEraser && padPenWidth >= 4 ? 'btn-primary' : ''}" onclick="setPadWidth(4.8)" title="עט עבה">עבה</button>
+        <button type="button" class="btn btn-sm ${padEraser ? 'btn-warn' : ''}" onclick="togglePadEraser()" title="מחק">🧹 מחק</button>
+        <span class="pad-sep"></span>
+        <button type="button" class="btn btn-sm ${padPenOnly ? 'btn-primary' : ''}" onclick="togglePadPenOnly()" title="דחיית כף יד לאייפד (כתיבה ב-Apple Pencil בלבד, גלילה באצבע)">${padPenOnly ? '✏️ Apple Pencil בלבד ✓' : '✏️ מצב עט / מגע'}</button>
+        <button type="button" class="btn btn-sm" onclick="cyclePadPaper()" title="החלף רקע דף">${paperLbl}</button>
+        <button type="button" class="btn btn-sm" onclick="undoPad('${encKey}')" title="בטל קו אחרון">↩️</button>
+        <button type="button" class="btn btn-sm" onclick="clearPad('${encKey}')" title="נקה דף">🗑️</button>
+        <button type="button" class="btn btn-sm" onclick="expandPad('${encKey}', ${defH})" title="הגדל גובה דף">↕️ +מקום</button>
+        ${checkBtn}
+      </div>
+      <div class="pad-stage paper-${padPaper}">
+        <canvas class="pad-canvas ${padPenOnly ? 'pen-only' : ''}" data-pad-key="${encKey}" style="height:${h}px;"></canvas>
+        <span class="pad-hint">${padPenOnly ? '✋ דחיית כף יד פעילה — כתיבה ב־Apple Pencil בלבד • גלילה באצבע' : '✍️ כתוב בחופשיות עם Apple Pencil / אצבע / עכבר'}</span>
+      </div>
+    </div>`;
+}
+function drawSingleStroke(ctx, st) {
+  const pts = st.pts;
+  if (!pts || !pts.length) return;
+  ctx.save();
+  if (st.eraser) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.strokeStyle = 'rgba(0,0,0,1)';
+  } else {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = resolveInkColor(st.color);
+  }
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (pts.length === 1) {
+    ctx.fillStyle = st.eraser ? 'rgba(0,0,0,1)' : resolveInkColor(st.color);
+    ctx.beginPath();
+    ctx.arc(pts[0].x, pts[0].y, st.width * 0.55, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    return;
+  }
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length - 1; i++) {
+    const mx = (pts[i].x + pts[i + 1].x) * 0.5;
+    const my = (pts[i].y + pts[i + 1].y) * 0.5;
+    ctx.lineWidth = st.width * (st.eraser ? 1 : (0.72 + 0.56 * (pts[i].p || 0.5)));
+    ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+  }
+  const last = pts[pts.length - 1];
+  ctx.lineWidth = st.width * (st.eraser ? 1 : (0.72 + 0.56 * (last.p || 0.5)));
+  ctx.lineTo(last.x, last.y);
+  ctx.stroke();
+  ctx.restore();
+}
+function redrawPadCanvas(canvas) {
+  if (!canvas || typeof canvas.getContext !== 'function') return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const key = canvas.getAttribute('data-pad-key');
+  const dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+  const cssW = (canvas.getBoundingClientRect ? canvas.getBoundingClientRect().width : 0) || canvas.clientWidth || 640;
+  const cssH = parseInt(canvas.style.height, 10) || 260;
+  const targetW = Math.max(100, Math.round(cssW * dpr));
+  const targetH = Math.max(100, Math.round(cssH * dpr));
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  const strokes = padStrokes[key] || [];
+  for (let i = 0; i < strokes.length; i++) drawSingleStroke(ctx, strokes[i]);
+}
+function bindPadCanvas(canvas) {
+  if (!canvas || canvas._padBound || typeof canvas.addEventListener !== 'function') return;
+  canvas._padBound = true;
+  const key = canvas.getAttribute('data-pad-key');
+  let active = false;
+  let activePointerId = null;
+  let curStroke = null;
+
+  const getPt = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const p = (e.pointerType === 'pen' && typeof e.pressure === 'number' && e.pressure > 0) ? e.pressure : 0.5;
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top, p };
+  };
+  canvas.addEventListener('pointerdown', (e) => {
+    if (padPenOnly && e.pointerType === 'touch') return; // Palm rejection + allow iPad finger scroll!
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    e.preventDefault();
+    active = true;
+    activePointerId = e.pointerId;
+    if (typeof canvas.setPointerCapture === 'function') {
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    if (!padStrokes[key]) padStrokes[key] = [];
+    curStroke = {
+      color: padPenColor,
+      width: padEraser ? 18 : padPenWidth,
+      eraser: padEraser,
+      pts: [getPt(e)]
+    };
+    padStrokes[key].push(curStroke);
+    redrawPadCanvas(canvas);
+  }, { passive: false });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!active || e.pointerId !== activePointerId || !curStroke) return;
+    e.preventDefault();
+    const evs = (typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : null) || [e];
+    for (let i = 0; i < evs.length; i++) curStroke.pts.push(getPt(evs[i]));
+    redrawPadCanvas(canvas);
+  }, { passive: false });
+
+  const finish = (e) => {
+    if (!active || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+    active = false;
+    activePointerId = null;
+    curStroke = null;
+  };
+  canvas.addEventListener('pointerup', finish);
+  canvas.addEventListener('pointercancel', finish);
+}
+function mountAllPads() {
+  if (typeof document.querySelectorAll !== 'function') return;
+  const list = document.querySelectorAll('canvas.pad-canvas');
+  if (!list || !list.length) return;
+  for (let i = 0; i < list.length; i++) {
+    bindPadCanvas(list[i]);
+    redrawPadCanvas(list[i]);
+  }
+}
+function redrawAllVisiblePads() {
+  mountAllPads();
+}
+function refreshPadUIs() {
+  if (quizPadOpen) renderQuizPad();
+  if (typeof renderExamPrep === 'function' && simState) renderExamPrep();
+  else mountAllPads();
+}
+function setPadColor(c) { padPenColor = c; padEraser = false; refreshPadUIs(); }
+function setPadWidth(w) { padPenWidth = w; padEraser = false; refreshPadUIs(); }
+function togglePadEraser() { padEraser = !padEraser; refreshPadUIs(); }
+function togglePadPenOnly() {
+  padPenOnly = !padPenOnly;
+  storeSet('tech_pad_pen_only', padPenOnly ? '1' : '0');
+  showToast(padPenOnly ? '✋ דחיית כף יד פעילה — כתיבה ב־Apple Pencil בלבד' : '✍️ מצב כתיבה חופשי (עט + מגע + עכבר)');
+  refreshPadUIs();
+}
+function cyclePadPaper() {
+  padPaper = padPaper === 'grid' ? 'ruled' : padPaper === 'ruled' ? 'blank' : 'grid';
+  storeSet('tech_pad_paper', padPaper);
+  refreshPadUIs();
+}
+function undoPad(padKey) {
+  if (padStrokes[padKey] && padStrokes[padKey].length) {
+    padStrokes[padKey].pop();
+    mountAllPads();
+  }
+}
+function clearPad(padKey) {
+  padStrokes[padKey] = [];
+  mountAllPads();
+}
+function expandPad(padKey, baseH) {
+  padHeights[padKey] = (padHeights[padKey] || baseH || 260) + 160;
+  refreshPadUIs();
+}
+function toggleSimClosedPad(idx) {
+  const k = 'sim_closed_' + idx;
+  padOpenMap[k] = !padOpenMap[k];
+  renderExamPrep();
+}
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  let _padResizeT = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(_padResizeT);
+    _padResizeT = setTimeout(mountAllPads, 120);
+  });
+}
+
+function toggleQuizPad() {
+  quizPadOpen = !quizPadOpen;
+  storeSet('tech_quiz_pad_open', quizPadOpen ? '1' : '0');
+  renderQuizPad();
+}
+function renderQuizPad() {
+  const wrap = document.getElementById('qScratchpadWrap');
+  const btn = document.getElementById('quizPadToggleBtn');
+  if (btn) {
+    btn.classList.toggle('btn-primary', quizPadOpen);
+    btn.textContent = quizPadOpen ? '✍️ הסתר דף חישובים' : '✍️ דף חישובים (אייפד)';
+  }
+  if (!wrap) return;
+  if (!quizPadOpen || !quizData.length) { wrap.innerHTML = ''; return; }
+  const cur = quizData[qIdx];
+  const padKey = 'quiz_' + (cur.c || 'q') + '_' + (cur.q || '').slice(0, 28);
+  wrap.innerHTML = buildPadHtml(padKey, { defaultHeight: 240, checkFn: 'revealQuizSolution()', checkLabel: '✅ בדוק תשובה' });
+  mountAllPads();
+}
+function revealQuizSolution() {
+  if (!quizData.length) return;
+  if (qAnswered) {
+    const box = document.getElementById('deepExpBox');
+    if (box && !box.classList.contains('open')) toggleDeepExp();
+    return;
+  }
+  const cur = quizData[qIdx];
+  const mcq = isMcq(cur);
+  qAnswered = true;
+  if (mcq) {
+    cur.options.forEach((_, idx) => {
+      const btn = document.getElementById('qOpt_' + idx);
+      if (!btn) return;
+      btn.classList.add('locked');
+      if (idx === cur.ans) btn.classList.add('correct');
+    });
+  }
+  const thm = cur.thmId ? theoremBank.find(t => t.id === cur.thmId) : null;
+  const sameThmCount = cur.thmId ? baseQuizData.filter(x => x.thmId === cur.thmId && x.q !== cur.q).length : 0;
+  const deepLines = (cur.deep || cur.exp).split('\n').filter(Boolean).map(line => `<p>${formatMath(line)}</p>`).join('');
+  const thmHtml = thm ? `
+    <div class="deep-thm">
+      <div style="font-weight:700; color:var(--text); margin-bottom:4px;">📌 המשפט הרלוונטי: ${formatMath(thm.title)}</div>
+      <div>${formatMath(thm.body)}</div>
+      <div style="margin-top:6px; color:var(--warn-text);"><strong>⚠️ דגש בוחן:</strong> ${formatMath(thm.trap)}</div>
+    </div>` : '';
+  document.getElementById('qFeedback').innerHTML = `
+    <div class="callout callout-ok">
+      <strong>✅ פתרון ובדיקה — תשובה נכונה: ${formatMath(formatAnswerText(cur, cur.ans))}</strong><br>${formatMath(cur.exp)}
+      <div class="deep-actions">
+        <button class="btn btn-sm" id="deepToggleBtn" onclick="toggleDeepExp()">🔼 הסתר הסבר מעמיק</button>
+        ${sameThmCount > 0 ? `<button class="btn btn-sm" onclick="drillSameTheorem('${esc(cur.thmId)}')">🔁 עוד ניסוח לאותו משפט (${sameThmCount})</button>` : ''}
+        <button class="btn btn-sm btn-warn" onclick="saveQuizToMistakes()">📝 שמור ביומן טעויות</button>
+      </div>
+      <div class="deep-box open" id="deepExpBox">
+        <div class="deep-lines">${deepLines}</div>
+        ${thmHtml}
+      </div>
+    </div>`;
+}
+
 function renderQuiz() {
   if (!quizData.length) return;
   const cur = quizData[qIdx];
@@ -3088,6 +3504,7 @@ function renderQuiz() {
   document.getElementById('qTotal').textContent = qTotal;
   renderCheatSheet(course);
   qAnswered = false;
+  renderQuizPad();
 }
 function answerQuiz(choice) {
   if (qAnswered || !quizData.length) return;
@@ -3865,9 +4282,41 @@ let examCourse = 'calc';
 let examMode = 'midterm';
 let examOnlyTaught = true;
 let examChecks = JSON.parse(storeGet('tech_exam_check', '{}'));
-let simState = null; // { questions, answers, flags, secsLeft, totalSecs, elapsedSecs, untimed, timerId, submitted, course, mode, qType }
+let simState = null; // { kind: 'full'|'quiz', questions, answers, flags, closedChecked, openQuestions, openUserAns, openRubricChecks, openChecked, openAutoStatus, secsLeft, totalSecs, elapsedSecs, untimed, timerId, submitted, course, mode, qType }
 let simReviewFilter = 'all'; // 'all' | 'wrong' | 'ok' | 'flagged'
 let simHistory = JSON.parse(storeGet('tech_sim_history', '[]'));
+let baseOpenExamBank = [
+  {"id":"oc1","c":"calc","mode":"midterm","lec":4,"pts":20,"thmId":"c1","tag":"הוכחת ε-δ מלאה","q":"הוכח לפי הגדרת הגבול (ε-δ) כי: lim_{x→3} x² = 9.\nציין במפורש את הגבלת δ הראשונית ואת בחירת δ(ε) הסופית.","answerHint":"למשל: min(1, ε/7)","accepted":["min(1,ε/7)","min(1,e/7)","min(1,eps/7)","ε/7","e/7"],"rubric":[{"text":"כתיבת פירוק |x² - 9| = |x - 3|·|x + 3|","pts":4},{"text":"הגבלת δ ≤ 1 והסקת 2 < x < 4 ⇒ |x + 3| < 7","pts":6},{"text":"בחירת δ = min(1, ε/7) > 0","pts":5},{"text":"סגירת ההוכחה: |x² - 9| < (ε/7)·7 = ε לכל 0 < |x - 3| < δ","pts":5}],"solution":"יהי ε > 0.\n1. נפרק: |x² - 9| = |x - 3| · |x + 3|.\n2. נגביל תחילה δ ≤ 1: אז מ-0 < |x - 3| < 1 נובע 2 < x < 4, ולכן 5 < x + 3 < 7 ⇒ |x + 3| < 7.\n3. נבחר δ = min(1, ε/7) > 0.\n4. אז לכל x המקיים 0 < |x - 3| < δ מתקיים גם |x - 3| < 1 (ולכן |x + 3| < 7) וגם |x - 3| < ε/7.\n5. מכאן |x² - 9| = |x - 3|·|x + 3| < (ε/7)·7 = ε. מ.ש.ל."},
+  {"id":"oc2","c":"calc","mode":"midterm","lec":4,"pts":20,"thmId":"c1","tag":"הוכחת ε-δ עם מכנה","q":"הוכח לפי הגדרת הגבול (ε-δ) כי: lim_{x→2} (1 / x) = 1/2.\nהסבר מדוע נדרשת הגבלה ראשונית על δ כדי לחסום את המכנה מלמטה.","answerHint":"למשל: min(1, 2ε)","accepted":["min(1,2ε)","min(1,2e)","min(1,2eps)","2ε","2e"],"rubric":[{"text":"מכנה משותף: |1/x - 1/2| = |x - 2| / (2|x|)","pts":4},{"text":"הגבלת δ ≤ 1 ⇒ 1 < x < 3 ⇒ 2|x| > 2 (חסימת המכנה מלמטה!)","pts":6},{"text":"בחירת δ = min(1, 2ε) > 0","pts":5},{"text":"סגירה: |1/x - 1/2| < |x - 2| / 2 < (2ε)/2 = ε","pts":5}],"solution":"יהי ε > 0.\n1. נכתוב |1/x - 1/2| = |2 - x| / (2|x|) = |x - 2| / (2|x|).\n2. כדי לחסום שבר מלמעלה, חובה לחסום את המכנה מלמטה בקבוע חיובי. נגביל δ ≤ 1: אז |x - 2| < 1 ⇒ 1 < x < 3 ⇒ |x| > 1 ⇒ 2|x| > 2.\n3. לכן 1/(2|x|) < 1/2, ומכאן |1/x - 1/2| < |x - 2| / 2.\n4. נבחר δ = min(1, 2ε) > 0. לכל 0 < |x - 2| < δ מתקיים |1/x - 1/2| < |x - 2|/2 < 2ε/2 = ε. מ.ש.ל."},
+  {"id":"oc3","c":"calc","mode":"midterm","lec":8,"pts":20,"thmId":"c13","tag":"חישוב גבול — צמוד ב-−∞","q":"חשב את הגבול הבא בדרך מלאה (ללא לופיטל): lim_{x→-∞} (√(x² + 6x + 2) + x).\nשים לב במיוחד לסימן של √(x²) כאשר x → -∞!","answerHint":"מספר סופי (למשל -3)","accepted":["-3","−3"],"rubric":[{"text":"זיהוי צורת אי-ודאות ∞ - ∞ וכפל בצמוד (√(x²+6x+2) - x)","pts":5},{"text":"פישוט מונה ל-(6x + 2)","pts":4},{"text":"הוצאת x < 0 מהשורש תוך שימוש ב-√(x²) = |x| = -x!","pts":7},{"text":"חישוב סופי: 6 / (-1 - 1) = -3","pts":4}],"solution":"1. כאשר x → -∞ מתקיים √(x²+6x+2) → +∞ ו-x → -∞, כלומר צורת ∞ - ∞.\n2. נכפול בצמוד:\n   (x² + 6x + 2 - x²) / (√(x² + 6x + 2) - x) = (6x + 2) / (√(x² + 6x + 2) - x).\n3. עבור x < 0 מתקיים √(x²) = |x| = -x! לכן:\n   √(x² + 6x + 2) = -x · √(1 + 6/x + 2/x²).\n4. המכנה הוא -x · (√(1 + 6/x + 2/x²) + 1). נחלק מונה ומכנה ב-x ≠ 0:\n   (6 + 2/x) / (-(√(1 + 6/x + 2/x²) + 1)) → 6 / (-(1 + 1)) = -3."},
+  {"id":"oc4","c":"calc","mode":"midterm","lec":8,"pts":20,"thmId":"c13","tag":"חישוב גבול — צורת 1^∞ (אוילר)","q":"חשב את הגבול בדרך מלאה (ללא לופיטל): lim_{x→+∞} ((2x + 5) / (2x - 1))^(3x).\nהצדק את המעבר בעזרת גבול אוילר ומשפט ההרכבה.","answerHint":"למשל: e^9","accepted":["e^9","e⁹"],"rubric":[{"text":"זיהוי צורת 1^∞ ופירוק הבסיס ל-1 + 6/(2x - 1)","pts":5},{"text":"כתיבה בצורת אוילר [(1 + 6/(2x-1))^((2x-1)/6)]^(18x/(2x-1))","pts":6},{"text":"הצדקת הגבול הפנימי → e (הצבה t = (2x-1)/6 → +∞)","pts":5},{"text":"חישוב גבול המעריך 18x/(2x - 1) → 9 ותוצאה סופית e⁹","pts":4}],"solution":"1. (2x + 5)/(2x - 1) → 1 ו-3x → +∞ ⇒ צורת אי-ודאות 1^∞.\n2. נפרק את הבסיס: (2x + 5)/(2x - 1) = (2x - 1 + 6)/(2x - 1) = 1 + 6/(2x - 1).\n3. נסמן t(x) = (2x - 1)/6. כש-x → +∞ מתקיים t(x) → +∞.\n4. הביטוי הופך ל-: [(1 + 1/t)^t]^(6 · 3x / (2x - 1)) = [(1 + 1/t)^t]^(18x / (2x - 1)).\n5. לפי גבול אוילר והרכבה (t → +∞ ללא תנאי נוסף!) הבסיס → e, והמעריך 18x/(2x-1) = 18/(2 - 1/x) → 9.\n6. לכן הגבול הוא e⁹."},
+  {"id":"oc5","c":"calc","mode":"midterm","lec":9,"pts":20,"thmId":"c15","tag":"הוכח או הפרך — משפט היינה / הרכבה","q":"הוכח או הפרך:\nתהיינה f, g מוגדרות בסביבה מנוקבת של 0. אם lim_{x→0} f(x) = 0 וגם lim_{y→0} g(y) = 1, אז בהכרח lim_{x→0} g(f(x)) = 1.\n(אם הטענה שגויה — בנה דוגמה נגדית מפורשת והוכח שאין גבול או שהוא שונה מ-1 באמצעות היינה!)","answerHint":"הפרך / לא נכון","accepted":["לא","לא נכון","הפרך","שגוי","false"],"rubric":[{"text":"קביעה נכונה: הטענה שגויה (הפרכה)","pts":3},{"text":"בניית f ו-g מפורשות (למשל f(x) ≡ 0 או x²sin(1/x), ו-g(y)=1 ל-y≠0, g(0)=5)","pts":7},{"text":"אימות שני נתוני הטענה: lim f(x) = 0 וגם lim g(y) = 1","pts":5},{"text":"חישוב g(f(x)) והוכחה שהגבול שונה מ-1 (5 ≠ 1) או אינו קיים (לפי היינה)","pts":5}],"solution":"הטענה שגויה (הפרכה) — הושמט התנאי ש-f(x) ≠ 0 בסביבה מנוקבת או ש-g רציפה ב-0!\nדוגמה נגדית פשוטה:\n• נגדיר f(x) = 0 לכל x ∈ R.\n• נגדיר g(y) = 1 לכל y ≠ 0, ו-g(0) = 5.\nבדיקת הנתונים:\n• lim_{x→0} f(x) = lim_{x→0} 0 = 0 ✓\n• lim_{y→0} g(y) = 1 (לפי המקומיות, כי g(y) = 1 לכל y ≠ 0) ✓\nחישוב ההרכבה:\n• לכל x ≠ 0 מתקיים g(f(x)) = g(0) = 5, ולכן lim_{x→0} g(f(x)) = 5 ≠ 1! מ.ש.ל."},
+  {"id":"oc6","c":"calc","mode":"midterm","lec":6,"pts":20,"thmId":"c9","tag":"סנדוויץ' + ערך שלם","q":"חשב והוכח במדויק באמצעות משפט הסנדוויץ' את הגבול: lim_{x→0} (x · ⌊3 / x⌋).\nשים לב להפריד בין x → 0+ לבין x → 0-!","answerHint":"מספר סופי (למשל 3)","accepted":["3"],"rubric":[{"text":"כתיבת אי-שוויון הערך השלם: 3/x - 1 < ⌊3/x⌋ ≤ 3/x","pts":5},{"text":"מקרה x > 0: כפל ב-x שומר כיוון ⇒ 3 - x < x⌊3/x⌋ ≤ 3 → 3","pts":6},{"text":"מקרה x < 0: כפל ב-x הופך כיוון ⇒ 3 ≤ x⌊3/x⌋ < 3 - x → 3","pts":6},{"text":"סיכום: שני הגבולות החד-צדדיים שווים ל-3 ⇒ הגבול הדו-צדדי 3","pts":3}],"solution":"לכל t ∈ R מתקיים t - 1 < ⌊t⌋ ≤ t. נציב t = 3/x (ל-x ≠ 0):\n   3/x - 1 < ⌊3/x⌋ ≤ 3/x.\n• מקרה א' (x → 0+, כלומר x > 0): נכפול ב-x > 0 (הסימן נשמר):\n   3 - x < x·⌊3/x⌋ ≤ 3.\n   כיוון ש-lim_{x→0+} (3 - x) = 3 = lim_{x→0+} 3, לפי הסנדוויץ' lim_{x→0+} x⌊3/x⌋ = 3.\n• מקרה ב' (x → 0-, כלומר x < 0): נכפול ב-x < 0 (הסימן מתהפך!):\n   3 ≤ x·⌊3/x⌋ < 3 - x.\n   שוב לפי סנדוויץ', lim_{x→0-} x⌊3/x⌋ = 3.\nכיוון ששני הגבולות החד-צדדיים שווים ל-3, הגבול הדו-צדדי קיים ושווה ל-3."},
+  {"id":"oa1","c":"alg","mode":"midterm","lec":2,"pts":20,"thmId":"t3","tag":"מרוכבים — דה מואבר ושורשים","q":"מצא את כל הפתרונות ב-C של המשוואה z³ = -8i.\nהצג כל פתרון גם בהצגה טריגונומטרית וגם בהצגה אלגברית (a + bi), וחשב את סכום כל הפתרונות.","answerHint":"למשל הפתרון המדומה: 2i (או סכום 0)","accepted":["2i","0"],"rubric":[{"text":"המרת -8i להצגה טריגונומטרית: 8·cis(3π/2)","pts":5},{"text":"הפעלת נוסחת השורשים: z_k = 2·cis((3π/2 + 2πk)/3) ל-k = 0, 1, 2","pts":6},{"text":"כתיבת 3 הפתרונות האלגבריים: 2i, -√3 - i, √3 - i","pts":6},{"text":"נימוק שסכום הפתרונות הוא 0 (לפי וייטה / חיבור ישיר)","pts":3}],"solution":"1. נמיר -8i = 8·cis(3π/2).\n2. לפי דה מואבר: z_k = 8^(1/3)·cis((3π/2 + 2πk)/3) = 2·cis(π/2 + 2πk/3) עבור k = 0, 1, 2.\n3. k = 0: z_0 = 2·cis(π/2) = 2i.\n   k = 1: z_1 = 2·cis(7π/6) = 2(-√3/2 - i/2) = -√3 - i.\n   k = 2: z_2 = 2·cis(11π/6) = 2(√3/2 - i/2) = √3 - i.\n4. סכום הפתרונות: 2i + (-√3 - i) + (√3 - i) = 0."},
+  {"id":"oa2","c":"alg","mode":"midterm","lec":4,"pts":20,"thmId":"t10","tag":"פולינומים — שורשים צמודים וחילוק","q":"נתון הפולינום p(x) = x⁴ - 4x³ + 6x² - 4x + 5 ∈ R[x].\nידוע ש-x = i הוא שורש של p(x).\n(א) הסבר מדוע x² + 1 מחלק את p(x).\n(ב) פרק את p(x) לגורמים אי-פריקים מעל R ומעל C, ומצא את כל 4 שורשיו.","answerHint":"השורשים הנוספים: 2+i, 2-i (או i,-i,2+i,2-i)","accepted":["2+i,2-i","i,-i,2+i,2-i","2±i"],"rubric":[{"text":"נימוק: p ∈ R[x] ⇒ גם הצמוד -i שורש ⇒ (x-i)(x+i) = x² + 1 מחלק את p(x)","pts":5},{"text":"חילוק פולינומים מדויק: p(x) = (x² + 1)(x² - 4x + 5)","pts":6},{"text":"פתרון x² - 4x + 5 = 0 ⇒ שורשים 2 + i ו-2 - i","pts":5},{"text":"כתיבת הפירוק מעל R: (x²+1)(x²-4x+5), ומעל C: (x-i)(x+i)(x-2-i)(x-2+i)","pts":4}],"solution":"(א) כיוון שכל מקדמי p ממשיים (p ∈ R[x]) ו-i הוא שורש, גם הצמוד -i הוא שורש. כיוון ש-i ≠ -i, המכפלה (x - i)(x + i) = x² + 1 מחלקת את p(x).\n(ב) בחילוק ארוך מקבלים: p(x) = (x² + 1)(x² - 4x + 5).\n• עבור x² - 4x + 5: הדיסקרימיננטה Δ = 16 - 20 = -4 < 0 (אי-פריק מעל R!), והשורשים ב-C הם (4 ± 2i)/2 = 2 ± i.\n• פירוק מעל R: (x² + 1)(x² - 4x + 5).\n• פירוק מעל C: (x - i)(x + i)(x - (2 + i))(x - (2 - i))."},
+  {"id":"oa3","c":"alg","mode":"midterm","lec":8,"pts":20,"thmId":"t17","tag":"דירוג גאוס עם פרמטרים","q":"נתונה המערכת הלינארית מעל R עם פרמטרים a, b:\n  x + y + z = 2\n  2x + 3y + 2z = 5\n  x + 2y + az = b\nמצא עבור אילו ערכים של a, b יש למערכת: (1) פתרון יחיד, (2) אינסוף פתרונות (וכתוב אותם בצורת u + W), (3) אין פתרון.","answerHint":"ערכי סף: a=1, b=3","accepted":["a=1,b=3","1,3"],"rubric":[{"text":"דירוג נכון לצורה מדורגת: שורה 3 הופכת ל-[0, 0, a - 1 | b - 3]","pts":7},{"text":"מקרה a ≠ 1: פתרון יחיד (rank(A) = rank(A|b) = 3)","pts":4},{"text":"מקרה a = 1, b ≠ 3: שורת סתירה ⇒ אין פתרון","pts":4},{"text":"מקרה a = 1, b = 3: אינסוף פתרונות, u + W = (1, 1, 0) + t(-1, 0, 1)","pts":5}],"solution":"1. מטריצה מורחבת:\n   [1, 1, 1 | 2]\n   [2, 3, 2 | 5] → R_2 - 2R_1 → [0, 1, 0 | 1]\n   [1, 2, a | b] → R_3 - R_1 → [0, 1, a-1 | b-2] → R_3 - R_2 → [0, 0, a-1 | b-3].\n2. מקרה 1 (a ≠ 1): rank(A) = rank(A|b) = 3 = n ⇒ פתרון יחיד לכל b.\n3. מקרה 2 (a = 1, b ≠ 3): שורה 3 היא [0, 0, 0 | b-3 ≠ 0] ⇒ אין פתרון.\n4. מקרה 3 (a = 1, b = 3): y = 1, x + z = 1 ⇒ x = 1 - t, y = 1, z = t.\n   בצורת u + W: (1, 1, 0) + t(-1, 0, 1) לכל t ∈ R."},
+  {"id":"oa4","c":"alg","mode":"midterm","lec":10,"pts":20,"thmId":"t22","tag":"הוכחת סכום ישר U ⊕ W","q":"הוכח כי במרחב המטריצות M_n(R) מתקיים סכום ישר:\n  M_n(R) = Sym_n(R) ⊕ AntiSym_n(R)\nכאשר Sym_n(R) = {A : A^t = A} ו-AntiSym_n(R) = {A : A^t = -A}.","answerHint":"הוכחה מלאה (3 שלבים)","accepted":[],"rubric":[{"text":"אימות (או ציון מדויק) ש-Sym_n(R) ו-AntiSym_n(R) הם תתי-מרחבים של M_n(R)","pts":4},{"text":"הוכחת חיתוך טריוויאלי: A ∈ Sym ∩ AntiSym ⇒ A = A^t = -A ⇒ 2A = 0 ⇒ A = 0","pts":6},{"text":"הוכחת כיסוי M_n = Sym + AntiSym ע\"י הפירוק A = (A+A^t)/2 + (A-A^t)/2","pts":6},{"text":"בדיקה מפורשת ש-(A+A^t)/2 סימטרית ו-(A-A^t)/2 אנטי-סימטרית","pts":4}],"solution":"1. תתי-מרחבים: O^t = O = -O, ו-(αA + B)^t = αA^t + B^t, ולכן שניהם תמ\"ו של M_n(R).\n2. חיתוך טריוויאלי: תהי A ∈ Sym_n(R) ∩ AntiSym_n(R). אז A^t = A וגם A^t = -A ⇒ A = -A ⇒ 2A = O ⇒ A = O (כי 2 ≠ 0 ב-R).\n   לכן Sym_n(R) ∩ AntiSym_n(R) = {O}.\n3. כיסוי (סכום): לכל A ∈ M_n(R) נגדיר S = (A + A^t)/2 ו-K = (A - A^t)/2.\n   • S + K = (A + A^t + A - A^t)/2 = A.\n   • S^t = (A^t + (A^t)^t)/2 = (A^t + A)/2 = S ⇒ S ∈ Sym_n(R).\n   • K^t = (A^t - A)/2 = -K ⇒ K ∈ AntiSym_n(R).\nמ-2 ו-3 יחד נובע M_n(R) = Sym_n(R) ⊕ AntiSym_n(R). מ.ש.ל."},
+  {"id":"oa5","c":"alg","mode":"midterm","lec":9,"pts":20,"thmId":"t21","tag":"הוכחת משפט — איחוד תתי-מרחבים","q":"הוכח את המשפט הבא:\nיהיו U, W תתי-מרחבים וקטוריים של V מעל שדה F. אזי U ∪ W הוא תת-מרחב וקטורי של V אמ\"ם U ⊆ W או W ⊆ U.","answerHint":"הוכחה דו-כיוונית (⇐ ו-⇒)","accepted":[],"rubric":[{"text":"כיוון ⇐: אם U ⊆ W אז U ∪ W = W (תמ\"ו), ובסימטריה אם W ⊆ U אז U ∪ W = U","pts":5},{"text":"כיוון ⇒ בדרך השלילה: מניחים U ∪ W תמ\"ו וגם U ⊄ W וגם W ⊄ U","pts":4},{"text":"בחירת u ∈ U\\W ו-w ∈ W\\U והסקת u + w ∈ U ∪ W (מסגירות לחיבור)","pts":5},{"text":"הגעה לסתירה בשני המקרים: u+w ∈ U ⇒ w = (u+w)-u ∈ U (סתירה), ובסימטריה u ∈ W","pts":6}],"solution":"(⇐) אם U ⊆ W אז U ∪ W = W שהוא תמ\"ו; באופן זהה אם W ⊆ U אז U ∪ W = U שהוא תמ\"ו.\n(⇒) נניח ש-U ∪ W תמ\"ו, ונניח בשלילה כי U ⊄ W וגם W ⊄ U.\n• לכן קיים u ∈ U כך ש-u ∉ W, וקיים w ∈ W כך ש-w ∉ U.\n• כיוון ש-u, w ∈ U ∪ W ו-U ∪ W תמ\"ו (סגור לחיבור!), מתקיים u + w ∈ U ∪ W.\n• מקרה 1: u + w ∈ U. כיוון ש-u ∈ U ו-U תמ\"ו, נקבל w = (u + w) - u ∈ U — סתירה ל-w ∉ U!\n• מקרה 2: u + w ∈ W. כיוון ש-w ∈ W ו-W תמ\"ו, נקבל u = (u + w) - w ∈ W — סתירה ל-u ∉ W!\nלכן ההנחה שגויה וחובה ש-U ⊆ W או W ⊆ U. מ.ש.ל."},
+  {"id":"oa6","c":"alg","mode":"midterm","lec":6,"pts":20,"thmId":"t14","tag":"הוכח או הפרך — מטריצות ועקבה","q":"ענה והוכח/הפרך כל אחד משני הסעיפים (10 נק' כ\"א) עבור מטריצות A, B ∈ M_n(R):\n(א) האם ייתכן ש-AB - BA = I_n?\n(ב) אם A ו-B סימטריות, האם בהכרח AB סימטרית?","answerHint":"(א) לא, (ב) לא","accepted":["לא,לא","לא","שניהם לא"],"rubric":[{"text":"סעיף (א): הפעלת עקבה tr(AB - BA) = tr(AB) - tr(BA) = 0","pts":5},{"text":"סעיף (א): סתירה ל-tr(I_n) = n ≠ 0 ⇒ בלתי אפשרי","pts":5},{"text":"סעיף (ב): קביעה שלא נכון (סימטרית אמ\"ם AB = BA)","pts":4},{"text":"סעיף (ב): דוגמה נגדית מפורשת 2×2 עם אימות (למשל A=[[1,0],[0,0]], B=[[0,1],[1,0]])","pts":6}],"solution":"(א) בלתי אפשרי!\nלוקחים עקבה משני האגפים: tr(AB - BA) = tr(AB) - tr(BA) = 0 (כי tr(AB) = tr(BA)).\nמצד שני tr(I_n) = n ≥ 1 ≠ 0 מעל R — סתירה!\n(ב) לא נכון!\n(AB)^t = B^t A^t = BA, וזה שווה ל-AB רק אם AB = BA.\nדוגמה נגדית: A = [[1, 0], [0, 0]], B = [[0, 1], [1, 0]] (שתיהן סימטריות), אך AB = [[0, 1], [0, 0]] שאינה סימטרית!"},
+  {"id":"ocs1","c":"cs","mode":"final","lec":8,"pts":20,"tag":"מעקב קוד (Tracing) + Aliasing","q":"עקוב בכתב יד אחר הקוד הבא (בלי להריץ!) וכתוב את הפלט המדויק:\n  def modify(a, b):\n      a.append(4)\n      b = b + [5]\n      return len(a) + len(b)\n  x = [1, 2]\n  y = x\n  z = [10]\n  r = modify(y, z)\n  print(x, z, r)","answerHint":"למשל: [1, 2, 4] [10] 5","accepted":["[1,2,4][10]5","[1, 2, 4] [10] 5"],"rubric":[{"text":"זיהוי ש-y ו-x הם alias לאותה רשימה ⇒ x הופך ל-[1, 2, 4]","pts":7},{"text":"זיהוי ש-b = b + [5] יוצר רשימה חדשה ואינו משנה את z ⇒ z נשאר [10]","pts":7},{"text":"חישוב r = len([1,2,4]) + len([10,5]) = 3 + 2 = 5","pts":6}],"solution":"• y = x ⇒ שניהם מצביעים לאותה רשימה [1, 2].\n• a.append(4) משנה במקום ⇒ x ו-y הם עכשיו [1, 2, 4] (אורך 3).\n• b = b + [5] יוצר רשימה חדשה [10, 5] (אורך 2) ואינו משנה את z שנשאר [10].\n• r = 3 + 2 = 5.\n• פלט מדויק: [1, 2, 4] [10] 5"},
+  {"id":"ocs2","c":"cs","mode":"final","lec":11,"pts":20,"tag":"כתיבת פונקציה ביעילות O(n)","q":"כתוב פונקציה has_pair_sum(lst, target) המקבלת רשימת שלמים lst ומספר target, ומחזירה True אמ\"ם קיימים שני אינדקסים שונים i ≠ j כך ש-lst[i] + lst[j] == target.\nדרישה: סיבוכיות זמן ממוצעת O(n) (אסור לולאה כפולה O(n²)!) ונמק את הסיבוכיות.","answerHint":"שימוש ב-set בסיבוכיות O(n)","accepted":["O(n)","o(n)"],"rubric":[{"text":"שימוש במבנה נתונים set (או dict) לשמירת איברים שכבר נראו","pts":6},{"text":"בדיקה נכונה (target - x) in seen לפני הוספת x (כדי למנוע i == j!)","pts":6},{"text":"החזרת True כשנמצא ו-False בסוף הלולאה (כולל טיפול ברשימה ריקה/איבר יחיד)","pts":4},{"text":"נימוק סיבוכיות: n איטרציות × O(1) לחיפוש והוספה ב-set ⇒ O(n)","pts":4}],"solution":"def has_pair_sum(lst, target):\n    seen = set()\n    for x in lst:\n        if (target - x) in seen:\n            return True\n        seen.add(x)\n    return False\n\nנימוק סיבוכיות: עוברים על הרשימה פעם אחת (n איטרציות). בכל איטרציה בדיקת שייכות והוספה ל-set לוקחות O(1) בממוצע ⇒ סה\"כ O(n). הבדיקה לפני seen.add(x) מבטיחה שאותו איבר לא ייספר פעמיים (i ≠ j)!"},
+  {"id":"ocs3","c":"cs","mode":"final","lec":16,"pts":20,"tag":"כתיבת פונקציה רקורסיבית","q":"כתוב פונקציה רקורסיבית count_digits(n) המקבלת שלם אי-שלילי n ומחזירה את סכום הספרות הזוגיות שלו (למשל count_digits(2478) == 14, count_digits(135) == 0).\nאסור להשתמש בלולאות או בהמרה למחרוזת str!","answerHint":"למשל עבור 2478 התוצאה 14","accepted":["14"],"rubric":[{"text":"תנאי עצירה תקין: if n == 0: return 0","pts":5},{"text":"שליפת ספרת אחדות d = n % 10 והקטנת המספר n // 10","pts":5},{"text":"צעד רקורסיבי נכון: (d if d % 2 == 0 else 0) + count_digits(n // 10)","pts":6},{"text":"עמידה מלאה באילוצים (ללא לולאות וללא str) וטיפול ב-n = 0","pts":4}],"solution":"def count_digits(n):\n    if n == 0:\n        return 0\n    d = n % 10\n    add = d if d % 2 == 0 else 0\n    return add + count_digits(n // 10)\n\nמעקב ל-2478: 8 + (0 + (4 + (2 + 0))) = 14 ✓"},
+  {"id":"ocs4","c":"cs","mode":"final","lec":12,"pts":20,"tag":"ניתוח סיבוכיות זמן (Big-O)","q":"נתח את סיבוכיות הזמן של קטע הקוד הבא כתלות ב-n והסבר כל שלב:\n  total = 0\n  i = 1\n  while i < n:\n      for j in range(n):\n          total += i + j\n      i = i * 2","answerHint":"למשל: O(n log n)","accepted":["O(nlogn)","O(n log n)","nlogn","n log n"],"rubric":[{"text":"ניתוח הלולאה החיצונית: i מוכפל ב-2 בכל צעד ⇒ O(log n) איטרציות","pts":7},{"text":"ניתוח הלולאה הפנימית: רצה n פעמים קבועות בכל איטרציה חיצונית ⇒ O(n)","pts":6},{"text":"כפל סיבוכיות: O(log n) · O(n) = O(n log n)","pts":7}],"solution":"• הלולאה החיצונית: i מקבל ערכים 1, 2, 4, 8, ..., 2^k < n ⇒ כ-log_2(n) איטרציות.\n• בכל איטרציה חיצונית, הלולאה הפנימית רצה בדיוק n פעמים (O(1) לפעולה).\n• סה\"כ מספר פעולות: n · ⌈log_2(n)⌉ = O(n log n)!"},
+  {"id":"ocs5","c":"cs","mode":"final","lec":9,"pts":20,"tag":"מטריצות דו-ממדיות — תיקון באג","q":"סטודנט כתב פונקציה לבניית מטריצת יחידה n×n:\n  def eye(n):\n      mat = [[0] * n] * n\n      for i in range(n):\n          mat[i][i] = 1\n      return mat\n(א) מה תחזיר הפונקציה עבור eye(3)?\n(ב) הסבר את הבאג ותקן את השורה השגויה.","answerHint":"[[1,1,1],[1,1,1],[1,1,1]]","accepted":["[[1,1,1],[1,1,1],[1,1,1]]"],"rubric":[{"text":"פלט מדויק של הקוד השגוי: [[1, 1, 1], [1, 1, 1], [1, 1, 1]]","pts":7},{"text":"הסבר מדויק: [[0]*n]*n יוצר n מצביעים לאותה שורה בזיכרון (Aliasing)","pts":7},{"text":"תיקון מדויק: mat = [[0] * n for _ in range(n)]","pts":6}],"solution":"(א) eye(3) תחזיר [[1, 1, 1], [1, 1, 1], [1, 1, 1]] (כולה אחדות!).\n(ב) הכפל החיצוני * n משכפל את אותו אובייקט רשימה n פעמים (Aliasing), כך ש-mat[i][i] = 1 משנה את העמודה i בכל השורות יחד.\nתיקון: mat = [[0] * n for _ in range(n)] — יוצר n רשימות נפרדות בזיכרון!"},
+  {"id":"ocs6","c":"cs","mode":"final","lec":18,"pts":20,"tag":"רקורסיה + Memoization","q":"בבעיית המדרגות ניתן לעלות בכל צעד 1 או 2 מדרגות. כתוב פונקציה ways(n, memo=None) המחזירה את מספר הדרכים להגיע למדרגה n בזמן O(n) באמצעות Memoization.\nכמה דרכים יש עבור n = 6?","answerHint":"מספר הדרכים ל-n=6 (למשל 13)","accepted":["13"],"rubric":[{"text":"תנאי עצירה: ways(0)=1, ways(1)=1 (או ways(1)=1, ways(2)=2)","pts":5},{"text":"שימוש נכון במילון memo (בדיקה n in memo ושמירת התוצאה לפני return)","pts":6},{"text":"נוסחת נסיגה נכונה: ways(n-1, memo) + ways(n-2, memo)","pts":5},{"text":"חישוב נכון ל-n = 6: 1, 1, 2, 3, 5, 8, 13 ⇒ 13 דרכים","pts":4}],"solution":"def ways(n, memo=None):\n    if memo is None: memo = {}\n    if n <= 1: return 1\n    if n not in memo:\n        memo[n] = ways(n - 1, memo) + ways(n - 2, memo)\n    return memo[n]\n\nערכים: n=0:1, n=1:1, n=2:2, n=3:3, n=4:5, n=5:8, n=6:13."},
+  {"id":"oie1","c":"ie","mode":"final","lec":4,"pts":20,"tag":"טבלת תכנות דינמי (0-1 Knapsack)","q":"פתור באמצעות טבלת תכנות דינמי P[i, v] את בעיית תרמיל הגב 0-1 בקיבולת V = 6:\n• פריט 1: v_1 = 2, p_1 = 6\n• פריט 2: v_2 = 3, p_2 = 10\n• פריט 3: v_3 = 4, p_3 = 12\nבנה את הטבלה המלאה על דף המשבצות, מצא את הרווח המקסימלי P[3, 6] ושחזר אילו פריטים נבחרו (Backtracking).","answerHint":"הרווח המקסימלי P[3, 6] (למשל 18)","accepted":["18"],"rubric":[{"text":"שורת בסיס P[0, v] = 0 ושורה 1: [0, 0, 6, 6, 6, 6, 6]","pts":5},{"text":"שורה 2: [0, 0, 6, 10, 10, 16, 16]","pts":5},{"text":"שורה 3: [0, 0, 6, 10, 12, 16, 18] ⇒ P[3, 6] = 18","pts":5},{"text":"שחזור נכון (Backtracking): 18 > 16 ⇒ פריט 3 נבחר; נותר v=2 ⇒ 6 > 0 ⇒ פריט 1 נבחר ⇒ {פריט 1, פריט 3}","pts":5}],"solution":"• i=0: [0, 0, 0, 0, 0, 0, 0]\n• i=1 (v=2,p=6): [0, 0, 6, 6, 6, 6, 6]\n• i=2 (v=3,p=10): [0, 0, 6, 10, 10, 16, 16]\n• i=3 (v=4,p=12): v=4: max(10,12)=12; v=5: max(16,12+0)=16; v=6: max(16, 12+P[2,2]=18) = 18!\nשחזור: P[3,6]=18 > P[2,6]=16 ⇒ בוחרים פריט 3 (נפח נותר 6-4=2). P[2,2]=6 == P[1,2]=6 ⇒ מדלגים על 2. P[1,2]=6 > P[0,2]=0 ⇒ בוחרים פריט 1.\nפתרון אופטימלי: פריטים 1 ו-3, רווח 6 + 12 = 18!"},
+  {"id":"oie2","c":"ie","mode":"final","lec":5,"pts":20,"tag":"מודל תמחור וביקוש (HW4)","q":"חברה מוכרת מוצר עם פונקציית ביקוש D(p) = 200 - 4p, עלות ייצור שולית c = 10 ₪ ליחידה, ועלות קבועה F = 1,000 ₪.\n(א) רשום את פונקציית הרווח Π(p) ומצא את המחיר האופטימלי p*, הכמות D(p*) והרווח המקסימלי Π(p*).\n(ב) כיצד ישתנה p* אם העלות הקבועה F תעלה ל-1,500 ₪?","answerHint":"המחיר האופטימלי p* (למשל 30)","accepted":["30","p*=30"],"rubric":[{"text":"כתיבת Π(p) = (p - 10)(200 - 4p) - 1000 = -4p² + 240p - 3000","pts":5},{"text":"מציאת קודקוד הפרבולה p* = -240 / (2·(-4)) = 30 ₪","pts":6},{"text":"חישוב כמות D(30) = 80 יחידות ורווח Π(30) = 20·80 - 1000 = 600 ₪","pts":5},{"text":"סעיף (ב): p* לא משתנה (30 ₪), רק הרווח יורד ל-100 ₪ (עדיין חיובי ⇒ ממשיכים לפעול)","pts":4}],"solution":"(א) Π(p) = (p - 10)(200 - 4p) - 1000 = -4p² + 240p - 3000.\nקודקוד פרבולה הפוכה: p* = -240 / (-8) = 30 ₪.\nכמות נמכרת: D(30) = 200 - 120 = 80 יחידות.\nרווח מקסימלי: Π(30) = (30 - 10)·80 - 1000 = 1600 - 1000 = 600 ₪.\n(ב) העלות הקבועה F אינה תלויה ב-p, לכן p* נשאר 30 ₪! הרווח החדש הוא 1600 - 1500 = 100 ₪ > 0."},
+  {"id":"oie3","c":"ie","mode":"final","lec":2,"pts":20,"tag":"בניית מודל אופטימיזציה לינארי (LP)","q":"מפעל מייצר שני מוצרים A ו-B. מוצר A מניב רווח 40 ₪ ודורש 2 שעות מכונה ו-3 שעות עבודה. מוצר B מניב רווח 30 ₪ ודורש 1 שעת מכונה ו-2 שעות עבודה. לרשות המפעל 100 שעות מכונה ו-180 שעות עבודה בשבוע.\nנסח מודל תכנות לינארי מלא (4 מרכיבים!) ומצא את הפתרון האופטימלי (בדוק קודקודים).","answerHint":"הרווח המקסימלי (למשל 2700)","accepted":["2700"],"rubric":[{"text":"הגדרת משתני החלטה: x_A, x_B = כמות מיוצרת מכל מוצר","pts":4},{"text":"פונקציית מטרה: max Z = 40x_A + 30x_B","pts":4},{"text":"אילוצים ותחום: 2x_A + x_B ≤ 100, 3x_A + 2x_B ≤ 180, x_A, x_B ≥ 0","pts":6},{"text":"בדיקת קודקודים: (0,0)→0, (50,0)→2000, (0,90)→2700! (שים לב: 2(0)+90=90≤100 ✓) ⇒ אופטימום 2700 ב-(0,90)!","pts":6}],"solution":"1. משתנים: x_A, x_B ≥ 0.\n2. מטרה: max Z = 40x_A + 30x_B.\n3. אילוצים: 2x_A + x_B ≤ 100 (מכונה), 3x_A + 2x_B ≤ 180 (עבודה), x_A, x_B ≥ 0.\n4. חיתוך שני האילוצים: x_B = 100 - 2x_A ⇒ 3x_A + 2(100 - 2x_A) = 180 ⇒ x_A = 20, x_B = 60 ⇒ Z = 40(20) + 30(60) = 2600.\n5. בדיקת שאר הקודקודים: (50, 0) ⇒ Z = 2000; (0, 90) ⇒ 2(0)+90 = 90 ≤ 100 ✓, Z = 30(90) = 2700!\nלכן האופטימום הוא x_A = 0, x_B = 90 עם רווח מקסימלי 2700 ₪!"},
+  {"id":"oie4","c":"ie","mode":"final","lec":6,"pts":20,"tag":"רשת פרויקט CPM ונתיב קריטי","q":"נתון פרויקט עם 5 פעילויות:\n• A (משך 3, אין קודמות)\n• B (משך 5, אין קודמות)\n• C (משך 6, קודמת: A)\n• D (משך 2, קודמת: B)\n• E (משך 4, קודמות: C, D)\nשרטט את הרשת, חשב ES/EF/LS/LF ו-Slack לכל פעילות, ומצא את משך הפרויקט והנתיב הקריטי.","answerHint":"משך הפרויקט המינימלי (למשל 13)","accepted":["13"],"rubric":[{"text":"סריקה קדימה: A(0–3), B(0–5), C(3–9), D(5–7), E(9–13)","pts":6},{"text":"משך הפרויקט הכולל: 13 ימים","pts":4},{"text":"סריקה אחורה ו-Slack: Slack(A)=0, Slack(C)=0, Slack(E)=0, Slack(B)=2, Slack(D)=2","pts":6},{"text":"זיהוי הנתיב הקריטי: A → C → E","pts":4}],"solution":"• מסלול A→C→E: אורך 3 + 6 + 4 = 13 (הנתיב הקריטי! Slack = 0 לכל פעילות עליו).\n• מסלול B→D→E: אורך 5 + 2 + 4 = 11 ⇒ ל-B ול-D יש מרווח זמן Slack = 13 - 11 = 2 ימים.\n• משך הפרויקט המינימלי: 13."},
+  {"id":"oie5","c":"ie","mode":"final","lec":8,"pts":20,"tag":"ניהול מלאי EOQ","q":"ביקוש שנתי למוצר הוא D = 10,000 יחידות, עלות קבועה להזמנה K = 200 ₪, ועלות אחזקה שנתית ליחידה h = 4 ₪.\n(א) חשב את כמות ההזמנה האופטימלית Q*, מספר ההזמנות בשנה, ואת העלות השנתית הכוללת (הזמנה + אחזקה).\n(ב) אמת שמתקיים איזון עלויות ב-Q*.","answerHint":"כמות ההזמנה Q* (למשל 1000)","accepted":["1000","1,000"],"rubric":[{"text":"נוסחת EOQ: Q* = √(2DK/h) = √(2·10000·200 / 4) = √(1,000,000) = 1000","pts":7},{"text":"מספר הזמנות בשנה: D / Q* = 10,000 / 1,000 = 10 הזמנות","pts":4},{"text":"עלות הזמנה שנתית 10·200 = 2000 ₪ ועלות אחזקה (1000/2)·4 = 2000 ₪","pts":5},{"text":"עלות שנתית כוללת 4,000 ₪ ואימות שוויון העלויות (2000 = 2000)","pts":4}],"solution":"(א) Q* = √(2·10,000·200 / 4) = √1,000,000 = 1,000 יחידות.\n• מספר הזמנות בשנה: 10,000 / 1,000 = 10.\n• עלות הזמנה שנתית: 10 · 200 = 2,000 ₪.\n• עלות אחזקה שנתית: (1,000 / 2) · 4 = 2,000 ₪.\n• סה\"כ עלות שנתית: 4,000 ₪.\n(ב) אכן עלות ההזמנה (2,000) שווה בדיוק לעלות האחזקה (2,000)!"},
+  {"id":"oie6","c":"ie","mode":"final","lec":9,"pts":20,"tag":"מערכות תורים וחוק ליטל","q":"למרכז שירות עם נציג יחיד (M/M/1) מגיעים בממוצע λ = 15 לקוחות בשעה, וקצב השירות הוא μ = 20 לקוחות בשעה.\n(א) בדוק יציבות וחשב את נצילות הנציג ρ.\n(ב) נתון שזמן השהייה הממוצע במערכת הוא W = 12 דקות (1/(μ-λ) = 1/5 שעה). חשב באמצעות חוק ליטל את מספר הלקוחות הממוצע במערכת L ואת מספרם הממוצע בתור L_q.","answerHint":"מספר לקוחות ממוצע במערכת L (למשל 3)","accepted":["3"],"rubric":[{"text":"יציבות ונצילות: ρ = λ/μ = 15/20 = 0.75 < 1 ⇒ המערכת יציבה (75% עומס)","pts":6},{"text":"המרת יחידות זמן: W = 12 דקות = 0.2 שעה","pts":4},{"text":"חוק ליטל למערכת: L = λ·W = 15 · 0.2 = 3 לקוחות","pts":5},{"text":"חישוב L_q = L - ρ = 3 - 0.75 = 2.25 לקוחות בתור","pts":5}],"solution":"(א) ρ = 15 / 20 = 0.75 < 1 ⇒ המערכת יציבה (הנציג עסוק 75% מהזמן).\n(ב) W = 12/60 = 0.2 שעה.\n• L = λ · W = 15 · 0.2 = 3 לקוחות בממוצע במערכת.\n• זמן שירות ממוצע 1/μ = 3 דקות ⇒ W_q = 12 - 3 = 9 דקות = 0.15 שעה ⇒ L_q = 15 · 0.15 = 2.25 (או L - ρ = 3 - 0.75 = 2.25)."},
+  {"id":"oeng1","c":"eng","mode":"midterm","lec":3,"pts":25,"tag":"Formal Academic Email Writing","q":"Write a concise Formal Academic Email (60–90 words) to Dr. Nina Haimets requesting a short meeting during office hours to review feedback on your recent summary assignment (Course 03240033).\nInclude all mandatory formal email components.","answerHint":"כתוב בתיבה או על דף האייפד וסמן לפי המחוון","accepted":[],"rubric":[{"text":"Clear, specific Subject line including course number (03240033)","pts":5},{"text":"Formal salutation ('Dear Dr. Haimets,') — no slang or first-name-only","pts":5},{"text":"Clear, polite body stating purpose + proposing availability without contractions","pts":10},{"text":"Formal sign-off ('Best regards,' / 'Sincerely,') + full name & student ID","pts":5}],"solution":"Subject: Request for Office Hours Meeting — Course 03240033\n\nDear Dr. Haimets,\n\nI hope this email finds you well. I am a student in your English Advanced B class (03240033) and would appreciate the opportunity to meet briefly during your office hours this week to discuss the feedback on my recent summary assignment.\n\nPlease let me know which time slot is most convenient for you.\n\nBest regards,\nSahar Kandel"},
+  {"id":"oeng2","c":"eng","mode":"midterm","lec":5,"pts":25,"tag":"Unseen Mini-Passage — Open Comprehension","q":"Read carefully and answer concisely in your own words:\n\"While early advocates claimed that autonomous delivery drones would immediately replace urban trucks, recent field trials demonstrate severe payload and weather constraints. Consequently, logistics engineers now view drones primarily as a complement for remote or urgent medical deliveries rather than a full replacement.\"\n(1) What contrast does the author draw between early expectations and recent evidence?\n(2) What role do engineers now foresee for delivery drones?","answerHint":"Complement for remote/urgent medical deliveries","accepted":[],"rubric":[{"text":"Identifies contrast: early claims of full urban truck replacement vs. field evidence showing payload & weather limits","pts":10},{"text":"Identifies new role: a complement for remote or urgent medical deliveries (not full replacement)","pts":10},{"text":"Written concisely in own words without excessive lifting/copying","pts":5}],"solution":"(1) Early supporters expected drones to completely replace city delivery trucks right away, whereas real-world trials revealed major weight-capacity and weather limitations.\n(2) Engineers now expect drones to serve as a supplementary tool mainly for hard-to-reach areas or time-critical medical shipments."},
+  {"id":"oeng3","c":"eng","mode":"midterm","lec":6,"pts":25,"tag":"Academic Paraphrasing","q":"Paraphrase the following academic sentence accurately without changing its meaning or copying its exact structure:\n\"Although sleep deprivation is strongly correlated with lower exam performance among university students, confounding variables such as stress levels prevent researchers from establishing direct causation.\"","answerHint":"Paraphrase using fresh wording & structure","accepted":[],"rubric":[{"text":"Preserves the link between lack of sleep and weaker academic/test results","pts":8},{"text":"Preserves the key methodological point: outside factors (e.g., stress) rule out proving direct cause-and-effect","pts":10},{"text":"Uses genuinely restructured phrasing & academic synonyms (no patchwriting)","pts":7}],"solution":"Model Paraphrase:\nEven though insufficient sleep is closely linked to poorer test scores in college students, scientists cannot prove a direct causal relationship because other influencing factors, including anxiety and stress, interfere with the results."},
+  {"id":"oeng4","c":"eng","mode":"final","lec":8,"pts":25,"tag":"Comparing Two Research Arguments","q":"Read and answer in 2–3 sentences:\n\"Study A (2024) surveyed 40 students and argued that digital note-taking reduces retention. However, Study B (2026) tracked 1,200 engineering students over two semesters and found that stylus-based tablet note-taking achieved retention rates identical to paper, while typed notes lagged behind.\"\nWhat key distinction does Study B reveal, and why is Study B's evidence stronger than Study A's?","answerHint":"Stylus vs typing + much larger longitudinal sample (1200 vs 40)","accepted":[],"rubric":[{"text":"Identifies the distinction: stylus/handwritten tablet notes match paper retention, whereas typing falls behind","pts":12},{"text":"Identifies methodological strength: much larger sample (1,200 vs 40) tracked over two semesters (not a single survey)","pts":8},{"text":"Concise, clear academic English","pts":5}],"solution":"Study B shows that not all digital note-taking is equal: handwriting on a tablet with a stylus yields the same retention as paper, whereas typing is less effective. Its conclusions are more reliable because it followed a far larger sample (1,200 vs. 40 students) longitudinally across two full semesters."},
+  {"id":"oeng5","c":"eng","mode":"midterm","lec":4,"pts":25,"tag":"Context Vocabulary & Reference Analysis","q":"Read the excerpt:\n\"Because traditional lithium batteries degrade rapidly in sub-zero temperatures, engineers developed a solid-state electrolyte to mitigate this vulnerability. Preliminary lab tests indicate that it retains 92% of its capacity at -20°C.\"\n(1) What does 'mitigate' mean based on context?\n(2) What does 'this vulnerability' refer to?\n(3) What does 'it' refer to?","answerHint":"mitigate = reduce/lessen","accepted":["reduce","lessen","alleviate"],"rubric":[{"text":"(1) Correctly defines 'mitigate' as reduce / lessen / alleviate","pts":8},{"text":"(2) Correctly identifies 'this vulnerability' = rapid degradation of traditional lithium batteries in freezing temperatures","pts":9},{"text":"(3) Correctly identifies 'it' = the solid-state electrolyte (or battery using it) — singular agreement!","pts":8}],"solution":"(1) 'Mitigate' means to reduce, lessen, or make less severe.\n(2) 'This vulnerability' refers to the rapid degradation of traditional lithium batteries in sub-zero temperatures.\n(3) 'It' refers to the newly developed solid-state electrolyte (singular noun)."},
+  {"id":"oeng6","c":"eng","mode":"final","lec":10,"pts":25,"tag":"Identifying Research Limitations","q":"Read the conclusion:\n\"Our prototype reduced industrial energy consumption by 18% during a 30-day pilot in a single electronics plant. Nevertheless, because equipment ages and seasonal cooling loads vary significantly across industries, broader multi-year trials are required before generalizing these savings.\"\nList TWO limitations acknowledged by the authors.","answerHint":"Short duration (30 days) + single plant/industry","accepted":[],"rubric":[{"text":"Limitation 1: Short testing period (only 30 days — misses seasonal variations / long-term equipment aging)","pts":10},{"text":"Limitation 2: Narrow scope (tested in only a single electronics plant — may not generalize to other industries)","pts":10},{"text":"Clear, direct answer without irrelevant copying","pts":5}],"solution":"The authors acknowledge two main limitations: (1) the pilot lasted only 30 days, so it could not capture seasonal changes or long-term wear; (2) it was conducted in just one electronics factory, limiting generalization to other industrial sectors."}
+];
 
 function getSemesterWeek() {
   const start = new Date(SEMESTER_START + 'T00:00:00');
@@ -4247,6 +4696,129 @@ function stopExamSimTimer() {
   }
 }
 
+function normalizeMathAns(str) {
+  let s = String(str == null ? '' : str).trim().toLowerCase();
+  // Strip optional variable prefix like "k =", "p* =", "x =", "lim ="
+  s = s.replace(/^(?:lim|p\*|q\*|[a-z])\s*=\s*/i, '');
+  const supMap = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','⁻':'-' };
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻]+/g, m => '^' + [...m].map(c => supMap[c] || c).join(''));
+  s = s.replace(/−|–/g, '-').replace(/π/g, 'pi').replace(/∞/g, 'inf').replace(/eps/g, 'e').replace(/ε/g, 'e').replace(/\{/g, '(').replace(/\}/g, ')').replace(/\s+/g, '');
+  return s;
+}
+function parseSimpleNumber(s) {
+  if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+  const fm = s.match(/^(-?\d+)\/(-?\d+)$/);
+  if (fm && Number(fm[2]) !== 0) return Number(fm[1]) / Number(fm[2]);
+  return null;
+}
+function checkOpenFinalAnswer(userStr, acceptedList) {
+  if (!acceptedList || !acceptedList.length) return null; // pure proof/writing -> rubric-based
+  const u = normalizeMathAns(userStr);
+  if (!u) return null; // student solved on scratchpad without typing final box -> open rubric/solution cleanly
+  const uNum = parseSimpleNumber(u);
+  for (let i = 0; i < acceptedList.length; i++) {
+    const a = normalizeMathAns(acceptedList[i]);
+    if (u === a) return true;
+    if (uNum !== null) {
+      const aNum = parseSimpleNumber(a);
+      if (aNum !== null && Math.abs(uNum - aNum) < 1e-6) return true;
+    }
+  }
+  return false;
+}
+
+function getEligibleOpenQuestions(courseCode, maxLec) {
+  const courseObj = COURSES_SYLLABUS.find(c => c.code === courseCode);
+  const curLec = courseObj ? getCourseLecture(courseObj) : 26;
+  const capLec = examOnlyTaught ? Math.min(curLec, maxLec) : maxLec;
+  const allForCourse = baseOpenExamBank.filter(q => q.c === courseCode);
+  const taught = allForCourse.filter(q => (q.lec || 1) <= capLec);
+  return taught.length >= 2 ? taught : allForCourse;
+}
+
+function startFullTechnionExam(untimed) {
+  const cfg = EXAM_PREP_CONFIG[examCourse][examMode];
+  const isEng = examCourse === 'eng';
+  const closedCount = isEng ? 10 : 8;
+  const closedPtsEach = 5;
+  const openCount = isEng ? 2 : 3;
+
+  const mcqPool = smartShuffleQuiz(getEligibleSimQuestions(examCourse, examMode, cfg.maxLec, 'mcq'));
+  const tfPool = smartShuffleQuiz(getEligibleSimQuestions(examCourse, examMode, cfg.maxLec, 'tf'));
+  const half = Math.ceil(closedCount / 2);
+  let closedPicked = [...mcqPool.slice(0, half), ...tfPool.slice(0, closedCount - Math.min(half, mcqPool.length))];
+  if (closedPicked.length < closedCount) {
+    const allPool = smartShuffleQuiz(getEligibleSimQuestions(examCourse, examMode, cfg.maxLec, 'all'));
+    const used = new Set(closedPicked.map(x => x.q));
+    for (const q of allPool) {
+      if (closedPicked.length >= closedCount) break;
+      if (!used.has(q.q)) { closedPicked.push(q); used.add(q.q); }
+    }
+  }
+  closedPicked = smartShuffleQuiz(closedPicked);
+
+  const openPool = fisherYates(getEligibleOpenQuestions(examCourse, cfg.maxLec));
+  const openPicked = openPool.slice(0, Math.min(openCount, openPool.length));
+
+  if (!closedPicked.length && !openPicked.length) {
+    showToast('אין שאלות זמינות — העלה מספר הרצאה או בטל סינון');
+    return;
+  }
+
+  stopExamSimTimer();
+  const totalSecs = (examMode === 'midterm' ? 90 : 120) * 60;
+  simReviewFilter = 'all';
+  simState = {
+    kind: 'full',
+    course: examCourse,
+    mode: examMode,
+    qType: 'full',
+    untimed: !!untimed,
+    closedPtsEach,
+    questions: closedPicked,
+    answers: new Array(closedPicked.length).fill(null),
+    flags: new Array(closedPicked.length).fill(false),
+    closedChecked: new Array(closedPicked.length).fill(false),
+    openQuestions: openPicked,
+    openUserAns: new Array(openPicked.length).fill(''),
+    openRubricChecks: openPicked.map(oq => new Array(oq.rubric.length).fill(false)),
+    openChecked: new Array(openPicked.length).fill(false),
+    openAutoStatus: new Array(openPicked.length).fill(null),
+    totalSecs,
+    secsLeft: totalSecs,
+    elapsedSecs: 0,
+    submitted: false,
+    histSavedIdx: -1,
+    timerId: null
+  };
+  startSimInterval();
+  renderExamPrep();
+  showToast('🏛️ סימולציית מבחן טכניוני מלאה התחילה — בהצלחה!');
+}
+
+function startSimInterval() {
+  if (!simState) return;
+  simState.timerId = setInterval(() => {
+    if (!simState || simState.submitted) { stopExamSimTimer(); return; }
+    simState.elapsedSecs++;
+    const el = document.getElementById('simTimerText');
+    if (simState.untimed) {
+      if (el) el.textContent = formatSimClock(simState.elapsedSecs);
+      return;
+    }
+    if (simState.secsLeft > 0) {
+      simState.secsLeft--;
+      if (el) {
+        el.textContent = formatSimClock(simState.secsLeft);
+        el.classList.toggle('low', simState.secsLeft <= 300);
+      }
+    } else {
+      submitExamSim();
+      showToast('הזמן נגמר — הבחינה הוגשה ונבדקה אוטומטית ⏱️');
+    }
+  }, 1000);
+}
+
 function startExamSim(count, qType, untimed) {
   const cfg = EXAM_PREP_CONFIG[examCourse][examMode];
   const filterType = qType || 'all';
@@ -4260,38 +4832,29 @@ function startExamSim(count, qType, untimed) {
   const totalSecs = picked.length * (filterType === 'mcq' ? 120 : 105);
   simReviewFilter = 'all';
   simState = {
+    kind: 'quiz',
     course: examCourse,
     mode: examMode,
     qType: filterType,
     untimed: !!untimed,
+    closedPtsEach: 1,
     questions: picked,
     answers: new Array(picked.length).fill(null),
     flags: new Array(picked.length).fill(false),
+    closedChecked: new Array(picked.length).fill(false),
+    openQuestions: [],
+    openUserAns: [],
+    openRubricChecks: [],
+    openChecked: [],
+    openAutoStatus: [],
     totalSecs,
     secsLeft: totalSecs,
     elapsedSecs: 0,
     submitted: false,
+    histSavedIdx: -1,
     timerId: null
   };
-  simState.timerId = setInterval(() => {
-    if (!simState || simState.submitted) { stopExamSimTimer(); return; }
-    simState.elapsedSecs++;
-    const el = document.getElementById('simTimerText');
-    if (simState.untimed) {
-      if (el) el.textContent = formatSimClock(simState.elapsedSecs);
-      return;
-    }
-    if (simState.secsLeft > 0) {
-      simState.secsLeft--;
-      if (el) {
-        el.textContent = formatSimClock(simState.secsLeft);
-        el.classList.toggle('low', simState.secsLeft <= 60);
-      }
-    } else {
-      submitExamSim();
-      showToast('הזמן נגמר — הבחינה הוגשה ונבדקה אוטומטית ⏱️');
-    }
-  }, 1000);
+  startSimInterval();
   renderExamPrep();
 }
 
@@ -4299,6 +4862,7 @@ function startCustomExamSim() {
   const cnt = Number((document.getElementById('simCustomCount') || {}).value) || 15;
   const tp = (document.getElementById('simCustomType') || {}).value || 'all';
   const untimed = ((document.getElementById('simCustomTimer') || {}).value === 'untimed');
+  if (tp === 'full') { startFullTechnionExam(untimed); return; }
   startExamSim(cnt, tp, untimed);
 }
 
@@ -4312,14 +4876,86 @@ function pickSimAnswer(idx, val) {
   renderExamPrep();
 }
 
+function checkClosedSimQ(idx) {
+  if (!simState) return;
+  simState.closedChecked[idx] = true;
+  renderExamPrep();
+}
+
+function setOpenUserAns(oIdx, val) {
+  if (!simState || !simState.openUserAns) return;
+  simState.openUserAns[oIdx] = val;
+}
+
+function checkOpenSimQ(oIdx) {
+  if (!simState || !simState.openQuestions[oIdx]) return;
+  const oq = simState.openQuestions[oIdx];
+  const ans = simState.openUserAns[oIdx] || '';
+  const status = checkOpenFinalAnswer(ans, oq.accepted);
+  simState.openChecked[oIdx] = true;
+  simState.openAutoStatus[oIdx] = status;
+  // Auto-award the final-step rubric item when auto-checked answer matches!
+  if (status === true && oq.rubric && oq.rubric.length) {
+    simState.openRubricChecks[oIdx][oq.rubric.length - 1] = true;
+    showToast('✅ תשובה סופית מדויקת! סמן גם את שלבי הדרך שלך במחוון');
+  } else if (status === false) {
+    showToast('🔍 התשובה הסופית שונה — השווה לפתרון המלא וסמן ניקוד חלקי על הדרך');
+  } else {
+    showToast('📋 נפתח פתרון מלא ומחוון ניקוד לבדיקה');
+  }
+  syncLiveSimHistory();
+  renderExamPrep();
+}
+
+function toggleOpenRubric(oIdx, rIdx) {
+  if (!simState || !simState.openRubricChecks[oIdx]) return;
+  simState.openRubricChecks[oIdx][rIdx] = !simState.openRubricChecks[oIdx][rIdx];
+  syncLiveSimHistory();
+  renderExamPrep();
+}
+
+function markOpenFull(oIdx, full) {
+  if (!simState || !simState.openRubricChecks[oIdx]) return;
+  simState.openRubricChecks[oIdx] = simState.openRubricChecks[oIdx].map(() => !!full);
+  syncLiveSimHistory();
+  renderExamPrep();
+}
+
+function computeExamScore(st) {
+  if (!st) return { grade: 0, closedPts: 0, closedMax: 0, openPts: 0, openMax: 0, correctClosed: 0 };
+  const ptsEach = st.kind === 'full' ? (st.closedPtsEach || 5) : 1;
+  const correctClosed = st.questions.filter((q, i) => st.answers[i] === q.ans).length;
+  const closedPts = correctClosed * ptsEach;
+  const closedMax = st.questions.length * ptsEach;
+  let openPts = 0, openMax = 0;
+  (st.openQuestions || []).forEach((oq, oi) => {
+    openMax += oq.pts;
+    (oq.rubric || []).forEach((r, ri) => {
+      if (st.openRubricChecks[oi] && st.openRubricChecks[oi][ri]) openPts += r.pts;
+    });
+  });
+  const totalMax = closedMax + openMax;
+  const grade = totalMax ? Math.round(((closedPts + openPts) / totalMax) * 100) : 0;
+  return { grade, closedPts, closedMax, openPts, openMax, correctClosed };
+}
+
+function syncLiveSimHistory() {
+  if (!simState || !simState.submitted || simState.histSavedIdx !== 0 || !simHistory.length) return;
+  const sc = computeExamScore(simState);
+  simHistory[0].grade = sc.grade;
+  simHistory[0].closedPts = sc.closedPts;
+  simHistory[0].openPts = sc.openPts;
+  storeSet('tech_sim_history', JSON.stringify(simHistory));
+}
+
 function toggleSimFlag(idx) {
   if (!simState || simState.submitted) return;
   simState.flags[idx] = !simState.flags[idx];
   renderExamPrep();
 }
 
-function scrollToSimQ(idx) {
-  const el = document.getElementById('simQ_' + idx);
+function scrollToSimQ(idStr) {
+  const el = document.getElementById(idStr);
   if (el && typeof el.scrollIntoView === 'function') {
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -4358,24 +4994,37 @@ function submitExamSim() {
   stopExamSimTimer();
   simState.submitted = true;
   simReviewFilter = 'all';
-  let correctCnt = 0;
   simState.questions.forEach((q, i) => {
     const ok = simState.answers[i] === q.ans;
-    if (ok) correctCnt++;
     recordQuizAttempt(q, ok);
   });
-  const grade = Math.round((correctCnt / simState.questions.length) * 100);
+  // Auto-check all Part B open final answers on submission!
+  (simState.openQuestions || []).forEach((oq, oi) => {
+    simState.openChecked[oi] = true;
+    const status = checkOpenFinalAnswer(simState.openUserAns[oi] || '', oq.accepted);
+    simState.openAutoStatus[oi] = status;
+    if (status === true && oq.rubric && oq.rubric.length) {
+      simState.openRubricChecks[oi][oq.rubric.length - 1] = true;
+    }
+  });
+  const sc = computeExamScore(simState);
   simHistory.unshift({
     date: new Date().toLocaleDateString('he-IL'),
     course: simState.course,
     mode: simState.mode,
     qType: simState.qType,
-    grade,
-    correct: correctCnt,
+    kind: simState.kind,
+    grade: sc.grade,
+    correct: sc.correctClosed,
     total: simState.questions.length,
+    closedPts: sc.closedPts,
+    closedMax: sc.closedMax,
+    openPts: sc.openPts,
+    openMax: sc.openMax,
     secs: simState.elapsedSecs
   });
   if (simHistory.length > 20) simHistory = simHistory.slice(0, 20);
+  simState.histSavedIdx = 0;
   storeSet('tech_sim_history', JSON.stringify(simHistory));
   renderExamPrep();
 }
@@ -4390,6 +5039,18 @@ function saveAllSimMistakes() {
         course: COURSE_NAMES[q.c] || q.c,
         topic: q.q,
         lesson: ansNote + q.exp,
+        date: new Date().toLocaleDateString('he-IL')
+      });
+      added++;
+    }
+  });
+  (simState.openQuestions || []).forEach((oq, oi) => {
+    const earned = oq.rubric.reduce((s, r, ri) => s + (simState.openRubricChecks[oi][ri] ? r.pts : 0), 0);
+    if (earned < oq.pts) {
+      mistakes.unshift({
+        course: COURSE_NAMES[oq.c] || oq.c,
+        topic: `[שאלה פתוחה] ${oq.tag}: ${oq.q.split('\n')[0]}`,
+        lesson: oq.solution.split('\n').slice(0, 2).join(' '),
         date: new Date().toLocaleDateString('he-IL')
       });
       added++;
@@ -4415,6 +5076,64 @@ function toggleSimDeep(i) {
   if (el) el.classList.toggle('open');
 }
 
+function renderOpenQuestionCard(oq, oi, isSubmitted) {
+  const padKey = `sim_open_${oq.id}`;
+  const checked = isSubmitted || !!simState.openChecked[oi];
+  const autoSt = simState.openAutoStatus[oi];
+  const earned = oq.rubric.reduce((s, r, ri) => s + (simState.openRubricChecks[oi][ri] ? r.pts : 0), 0);
+  const solLines = (oq.solution || '').split('\n').filter(Boolean).map(l => `<p>${formatMath(l)}</p>`).join('');
+  const qLines = (oq.q || '').split('\n').filter(Boolean).map(l => `<div style="margin-bottom:4px;">${formatMath(l)}</div>`).join('');
+  const autoBadge = autoSt === true
+    ? '<span class="badge" style="background:var(--ok-soft); color:var(--ok-text);">✅ תשובה סופית נכונה אוטומטית!</span>'
+    : autoSt === false
+      ? '<span class="badge" style="background:var(--bad-soft); color:var(--bad-text);">❌ תשובה סופית לא תואמת — בדוק דרך במחוון</span>'
+      : '';
+
+  return `
+    <div class="sim-q-card ${checked ? (earned === oq.pts ? 'rev-ok' : earned > 0 ? 'selected' : 'rev-bad') : ''}" id="simOpen_${oi}">
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap; align-items:center;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <span class="badge badge-kind">✍️ שאלה פתוחה ${oi + 1} (${oq.pts} נק')</span>
+          <span class="badge badge-alg">${esc(oq.tag)}</span>
+          ${checked ? `<span class="badge" style="background:var(--primary-soft); color:var(--primary);">ניקוד במחוון: ${earned} / ${oq.pts}</span>` : ''}
+        </div>
+        <button class="btn btn-sm btn-ok" onclick="checkOpenSimQ(${oi})">${checked ? '🔄 בדוק שוב' : '✅ בדוק שאלה זו'}</button>
+      </div>
+      <div style="font-weight:600; font-size:15.5px; margin-bottom:8px;">${qLines}</div>
+
+      ${buildPadHtml(padKey, { defaultHeight: 320, checkFn: `checkOpenSimQ(${oi})`, checkLabel: '✅ בדוק תרגיל' })}
+
+      <div class="open-ans-row">
+        <input type="text" value="${esc(simState.openUserAns[oi] || '')}" oninput="setOpenUserAns(${oi}, this.value)" placeholder="${esc(oq.answerHint || 'הקלד תשובה סופית לבדיקה אוטומטית...')}" />
+        <button class="btn btn-sm btn-ok" onclick="checkOpenSimQ(${oi})">✅ בדוק תשובה סופית + פתח פתרון</button>
+        ${autoBadge}
+      </div>
+
+      ${checked ? `
+        <div class="rubric-box">
+          <div class="row-between" style="margin-bottom:8px; gap:8px;">
+            <strong style="font-size:14px;">📋 מחוון ניקוד אוטומטי (${earned} / ${oq.pts} נק') — סמן את השלבים שכתבת נכון בדף:</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-ok" onclick="markOpenFull(${oi}, true)">✅ פתרון מלא (${oq.pts}/${oq.pts})</button>
+              <button class="btn btn-sm" onclick="markOpenFull(${oi}, false)">איפוס</button>
+            </div>
+          </div>
+          ${oq.rubric.map((r, ri) => {
+            const on = !!simState.openRubricChecks[oi][ri];
+            return `
+              <div class="rubric-item ${on ? 'checked' : ''}" onclick="toggleOpenRubric(${oi}, ${ri})">
+                <span>${on ? '✅' : '⬜'} ${formatMath(r.text)}</span>
+                <span class="badge" style="flex-shrink:0;">+${r.pts} נק'</span>
+              </div>`;
+          }).join('')}
+          <div class="deep-box open" style="margin-top:12px;">
+            <div style="font-weight:700; color:var(--text); margin-bottom:6px;">📖 פתרון מלא לדוגמה:</div>
+            <div class="deep-lines">${solLines}</div>
+          </div>
+        </div>` : ''}
+    </div>`;
+}
+
 function renderExamPrep() {
   const picker = document.getElementById('examCoursePicker');
   if (!picker) return;
@@ -4435,6 +5154,7 @@ function renderExamPrep() {
   const eligibleQs = getEligibleSimQuestions(examCourse, examMode, spec.maxLec, 'all');
   const eligibleMcq = eligibleQs.filter(isMcq);
   const eligibleTf = eligibleQs.filter(q => !isMcq(q));
+  const eligibleOpen = getEligibleOpenQuestions(examCourse, spec.maxLec);
 
   const visibleChecklist = examOnlyTaught
     ? spec.checklist.filter(item => item.lec <= curLec)
@@ -4448,18 +5168,19 @@ function renderExamPrep() {
   // Simulator HTML
   let simHtml = '';
   if (simState && simState.course === examCourse && simState.mode === examMode) {
+    const isFull = simState.kind === 'full';
     if (!simState.submitted) {
       const answeredCnt = simState.answers.filter(a => a !== null).length;
       const flaggedCnt = simState.flags.filter(Boolean).length;
-      const typeLabel = simState.qType === 'mcq' ? 'אמריקאי בסגנון מבחן' : simState.qType === 'tf' ? 'נכון / לא נכון' : 'משולב';
+      const typeLabel = isFull ? `מבחן טכניוני מלא (100 נק' • סגורות + פתוחות)` : (simState.qType === 'mcq' ? 'אמריקאי בסגנון מבחן' : simState.qType === 'tf' ? 'נכון / לא נכון' : 'משולב');
       simHtml = `
         <div class="sim-banner">
           <div>
-            <strong>⏱️ סימולציית מבחן פעילה (${typeLabel} • ${simState.questions.length} שאלות)</strong>
-            <div class="muted" style="font-size:12.5px;">ענית על <strong>${answeredCnt}</strong> / ${simState.questions.length}${flaggedCnt ? ` • 🚩 ${flaggedCnt} מסומנות לבדיקה` : ''} • בלי ספוילרים עד ההגשה</div>
+            <strong>⏱️ ${typeLabel}</strong>
+            <div class="muted" style="font-size:12.5px;">חלק א': ענית על <strong>${answeredCnt}</strong> / ${simState.questions.length}${isFull ? ` • חלק ב': ${simState.openQuestions.length} שאלות פתוחות עם דף אייפד` : ''}${flaggedCnt ? ` • 🚩 ${flaggedCnt} מסומנות` : ''}</div>
           </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span class="sim-timer ${!simState.untimed && simState.secsLeft <= 60 ? 'low' : ''}" id="simTimerText" title="${simState.untimed ? 'זמן שחלף' : 'זמן שנותר'}">${formatSimClock(simState.untimed ? simState.elapsedSecs : simState.secsLeft)}</span>
+            <span class="sim-timer ${!simState.untimed && simState.secsLeft <= 300 ? 'low' : ''}" id="simTimerText">${formatSimClock(simState.untimed ? simState.elapsedSecs : simState.secsLeft)}</span>
             <button class="btn btn-primary btn-sm" onclick="submitExamSim()">✅ הגש ובדוק מבחן</button>
             <button class="btn btn-sm" onclick="closeExamSim()">ביטול</button>
           </div>
@@ -4467,43 +5188,74 @@ function renderExamPrep() {
         <div class="sim-nav-strip" aria-label="מפת שאלות במבחן">
           ${simState.questions.map((_, i) => {
             const cls = simState.flags[i] ? 'flagged' : simState.answers[i] !== null ? 'ans' : '';
-            return `<button class="sim-nav-dot ${cls}" onclick="scrollToSimQ(${i})" title="קפוץ לשאלה ${i + 1}">${i + 1}${simState.flags[i] ? '🚩' : simState.answers[i] !== null ? '✓' : ''}</button>`;
+            return `<button class="sim-nav-dot ${cls}" onclick="scrollToSimQ('simQ_${i}')" title="קפוץ לשאלה ${i + 1}">${i + 1}${simState.flags[i] ? '🚩' : simState.answers[i] !== null ? '✓' : ''}</button>`;
+          }).join('')}
+          ${(simState.openQuestions || []).map((_, oi) => {
+            const cls = simState.openChecked[oi] ? 'ans' : '';
+            return `<button class="sim-nav-dot ${cls}" onclick="scrollToSimQ('simOpen_${oi}')" title="שאלה פתוחה ${oi + 1}">פ${oi + 1}✍️</button>`;
           }).join('')}
         </div>
+
+        ${isFull ? `<div class="exam-part-hdr"><span>חלק א' — שאלות סגורות (${simState.questions.length} שאלות × ${simState.closedPtsEach} נק' = ${simState.questions.length * simState.closedPtsEach} נק')</span><span class="badge">בדיקה אוטומטית</span></div>` : ''}
         ${simState.questions.map((q, i) => {
           const mcq = isMcq(q);
+          const padKey = 'sim_closed_' + i;
+          const padOpen = !!padOpenMap[padKey];
+          const instantChecked = !!simState.closedChecked[i];
+          const okNow = simState.answers[i] === q.ans;
           const optsHtml = mcq
-            ? `<div class="mcq-list" style="margin-bottom:0;">${q.options.map((opt, optIdx) => `
-                <button class="mcq-opt ${simState.answers[i] === optIdx ? 'selected' : ''}" onclick="pickSimAnswer(${i}, ${optIdx})">
+            ? `<div class="mcq-list" style="margin-bottom:0;">${q.options.map((opt, optIdx) => {
+                let cls = simState.answers[i] === optIdx ? 'selected' : '';
+                if (instantChecked) {
+                  if (optIdx === q.ans) cls = 'correct';
+                  else if (optIdx === simState.answers[i] && !okNow) cls = 'wrong';
+                }
+                return `<button class="mcq-opt ${cls}" onclick="pickSimAnswer(${i}, ${optIdx})">
                   <span class="mcq-letter">${HEB_OPT[optIdx] || (optIdx + 1)}</span>
                   <span class="mcq-text">${formatMath(opt)}</span>
-                </button>`).join('')}</div>`
+                </button>`;
+              }).join('')}</div>`
             : `<div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="btn btn-sm ${simState.answers[i] === true ? 'btn-primary' : ''}" onclick="pickSimAnswer(${i}, true)">✅ כן / נכון</button>
                 <button class="btn btn-sm ${simState.answers[i] === false ? 'btn-primary' : ''}" onclick="pickSimAnswer(${i}, false)">❌ לא / לא נכון</button>
               </div>`;
           return `
-            <div class="sim-q-card ${simState.answers[i] !== null ? 'selected' : ''}" id="simQ_${i}">
+            <div class="sim-q-card ${instantChecked ? (okNow ? 'rev-ok' : 'rev-bad') : (simState.answers[i] !== null ? 'selected' : '')}" id="simQ_${i}">
               <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap; align-items:center;">
                 <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                  <span class="badge badge-alg">שאלה ${i + 1} / ${simState.questions.length} (הרצאה ${q.lec || 1})</span>
+                  <span class="badge badge-alg">שאלה ${i + 1}${isFull ? ` (${simState.closedPtsEach} נק')` : ` / ${simState.questions.length}`} • הרצאה ${q.lec || 1}</span>
                   <span class="badge ${mcq ? 'badge-kind' : ''}">${mcq ? '📝 אמריקאית' : '✅❌ נכון / לא נכון'}</span>
-                  ${simState.answers[i] !== null ? '<span class="badge" style="background:var(--ok-soft); color:var(--ok-text);">נענתה ✓</span>' : ''}
                 </div>
-                <button class="btn btn-sm ${simState.flags[i] ? 'btn-warn' : ''}" onclick="toggleSimFlag(${i})">${simState.flags[i] ? '🚩 מסומנת לבדיקה' : '🏳️ סמן לבדיקה'}</button>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-sm ${padOpen ? 'btn-primary' : ''}" onclick="toggleSimClosedPad(${i})">✍️ דף חישובים</button>
+                  <button class="btn btn-sm btn-ok" onclick="checkClosedSimQ(${i})">✅ בדוק</button>
+                  <button class="btn btn-sm ${simState.flags[i] ? 'btn-warn' : ''}" onclick="toggleSimFlag(${i})">${simState.flags[i] ? '🚩 מסומנת' : '🏳️ סמן'}</button>
+                </div>
               </div>
               <div style="font-weight:600; font-size:15.5px; margin-bottom:10px;">${formatMath(q.q)}</div>
               ${optsHtml}
+              ${padOpen ? buildPadHtml(padKey, { defaultHeight: 220, checkFn: `checkClosedSimQ(${i})`, checkLabel: '✅ בדוק שאלה' }) : ''}
+              ${instantChecked ? `
+                <div class="callout ${okNow ? 'callout-ok' : 'callout-bad'}" style="margin-top:10px;">
+                  <strong>${okNow ? '✅ מדויק!' : '❌ שים לב — תשובה נכונה: ' + formatMath(formatAnswerText(q, q.ans))}</strong><br>${formatMath(q.exp)}
+                </div>` : ''}
             </div>`;
         }).join('')}
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
-          <span class="muted" style="font-size:13px;">${answeredCnt < simState.questions.length ? `⚠️ נותרו ${simState.questions.length - answeredCnt} שאלות ללא מענה` : '✅ ענית על כל השאלות — מוכן לבדיקה!'}</span>
-          <button class="btn btn-primary" onclick="submitExamSim()">✅ הגש ובדוק מבחן (קבל ציון וניתוח)</button>
+
+        ${isFull && simState.openQuestions.length ? `
+          <div class="exam-part-hdr"><span>חלק ב' — שאלות פתוחות טכניוניות (${simState.openQuestions.length} שאלות • ${simState.openQuestions.reduce((s, x) => s + x.pts, 0)} נק')</span><span class="badge">✍️ דף GoodNotes לאייפד + מחוון אוטומטי</span></div>
+          ${simState.openQuestions.map((oq, oi) => renderOpenQuestionCard(oq, oi, false)).join('')}
+        ` : ''}
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <span class="muted" style="font-size:13px;">${answeredCnt < simState.questions.length ? `⚠️ נותרו ${simState.questions.length - answeredCnt} שאלות סגורות ללא מענה` : '✅ ענית על כל השאלות הסגורות — מוכן להגשה ובדיקה!'}</span>
+          <button class="btn btn-primary" onclick="submitExamSim()">✅ הגש ובדוק מבחן מלא (קבל ציון וניתוח)</button>
         </div>`;
     } else {
       // === COMPREHENSIVE AUTO-GRADING REPORT ===
+      const sc = computeExamScore(simState);
       const totalQ = simState.questions.length;
-      const correctCnt = simState.questions.filter((q, i) => simState.answers[i] === q.ans).length;
+      const correctCnt = sc.correctClosed;
       const unansweredCnt = simState.answers.filter(a => a === null).length;
       const wrongCnt = totalQ - correctCnt;
       const flaggedCnt = simState.flags.filter(Boolean).length;
@@ -4512,11 +5264,10 @@ function renderExamPrep() {
       const mcqOk = mcqQs.filter(x => simState.answers[x.i] === x.q.ans).length;
       const tfOk = tfQs.filter(x => simState.answers[x.i] === x.q.ans).length;
 
-      const grade = Math.round((correctCnt / totalQ) * 100);
+      const grade = sc.grade;
       const gradeCls = grade >= 90 ? 'score-high' : grade >= 75 ? 'score-mid' : grade >= 55 ? 'score-warn' : 'score-low';
-      const verdict = grade >= 90 ? '🏆 הצטיינות! מוכנות גבוהה מאוד לבחינה' : grade >= 75 ? '✅ טוב מאוד! סגור את הטעויות הבודדות ותגיע ל-90+' : grade >= 55 ? '👍 עובר — יש כמה משפטים שדורשים חיזוק לפני המבחן' : '⚠️ מתחת לעובר (55) — עבור על הניתוח לפי משפטים ותרגל ניסוחים נוספים';
+      const verdict = grade >= 90 ? '🏆 הצטיינות! מוכנות גבוהה מאוד לבחינה' : grade >= 75 ? '✅ טוב מאוד! סגור את הטעויות הבודדות ותגיע ל-90+' : grade >= 55 ? '👍 עובר — יש כמה משפטים שדורשים חיזוק לפני המבחן' : (isFull && sc.openPts === 0 ? '📋 סמן את שלבי הדרך שפתרת בשאלות הפתוחות למטה — הציון מתעדכן בזמן אמת!' : '⚠️ מתחת לעובר (55) — עבור על הניתוח לפי משפטים ותרגל ניסוחים נוספים');
 
-      // Per-theorem / per-topic diagnostic breakdown
       const byTopic = {};
       simState.questions.forEach((q, i) => {
         const ok = simState.answers[i] === q.ans;
@@ -4541,10 +5292,11 @@ function renderExamPrep() {
           <div style="display:flex; align-items:center; gap:14px;">
             <div class="score-ring ${gradeCls}" style="font-size:24px; padding:10px 16px;">${grade}</div>
             <div>
-              <strong style="font-size:16px;">דוח בדיקת מבחן: ${correctCnt} / ${totalQ} נכונות (${grade}%)</strong>
+              <strong style="font-size:16px;">${isFull ? `ציון מבחן טכניוני: ${sc.closedPts + sc.openPts} / ${sc.closedMax + sc.openMax} (${grade})` : `דוח בדיקת מבחן: ${correctCnt} / ${totalQ} נכונות (${grade}%)`}</strong>
               <div class="muted" style="font-size:13px; margin-top:2px;">${verdict}</div>
               <div class="metric-row" style="margin-top:8px;">
                 <span class="metric-chip">⏱️ זמן פתרון: ${formatSimClock(simState.elapsedSecs)}</span>
+                ${isFull ? `<span class="metric-chip">חלק א' (סגורות): ${sc.closedPts}/${sc.closedMax}</span><span class="metric-chip">חלק ב' (פתוחות): ${sc.openPts}/${sc.openMax}</span>` : ''}
                 ${mcqQs.length ? `<span class="metric-chip">📝 אמריקאיות: ${mcqOk}/${mcqQs.length}</span>` : ''}
                 ${tfQs.length ? `<span class="metric-chip">✅❌ נכון/לא נכון: ${tfOk}/${tfQs.length}</span>` : ''}
                 ${unansweredCnt ? `<span class="metric-chip">⬜ לא נענו: ${unansweredCnt}</span>` : ''}
@@ -4552,14 +5304,19 @@ function renderExamPrep() {
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            ${wrongCnt > 0 ? `<button class="btn btn-warn btn-sm" onclick="saveAllSimMistakes()">📝 שמור ${wrongCnt} טעויות ליומן</button>` : ''}
-            <button class="btn btn-primary btn-sm" onclick="startExamSim(${totalQ}, '${simState.qType || 'all'}', ${!!simState.untimed})">🔁 סימולציה חדשה</button>
+            <button class="btn btn-warn btn-sm" onclick="saveAllSimMistakes()">📝 שמור טעויות ליומן</button>
+            <button class="btn btn-primary btn-sm" onclick="${isFull ? `startFullTechnionExam(${!!simState.untimed})` : `startExamSim(${totalQ}, '${simState.qType || 'all'}', ${!!simState.untimed})`}">🔁 סימולציה חדשה</button>
             <button class="btn btn-sm" onclick="closeExamSim()">סגור דוח</button>
           </div>
         </div>
 
-        <div class="callout ${wrongCnt === 0 ? 'callout-ok' : 'callout-warn'}" style="margin:0 0 14px 0;">
-          <strong>📊 ניתוח בדיקה לפי משפטים / נושאים (מהחלש לחזק):</strong>
+        ${isFull && simState.openQuestions.length ? `
+          <div class="exam-part-hdr"><span>חלק ב' — בדיקת שאלות פתוחות ומחוון ניקוד (${sc.openPts} / ${sc.openMax} נק')</span><span class="badge">הציון למעלה מתעדכן בזמן אמת ✓</span></div>
+          ${simState.openQuestions.map((oq, oi) => renderOpenQuestionCard(oq, oi, true)).join('')}
+        ` : ''}
+
+        <div class="callout ${wrongCnt === 0 ? 'callout-ok' : 'callout-warn'}" style="margin:14px 0;">
+          <strong>📊 ניתוח בדיקת חלק א' לפי משפטים / נושאים (מהחלש לחזק):</strong>
           <div class="sim-diag-list">
             ${diagRows.map(d => {
               const pct = Math.round((d.ok / d.total) * 100);
@@ -4577,7 +5334,7 @@ function renderExamPrep() {
         </div>
 
         <div class="row-between" style="margin-bottom:10px; gap:8px;">
-          <strong style="font-size:14.5px;">🔍 בדיקה מפורטת שאלה־אחר־שאלה:</strong>
+          <strong style="font-size:14.5px;">🔍 בדיקה מפורטת חלק א' (שאלות סגורות):</strong>
           <div class="seg-group">
             <button class="seg-btn ${simReviewFilter === 'all' ? 'active' : ''}" onclick="setSimReviewFilter('all')">הכל (${totalQ})</button>
             <button class="seg-btn ${simReviewFilter === 'wrong' ? 'active' : ''}" onclick="setSimReviewFilter('wrong')">❌ שגויות (${wrongCnt})</button>
@@ -4609,40 +5366,46 @@ function renderExamPrep() {
     const courseHist = simHistory.filter(h => h.course === examCourse).slice(0, 6);
     const maxAmq = Math.min(12, eligibleMcq.length);
     const maxMid = Math.min(15, eligibleQs.length);
-    const maxFull = Math.min(20, eligibleQs.length);
+    const isEng = examCourse === 'eng';
     simHtml = `
       <div>
         <div class="row-between" style="gap:10px;">
           <div>
             <h3 style="margin:0 0 4px 0;">⏱️ מרכז סימולציות מבחן ובדיקה אוטומטית</h3>
             <p class="muted" style="margin:0; font-size:13.5px;">
-              זמינות כרגע <strong>${eligibleQs.length}</strong> שאלות (<strong>${eligibleMcq.length}</strong> אמריקאיות בסגנון מבחן + <strong>${eligibleTf.length}</strong> נכון/לא נכון) ${examOnlyTaught ? `• מסונן עד הרצאה ${Math.min(curLec, spec.maxLec)}` : `• כל חומר הבחינה עד הרצאה ${spec.maxLec}`}.
+              זמינות כרגע <strong>${eligibleQs.length}</strong> שאלות סגורות (<strong>${eligibleMcq.length}</strong> אמריקאיות + <strong>${eligibleTf.length}</strong> נכון/לא נכון) + <strong>${eligibleOpen.length}</strong> שאלות פתוחות טכניוניות מלאות עם דף אייפד ומחוון ניקוד!
             </p>
           </div>
         </div>
 
         <div class="sim-preset-grid">
-          <button class="sim-preset-btn" onclick="startExamSim(${Math.min(5, eligibleQs.length)}, 'all', false)">
-            <strong>⚡ מיני־בוחן מהיר</strong>
-            <span class="muted" style="font-size:12.5px;">${Math.min(5, eligibleQs.length)} שאלות משולבות • ~9 דק'</span>
+          <button class="sim-preset-btn featured" onclick="startFullTechnionExam(false)">
+            <strong>🏛️ מבחן טכניוני מלא (100 נק')</strong>
+            <span class="muted" style="font-size:12.5px;">${isEng ? "חלק א': 10 סגורות (50 נק') + חלק ב': 2 פתוחות (50 נק')" : "חלק א': 8 סגורות (40 נק') + חלק ב': 3 פתוחות (60 נק')"} • ✍️ GoodNotes לאייפד + בודק אוטומטי</span>
+          </button>
+          <button class="sim-preset-btn" onclick="startFullTechnionExam(true)">
+            <strong>🧘 מבחן טכניוני מלא (ללא טיימר)</strong>
+            <span class="muted" style="font-size:12.5px;">אותו מבנה 100 נק' (סגורות + פתוחות + אייפד) בקצב שלך</span>
           </button>
           ${eligibleMcq.length ? `
-          <button class="sim-preset-btn featured" onclick="startExamSim(${maxAmq}, 'mcq', false)">
-            <strong>📝 מבחן אמריקאי (סגנון בחינה)</strong>
-            <span class="muted" style="font-size:12.5px;">${maxAmq} שאלות א'–ד' • ${maxAmq * 2} דק'</span>
+          <button class="sim-preset-btn" onclick="startExamSim(${maxAmq}, 'mcq', false)">
+            <strong>📝 מבחן אמריקאי בלבד (א'–ד')</strong>
+            <span class="muted" style="font-size:12.5px;">${maxAmq} שאלות • ${maxAmq * 2} דק' • בדיקה אוטומטית 100%</span>
           </button>` : ''}
-          <button class="sim-preset-btn featured" onclick="startExamSim(${maxMid}, 'all', false)">
-            <strong>🎯 סימולציית בוחן אמצע מלאה</strong>
-            <span class="muted" style="font-size:12.5px;">${maxMid} שאלות משולבות • ~${Math.round(maxMid * 1.75)} דק'</span>
-          </button>
-          <button class="sim-preset-btn" onclick="startExamSim(${maxFull}, 'all', false)">
-            <strong>🏆 סימולציית מבחן מקיפה</strong>
-            <span class="muted" style="font-size:12.5px;">${maxFull} שאלות + דוח ציון וניתוח משפטים</span>
+          <button class="sim-preset-btn" onclick="startExamSim(${maxMid}, 'all', false)">
+            <strong>⚡ בליץ שאלות סגורות (${maxMid})</strong>
+            <span class="muted" style="font-size:12.5px;">${maxMid} שאלות משולבות + ניתוח משפטים חלשים</span>
           </button>
         </div>
 
         <div class="sim-custom-row">
           <strong style="font-size:13px;">⚙️ התאמה אישית:</strong>
+          <select id="simCustomType">
+            <option value="full">🏛️ מבחן טכניוני מלא (סגורות + פתוחות)</option>
+            <option value="all">שאלות סגורות משולבות</option>
+            <option value="mcq">אמריקאיות בלבד (א'–ד')</option>
+            <option value="tf">נכון / לא נכון בלבד</option>
+          </select>
           <select id="simCustomCount">
             <option value="5">5 שאלות</option>
             <option value="10">10 שאלות</option>
@@ -4650,14 +5413,9 @@ function renderExamPrep() {
             <option value="20">20 שאלות</option>
             <option value="25">25 שאלות</option>
           </select>
-          <select id="simCustomType">
-            <option value="all">משולב (אמריקאי + נכון/לא נכון)</option>
-            <option value="mcq">אמריקאיות בלבד (א'–ד')</option>
-            <option value="tf">נכון / לא נכון בלבד</option>
-          </select>
           <select id="simCustomTimer">
             <option value="timed">⏱️ על זמן (מצב מבחן)</option>
-            <option value="untimed">🧘 ללא לחץ זמן (בדיקה מלאה בסוף)</option>
+            <option value="untimed">🧘 ללא לחץ זמן</option>
           </select>
           <button class="btn btn-primary btn-sm" onclick="startCustomExamSim()">▶ התחל סימולציה</button>
         </div>
@@ -4671,12 +5429,13 @@ function renderExamPrep() {
             <div style="display:flex; flex-direction:column; gap:6px;">
               ${courseHist.map(h => {
                 const cCls = h.grade >= 85 ? 'background:var(--ok-soft); color:var(--ok-text);' : h.grade >= 55 ? 'background:var(--warn-soft); color:var(--warn-text);' : 'background:var(--bad-soft); color:var(--bad-text);';
+                const modeLbl = h.kind === 'full' ? '🏛️ מבחן מלא (סגורות+פתוחות)' : (h.qType === 'mcq' ? 'אמריקאי' : h.qType === 'tf' ? 'נכון/לא נכון' : 'משולב');
                 return `
                   <div class="sim-hist-row">
-                    <span>${esc(h.date)} • ${h.mode === 'midterm' ? 'בוחן אמצע' : 'מבחן סוף'} • ${h.qType === 'mcq' ? 'אמריקאי' : h.qType === 'tf' ? 'נכון/לא נכון' : 'משולב'}</span>
+                    <span>${esc(h.date)} • ${h.mode === 'midterm' ? 'בוחן אמצע' : 'מבחן סוף'} • ${modeLbl}</span>
                     <div style="display:flex; gap:8px; align-items:center;">
                       <span class="muted">⏱️ ${formatSimClock(h.secs || 0)}</span>
-                      <span class="badge" style="${cCls}">ציון ${h.grade} (${h.correct}/${h.total})</span>
+                      <span class="badge" style="${cCls}">ציון ${h.grade}${h.kind === 'full' ? ` (א': ${h.closedPts}/${h.closedMax}, ב': ${h.openPts}/${h.openMax})` : ` (${h.correct}/${h.total})`}</span>
                     </div>
                   </div>`;
               }).join('')}
@@ -4746,6 +5505,7 @@ function renderExamPrep() {
       </div>
     </div>
   `;
+  mountAllPads();
 }
 
 // Initialize Readiness & Exam Prep AFTER all configs and state variables are declared
@@ -4769,6 +5529,9 @@ async function loadLiveData() {
     if (Array.isArray(d.quizData) && d.quizData.length) {
       baseQuizData = d.quizData;
       updateQuizSetFilter();
+    }
+    if (Array.isArray(d.openExamBank) && d.openExamBank.length) {
+      baseOpenExamBank = d.openExamBank;
     }
     if (Array.isArray(d.allCards) && d.allCards.length) {
       allCards = d.allCards;
