@@ -1,0 +1,32 @@
+{
+  "name": "Technion Hub — פלטפורמת לימודים ותכנון תואר",
+  "short_name": "Technion Hub",
+  "description": "פלטפורמת לימודים לטכניון — תרגול שאלות עם Apple Pencil, סימולציות מבחן, מערכת CheeseFork ו־Moodle (עובד גם אופליין באייפד).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "he",
+  "background_color": "#0e1014",
+  "theme_color": "#0e1014",
+  "icons": [
+    {
+      "src": "./icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
