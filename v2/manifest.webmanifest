@@ -1,7 +1,7 @@
 {
   "name": "Technion Hub — פלטפורמת לימודים ותכנון תואר",
   "short_name": "Technion Hub",
-  "description": "פלטפורמת לימודים לטכניון — תרגול שאלות עם Apple Pencil, סימולציות מבחן, מערכת CheeseFork ו־Moodle (עובד גם אופליין באייפד).",
+  "description": "פלטפורמת הלימודים לסטודנטים בטכניון — תרגול שאלות ודף פתרון ל־Apple Pencil, סימולציות מבחן, מערכת שעות וסנכרון מודל (זמין גם ללא חיבור לאינטרנט).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

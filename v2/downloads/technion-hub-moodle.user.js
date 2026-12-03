@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Technion Hub — סנכרון Moodle אוטומטי (כולל הגשות)
+// @name         Technion Hub — חיבור אוטומטי למודל (כולל הגשות)
 // @namespace    https://saharkandel1-maker.github.io/technion-study-hub/v2/
-// @version      1.4.0
-// @description  שואב אוטומטית קורסים, מטלות, סטטוס הגשות וציונים מ־Moodle הטכניון אל Technion Hub v2 — בלחיצה אחת, ללא ZIP וללא Drive.
+// @version      1.6.0
+// @description  מעדכן אוטומטית קורסים, מטלות, מצב הגשות וציונים ממודל הטכניון אל Technion Hub בלחיצה אחת.
 // @match        https://moodle.technion.ac.il/*
 // @match        https://moodle24.technion.ac.il/*
 // @match        https://moodle25.technion.ac.il/*
@@ -60,12 +60,12 @@
   async function syncToTechnionHub(btn) {
     const sesskey = (window.M && window.M.cfg && window.M.cfg.sesskey) || '';
     if (!sesskey) {
-      alert('התחבר קודם ל־Moodle ונסה שוב.');
+      alert('התחבר קודם למודל הטכניון ונסה שוב.');
       return;
     }
     if (btn) {
       btn.disabled = true;
-      btn.textContent = 'שואב קורסים והגשות...';
+      btn.textContent = 'מעדכן קורסים והגשות...';
     }
     const origin = location.origin;
     const now = new Date();
