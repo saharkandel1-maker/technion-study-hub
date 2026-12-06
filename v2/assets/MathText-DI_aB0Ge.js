@@ -1,1 +1,0 @@
-import{r as n,j as e}from"./index-s7jCOrlQ.js";import{f as a}from"./mathTypeset-DhaFfl8G.js";const p=({text:r,block:o=!1,className:t})=>{const s=n.useMemo(()=>a(r),[r]);return o?e.jsx("div",{className:t,dangerouslySetInnerHTML:{__html:s}}):e.jsx("span",{className:t,dangerouslySetInnerHTML:{__html:s}})};export{p as M};
