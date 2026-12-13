@@ -1,0 +1,4 @@
+function o(n){return String(n||"").replace(/\t/g," ").replace(/\r?\n/g,"<br>").trim()}function u(n,r=[],a="technion_hub"){const c=a.replace(/[^a-zA-Z0-9_\u0590-\u05FF]+/g,"_"),e=[];for(const t of n){const s=`[${t.kind}] ${t.title}${t.topic?` (${t.topic})`:""}`,i=`${t.body}${t.trap?`
+
+מלכודת נפוצה: ${t.trap}`:""}`,l=[c,t.exam==="final"?"מועד_א":"בוחן_אמצע"].join(" ");e.push(`${o(s)}	${o(i)}	${o(l)}`)}for(const t of r){if(t.resolved)continue;const s=`[טעות לחזרה] ${t.topic}`,i=t.lesson||"עבור על הפתרון וודא שליטה מלאה.";e.push(`${o(s)}	${o(i)}	${o(`${c} יומן_טעויות`)}`)}return"\uFEFF"+e.join(`
+`)}function d(n,r,a="text/tab-separated-values;charset=utf-8"){const c=new Blob([r],{type:a}),e=URL.createObjectURL(c),t=document.createElement("a");t.href=e,t.download=n,document.body.appendChild(t),t.click(),document.body.removeChild(t),setTimeout(()=>URL.revokeObjectURL(e),1e3)}export{u as b,d as t};

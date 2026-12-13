@@ -5,7 +5,7 @@
  * - Uses Stale-While-Revalidate for same-origin JS/CSS/data bundles.
  * - Never intercepts Supabase Auth/REST, Gemini API, or non-GET requests.
  */
-const CACHE_NAME = 'technion-hub-v2-offline-v1.9.0';
+const CACHE_NAME = 'technion-hub-v2-offline-v2.0.5';
 
 const PRECACHE_URLS = [
   './',
@@ -13,6 +13,7 @@ const PRECACHE_URLS = [
   './manifest.webmanifest',
   './icons/icon-180.png',
   './icons/icon-192.png',
+  './icons/icon-512.png',
   './data/courses_2026_200.json',
   './data/study_packs/core_ie_pack.json',
   './data/moodle_snapshot.json'
@@ -59,10 +60,14 @@ self.addEventListener('fetch', (event) => {
 
   // Navigation requests: Network-first with offline fallback to cached index.html
   if (req.mode === 'navigate') {
+    const isRootOrIndex =
+      url.pathname.endsWith('/') ||
+      url.pathname.endsWith('/index.html') ||
+      !/\.[a-z0-9]+$/i.test(url.pathname);
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && isRootOrIndex) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch(() => {});
           }
