@@ -5,7 +5,7 @@
  * - Uses Stale-While-Revalidate for same-origin JS/CSS/data bundles.
  * - Never intercepts Supabase Auth/REST, Gemini API, or non-GET requests.
  */
-const CACHE_NAME = 'technion-hub-v2-offline-v2.0.7';
+const CACHE_NAME = 'technion-hub-v2-offline-v2.0.9';
 
 const PRECACHE_URLS = [
   './',
@@ -58,14 +58,14 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('.zip') || url.pathname.endsWith('.user.js')) return;
 
-  // Navigation requests: Network-first with offline fallback to cached index.html
+  // Navigation requests: Network-first bypassing stale HTTP cache, with offline fallback
   if (req.mode === 'navigate') {
     const isRootOrIndex =
       url.pathname.endsWith('/') ||
       url.pathname.endsWith('/index.html') ||
       !/\.[a-z0-9]+$/i.test(url.pathname);
     event.respondWith(
-      fetch(req)
+      fetch(new Request(req.url, { cache: 'no-store' }))
         .then((res) => {
           if (res && res.ok && isRootOrIndex) {
             const copy = res.clone();
