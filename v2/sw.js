@@ -5,7 +5,7 @@
  * - Uses Stale-While-Revalidate for same-origin JS/CSS/data bundles.
  * - Never intercepts Supabase Auth/REST, Gemini API, or non-GET requests.
  */
-const CACHE_NAME = 'technion-hub-v2-offline-v2.0.9';
+const CACHE_NAME = 'technion-hub-v2-offline-v2.1.0';
 
 const PRECACHE_URLS = [
   './',
