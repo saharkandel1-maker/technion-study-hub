@@ -1,4 +1,4 @@
-import{u as Y,n as Z,r as a,j as s,i as W}from"./index-DDWQJFGo.js";import{b as ee,g as se,p as te}from"./packGenerator-DVnenTF1.js";import{e as ne}from"./pdfExtractor-Dg02PFU-.js";import"./react-vendor-DHz4kLit.js";import"./supabase-vendor-ptLrTJHV.js";const ae=`הרצאה 1: מרחב הסתברות ואירועים
+import{u as Y,p as Z,r as a,j as s,l as W}from"./index-BWkgu79Q.js";import{b as ee,g as se,p as te}from"./packGenerator-C03pZCar.js";import{e as ne}from"./pdfExtractor-BhY_3ZZO.js";import"./react-vendor-DHz4kLit.js";import"./supabase-vendor-ptLrTJHV.js";const ae=`הרצאה 1: מרחב הסתברות ואירועים
 הגדרה: מרחב הסתברות — שלשה (Ω, F, P) המקיימת אי-שליליות, נרמול וסיגמא-אדיטיביות.
 מלכודת: מותר לחבר הסתברויות רק כאשר המאורעות זרים בזוגות.
 משפט: נוסחת ההסתברות השלמה — P(A) = Σ P(A|B_i)P(B_i) עבור חלוקה של המרחב.
